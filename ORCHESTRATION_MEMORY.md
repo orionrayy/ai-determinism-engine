@@ -2372,3 +2372,20 @@ Bid observations are highly skewed relative to median; do not size orders from t
 - Artifact: run `46232630707`, artifact `remote-wokwi-inspection`, artifact id `15298906612`, size 232,912 bytes, SHA-256 `b5e0931a89d7316fcad7d9c902d3cc7a254a9ccd44e5061228880b9da2126fc4`, retention expires 2026-12-02T06:15:43Z. Contains `wokwi-page.png` and `inspection.json`.
 - The user is Android-only; local Windows/Termux installation is not required. To expose the manual workflow dispatch on GitHub mobile, PR #203 must be merged to `main`; it remains unmerged pending explicit user approval. Once merged: GitHub repository → Actions → Remote Wokwi Browser → Run workflow → supply the public Wokwi HTTPS URL → download the 3-day evidence artifact.
 - The workflow has no secrets or persistent browser profile, is read-only, restricts HTTPS navigation to `wokwi.com` domains, and does not save projects, edit firmware/wiring, sign in, or start a simulation.
+
+
+## Standing delegation authorization — 2026-11-29
+
+- User grants standing delegation for ordinary work outside explicit project phase gates P0–P10. Do not repeatedly ask for confirmation/approval for routine task execution or ordinary external side effects; proceed autonomously, with validation, idempotency, evidence capture, and recovery controls.
+- For any task explicitly scoped to a P0–P10 phase, stop at that phase's human approval/acceptance gate and request the required phase-specific authorization before crossing it. This exception is phase-scoped; do not treat incidental occurrences of the letter "P" as a phase gate.
+- This standing delegation does not override legal, platform, safety, security, capability, or explicit project-specific restrictions. Never claim an external side effect succeeded until independently verified.
+- Android-only operating constraint applies unless the user states otherwise: prefer GitHub-hosted ephemeral runners and free-first remote execution over requiring a local PC, Termux browser stack, or paid browser service.
+
+### Playwright remote runner merge — 2026-11-29
+
+- PR #203 was renamed to `feat: add free-first remote Playwright runner for Android workflows`, marked ready, and squash-merged to `main`.
+- Merge commit: `2fcf70e694859ac96e0f4789fb73be34d2c0e9c9`; merged at `2026-11-29T06:39:19Z`. Exact PR head: `fadb9297f3c10e05c17b28172e95d957c1301d56`.
+- Exact-head check-runs: `chromium-smoke`, `inspect-wokwi`, and `test` all completed SUCCESS (Actions run IDs `46232738499`, `46232738548`, and `46232738528` respectively).
+- The workflow `.github/workflows/playwright-remote-wokwi.yml` now exists on `main` with `workflow_dispatch`; Android users can initiate it from the GitHub mobile app/site under Actions → Remote Wokwi Browser → Run workflow.
+- The runner is GitHub-hosted and ephemeral, not an always-on browser. It runs unauthenticated, read-only inspection, restricts top-level HTTPS navigation to Wokwi, and produces screenshot plus JSON artifacts. It does not log in, save projects, edit code/wiring, or start simulations.
+- Previously captured Wokwi homepage artifact remains an initial validation sample only; its page loaded HTTP 200 with zero page errors and zero failed requests, but one resource emitted an HTTP 401 console warning. Do not interpret this as authenticated project/editor or simulator validation.
