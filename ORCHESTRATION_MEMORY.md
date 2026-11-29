@@ -2404,3 +2404,27 @@ Bid observations are highly skewed relative to median; do not size orders from t
 - **Cloudflare:** live read-only account audit supersedes the older account/resource snapshot in `CLOUDFLARE_GITHUB_INTEGRATION.md`. The currently connected identity differs from the historical account ID. Visible inventory: 0 Workers, 0 D1, 0 KV, 0 Durable Objects, 0 Queues, and one unmapped Pages project `testijofue1`. No Cloudflare resources were mutated or provisioned.
 - **GitHub inventory:** snapshot contains eight repositories visible to the connected GitHub integration at the time of audit; it is not a guarantee of complete account-wide access.
 - **Next operational rule:** every new ChatGPT/Arena task starts by reading `AGENTS.md`, this file, `CHATGPT_AGENT_PROFILE.md`, `memory&context/INDEX.md`, `memory&context/latest-context.json`, and only the relevant private-vault records; inspect latest PRs/issues/commit before acting.
+
+
+## Wokwi CLI orchestration integration — 2026-11-29
+
+- Status: **MERGED / CI VERIFIED / CLOUD SIMULATION NOT YET VERIFIED**.
+- Pull request: [#205](https://github.com/orionrayy/ai-determinism-engine/pull/205), squash-merged on 2026-11-29 at commit `8364c88eb7a82ee673b58d5c2bc0453dc9a4f74e`.
+- Runtime model: GitHub-hosted Ubuntu runner. Android is the control surface; no local Playwright/Chromium/PlatformIO installation is required on the phone.
+- Integrated capability: `wokwi_cli`, routed through a deterministic one-node plan when the request explicitly asks to simulate/test Wokwi or inspect Serial Monitor output. The Wokwi request bypasses the LLM planner.
+- Project validation: repository-contained project path; `wokwi.toml`; compiled firmware; `diagram.json`; optional automation scenario; explicit Serial Monitor success assertion.
+- Firmware preparation: in Live mode only, prebuilt firmware is reused; missing PlatformIO firmware is built using pinned PlatformIO Core 6.2.0. The Wokwi token is not forwarded to the PlatformIO build subprocess. Non-PlatformIO toolchains must provide the compiled binary referenced by `wokwi.toml`.
+- Simulator: Wokwi CLI v0.29.1 Linux x64 binary, SHA-256 checked against `3c9d6da007d008a3822ab468318037285440055132c59fd659d7306e40f14258`.
+- Credential boundary: `WOKWI_CLI_TOKEN` is read only from a GitHub Actions repository secret. Never paste it in ChatGPT, source code, workflow input, issue body, or logs. Wokwi documents token format `wok_` plus 40 alphanumeric/underscore/hyphen characters (44 total).
+- Quota/effect policy: default 30,000 ms; maximum 60,000 ms per simulation. Both the AI Orchestrator and manual Wokwi workflow share concurrency group `orchestrator-wokwi-simulation-global`. The registry records provider-quota cost, medium risk, and `retry=blocked` / `reconciliation=none` because a failed/uncertain run may still consume simulation time.
+- Evidence: Serial Monitor output is bounded to 128 KiB, common token/password patterns are redacted, SHA-256 is computed, and the artifact is retained for 3 days. Project firmware must not print secrets or sensitive user data.
+- CI evidence on final PR head `3c0934b22d573c076739451f35b10a1d09223b2a`:
+  - Orchestrator Tests run `46238269933`: SUCCESS; unit suite, Actionlint, embedded workflow Python syntax, import/compile checks, and control-plane evaluation passed.
+  - Wokwi Firmware Validation run `46238269936`: SUCCESS; PlatformIO Core 6.2.0 installed, ESP32 DevKit C V4 fixture compiled, pinned Wokwi CLI checksum passed, and `wokwi-cli lint` passed.
+  - Cloud simulation step was **SKIPPED by design** on pull_request events. A successful firmware build and diagram lint are not proof of an actual Wokwi cloud simulation.
+- Actual cloud simulation remains **NOT VERIFIED** until the repository Actions secret `WOKWI_CLI_TOKEN` is confirmed and a manual `workflow_dispatch` or Live AI Orchestrator run completes with the expected Serial Monitor marker. Do not claim the secret is present or absent from this repository based only on this PR run.
+- Android run path: GitHub repository → Actions → **Wokwi Firmware Validation** → Run workflow; after secret configuration, the workflow runs the cloud simulation and checks `WOKWI_SIMULATION_PASS`. Or use **AI Orchestrator** → Run workflow → Live=true with goal:
+  `Run Wokwi simulation project_path=examples/wokwi-esp32-hello timeout_ms=30000 expect_text=WOKWI_SIMULATION_PASS`.
+- Wokwi CLI MCP is experimental and is not part of this integration. The supported implemented path is the CLI adapter invoked by orchestration. No ChatGPT-native MCP connection is claimed.
+- Cloudflare was not changed or deployed. The live connected account inventory previously showed 0 Workers, D1, KV, Durable Objects and Queues, plus one unmapped Pages project; no persistent Cloudflare orchestration runtime is established.
+- Official references: https://docs.wokwi.com/wokwi-ci/cli-usage ; https://docs.wokwi.com/wokwi-ci/getting-started ; https://docs.wokwi.com/wokwi-ci/mcp-support
