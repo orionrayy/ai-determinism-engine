@@ -99,3 +99,4 @@ jobs:
           path: examples/wokwi-esp32-hello/.orchestrator-artifacts/wokwi-ci-serial.log
           if-no-files-found: ignore
           retention-days: 3
+          include-hidden-files: true
