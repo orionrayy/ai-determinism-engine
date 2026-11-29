@@ -62,3 +62,17 @@ Use Playwright for Wokwi web UI navigation/inspection when helpful. Prefer Wokwi
 
 ## Limits
 A passing local smoke suite verifies only that this Chromium installation can launch and execute the included synthetic tests. It does not certify arbitrary websites, external accounts, Wokwi projects, or physical hardware.
+
+## Remote Wokwi browser runner (Android control path)
+
+A GitHub Actions workflow runs Chromium on a hosted Linux runner, so the Android device is only the control surface:
+
+1. Open the repository on GitHub mobile.
+2. Open Actions → Remote Wokwi Browser → Run workflow.
+3. Enter a public Wokwi HTTPS URL (or keep the default homepage).
+4. Open the resulting workflow run and download the `remote-wokwi-inspection` artifact.
+5. Inspect `wokwi-page.png` and `inspection.json`.
+
+The workflow is deliberately read-only. It does not sign in, save a project, edit code/wiring, or start a simulation. It only accepts HTTPS destinations on `wokwi.com` or its subdomains and blocks cross-domain top-level navigation. It creates short-lived, unauthenticated browser contexts; no browser cookies or login state are persisted.
+
+The manual Run workflow control becomes available after this workflow is merged into the repository's default branch. Pull-request CI automatically tests the default Wokwi homepage before merge. The GitHub-hosted runner is ephemeral; each run installs its own local dependencies and Chromium, and retains the evidence artifact for 3 days.
