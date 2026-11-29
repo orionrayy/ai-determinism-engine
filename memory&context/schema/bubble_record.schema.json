@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/orionrayy/ai-determinism-engine/blob/main/memory%26context/schema/bubble_record.schema.json",
+  "title": "Sanitized Chat Bubble Memory Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "conversation_id",
+    "bubble_id",
+    "date",
+    "source",
+    "status",
+    "intent_summary",
+    "user_message_summary",
+    "assistant_digest",
+    "decisions",
+    "constraints",
+    "tasks",
+    "evidence",
+    "private_vault_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bubble_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "enum": [
+        "chatgpt-native",
+        "arena",
+        "github-issue",
+        "github-pr",
+        "other"
+      ]
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "partial",
+        "blocked",
+        "unknown"
+      ]
+    },
+    "intent_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "user_message_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assistant_digest": {
+      "type": "string"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "private_vault_ref": {
+      "type": "string"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
