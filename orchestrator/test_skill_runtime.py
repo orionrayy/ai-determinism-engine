@@ -59,7 +59,7 @@ class SkillRuntimeTests(unittest.TestCase):
         self.assertTrue({"research", "draft", "review"}.issubset(attached))
         self.assertNotIn("publish", attached)
         for node in nodes[:3]:
-            self.assertIn("VERIFIED REPOSITORY SKILL CONTEXT: document-craft@1.0.0", node.input["instruction"])
+            self.assertIn("VERIFIED REPOSITORY SKILL CONTEXT: document-craft@1.1.0", node.input["instruction"])
             self.assertIn("Never invent sources", node.input["instruction"])
             self.assertEqual(len(node.input["skill_context"]), 1)
             self.assertTrue(node.input["skill_context"][0]["manifest_digest"].startswith("sha256:"))
@@ -119,7 +119,7 @@ class SkillRuntimeTests(unittest.TestCase):
 
     def test_planner_hint_is_compact_and_intent_specific(self):
         doc_hint = sr.routing_prompt_hint("Write a paper")
-        self.assertIn("document-craft@1.0.0", doc_hint)
+        self.assertIn("document-craft@1.1.0", doc_hint)
         self.assertIn("never fabricate", doc_hint)
         ui_hint = sr.routing_prompt_hint("Design a dashboard")
         self.assertIn("hallmark@2.0.0", ui_hint)
