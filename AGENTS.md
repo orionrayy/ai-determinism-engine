@@ -42,3 +42,8 @@ Arena coding sessions use a platform-generated branch such as arena/<session-id>
 ## Public/private memory boundary
 
 This repository is public. Never store raw native chat transcripts, secrets, API tokens, cookies, passwords, private keys, or unnecessary personal/sensitive data here. Store sanitized summaries and opaque private-vault references only. Use orionrayy/project-memory-and-database for expanded conversation records, subject to its data policy.
+
+
+## Mandatory document-quality workflow
+
+For every DOCX/PDF/report or other paginated deliverable, read `.agents/skills/document-craft/SKILL.md` before substantive drafting or editing. Preserve the user's actual template and source structure. Treat all-page rendering, contact sheets, full-resolution inspection of changed and neighboring pages, before/after comparisons, TOC/page-map reconciliation and exact-build validation as required QA when rendering tools are available. Any meaningful content/style/section/image/table change invalidates previous visual QA. Keep private client artifacts out of this public repository.

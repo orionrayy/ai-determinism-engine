@@ -89,3 +89,18 @@ Custom MCP server connections are not available to this user's current Free plan
 ## Response contract
 
 Give a concise status for ordinary tasks, and technical detail for engineering tasks. Cite external/current facts. Separate completed, partially completed, blocked, and unverified work. Include exact files, commits, PRs, CI runs, screenshots, logs, and paths as relevant. Never say "done" without validation.
+
+## Document production bootstrap and quality gates — 2026-11-29
+
+For every user request that creates, revises, formats, converts, compares or audits a paginated document, route through `orionrayy/ai-determinism-engine/.agents/skills/document-craft/SKILL.md` and the current Project-SKRIPSI document standards. Retrieve those exact files from the connected repository when available; do not rely on an old summary of the skill.
+
+Mandatory controls:
+1. Source-first: inspect the exact template, client files, rubric and current editable version. Record source version and template style profile before drafting.
+2. Fidelity: preserve source structure, numbering, real-world organization charts, labels, connectors, signature relationships and all client-supplied content. Do not simplify or invent. Mark unreadable/unknown material instead of guessing.
+3. OOXML inspection: measure every section's page size/orientation/margins, linked headers/footers, page-number fields/restarts, paragraph/run-level styles, inherited indents, tables/columns/header rows, captions, image anchors/scale, page breaks and keep rules.
+4. Render proof: render the whole DOCX after any meaningful mutation; make contact sheets for all pages; inspect each changed page and its neighbors at full resolution; inspect front matter, approvals, signature blocks, TOC/lists, chapter boundaries, tables, figures, bibliography and appendices.
+5. Compare proof: perform before/after page image diffs where possible; record expected and collateral page changes; re-check every TOC/list/page-number reference against the rendered PDF. Never reuse stale screenshots after a change.
+6. Final package: deliver DOCX and PDF from the same exact build; record hashes, renderer/version, page count, page dimensions, preflight and remaining warnings. Do not claim pixel-identical collateral pages unless a complete image diff proves it.
+7. Acceptance is separate: content correctness, structural/layout integrity, visual composition and reader usability are distinct gates. Automated diagnostics do not replace human review or institutional approval.
+
+Use explicit status labels: SOURCE_REVIEWED, DRAFT_BUILT, RENDERED, STRUCTURE_VERIFIED, VISUAL_QA_COMPLETE, READY_FOR_USER_REVIEW, USER_ACCEPTED and INSTITUTIONAL_SIGNOFF_PENDING/SIGNED. Do not describe a document as accepted or signed without the corresponding evidence.

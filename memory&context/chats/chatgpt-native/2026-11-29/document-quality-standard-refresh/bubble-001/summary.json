@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "document-quality-standard-refresh",
+  "bubble_id": "bubble-001",
+  "date": "2026-11-29",
+  "source": "chatgpt-native",
+  "status": "verified",
+  "intent_summary": "Membangun standar produksi dokumen yang persisten dan berlaku lintas bubble/sesi, menggunakan memori dan repositori GitHub terutama ai-determinism-engine dan project-SKRIPSI.",
+  "user_message_summary": "User meminta pola pembuatan, struktur, dan visual dokumen diperbarui secara berkelanjutan dan digunakan untuk semua dokumen serta sesi berikutnya berdasarkan dataset dan memori yang tersedia.",
+  "assistant_digest": "Membaca instruksi kanonis, profil agent, memori kontrol, skill Document Craft, document-engineering standard, academic QA matrix, dan PR kandidat layout/visual. Memperbarui Document Craft menjadi v1.1.0, skill catalog, agent profile, root AGENTS, custom bootstrap, canonical memory dan document production standard di branch ai-determinism-engine docs/document-quality-standard-20261129. Menambahkan source-fidelity/screenshot QA standard, sanitized regression lessons, root AGENTS, README dan academic QA clarification di branch project-SKRIPSI docs/document-fidelity-visual-qa-20261129. Membuat arsip privat di project-memory-and-database. PR #206, #6 dan #11 telah dibuka dan masih menunggu review/CI; tidak ada PR yang di-merge.",
+  "decisions": [
+    "Source-first: brief, rubric, template institusi/klien, dan file sumber terbaru mengungguli default generik.",
+    "Pisahkan Verified, Reported, Inferred, Unknown, dan Deprecated; jangan mengisi fakta yang hilang.",
+    "Audit OOXML, section geometry, inherited indents, run-level typography, tables, figures, page fields, and numbering.",
+    "Wajibkan screenshot multi-step: baseline render, contact sheet semua halaman, full-resolution halaman berubah dan tetangga, before/after diff, sinkronisasi TOC dan page map, rerender penuh setiap perubahan.",
+    "Content integrity, layout integrity, visual composition, dan reader usability merupakan empat acceptance gate terpisah.",
+    "Artefak kasus klien tetap privat; hanya defect class dan synthetic regression lessons yang masuk repo publik.",
+    "Perubahan repository diajukan lewat PR; belum di-merge karena CI/review masih perlu diperiksa."
+  ],
+  "constraints": [
+    "Jangan simpan identitas, data pribadi, dokumen asli, gambar sumber, atau hash berkas klien pada repo publik.",
+    "Jangan klaim tool QA kandidat di PR project-SKRIPSI #1 dan #4 telah merge atau tersedia di main.",
+    "Jangan mengklaim ChatGPT Memory atau native chat bubble tersinkron otomatis; native per-bubble webhook tidak tersedia/terverifikasi.",
+    "Custom-instruction file pada GitHub sudah diperbarui, tetapi produk Settings tidak dapat diedit oleh tool ini; pengguna perlu menempelkan teks jika ingin mengubah pengaturan produk.",
+    "Jangan mengubah P0-P9, human acceptance, atau signoff institusi sebagai bagian dari pembaruan standar dokumen."
+  ],
+  "tasks": [
+    "Periksa CI dan review PR #206 ai-determinism-engine, PR #6 project-SKRIPSI dan PR #11 private vault; jangan auto-merge bila checks gagal atau konflik muncul.",
+    "Setelah PR selesai, lakukan read-back ulang dari main dan sinkronkan latest-context/index.",
+    "Pada setiap future document task, baca Document Craft dan Project-SKRIPSI standard dari repo aktual bila connector tersedia; bila tidak, laporkan bootstrap PARTIAL.",
+    "Untuk setiap bubble berikutnya, upayakan capture terpisah yang idempotent dan verifikasi read-back; jangan mengklaim always-on native sync."
+  ],
+  "evidence": [
+    "https://github.com/orionrayy/ai-determinism-engine/pull/206",
+    "https://github.com/orionrayy/project-SKRIPSI/pull/6",
+    "https://github.com/orionrayy/project-memory-and-database/pull/11",
+    "https://github.com/orionrayy/ai-determinism-engine/tree/docs/document-quality-standard-20261129",
+    "https://github.com/orionrayy/project-SKRIPSI/tree/docs/document-fidelity-visual-qa-20261129",
+    "https://github.com/orionrayy/project-memory-and-database/tree/memory/document-quality-bubble-20261129"
+  ],
+  "projects": [
+    "ai-determinism-engine",
+    "project-SKRIPSI",
+    "project-memory-and-database"
+  ],
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/blob/memory/document-quality-bubble-20261129/memory%26context/chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/bubble-001/record.md",
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/AGENTS.md",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/ORCHESTRATION_MEMORY.md",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/CHATGPT_AGENT_PROFILE.md",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/MEMORY_CONTEXT_ARCHITECTURE.md",
+    "https://github.com/orionrayy/project-SKRIPSI/blob/main/docs/documents/DOCUMENT_ENGINEERING_V0_6.md",
+    "https://github.com/orionrayy/project-SKRIPSI/blob/main/docs/quality/ACADEMIC_QA_ACCEPTANCE_MATRIX.md",
+    "https://github.com/orionrayy/project-memory-and-database/blob/main/POLICIES/DATA_HANDLING.md"
+  ],
+  "content_sha256": "4b9006c343964e86cc48420a78966d56abc063932f3db070f3cd06d70a80c7df"
+}

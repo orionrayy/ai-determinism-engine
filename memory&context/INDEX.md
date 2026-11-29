@@ -34,3 +34,12 @@ This index does not claim that future native ChatGPT bubbles will be saved autom
 - Latest checkpoint: [latest-context.json](latest-context.json)
 - Public sanitizer/validator: [capture_bubble.py](tools/capture_bubble.py)
 - Validation workflow: [.github/workflows/memory-context-validation.yml](../.github/workflows/memory-context-validation.yml)
+
+## Recent conversation archive — Document quality standards
+- Conversation: `document-quality-standard-refresh` (2026-11-29)
+- Bubble count captured: 2 user bubbles; sanitized records are stored under `memory&context/chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/`.
+- Bubble 1: persistent source-first document quality and visual QA standard.
+- Bubble 2: continuation of repository implementation and verification.
+- Public summaries are read-back verified on the review branch; detailed context is stored in the private vault PR #11.
+- Orchestration standard branch: `docs/document-quality-standard-20261129-rebased`.
+- Project-SKRIPSI standard: PR #6; its Windows CI rerun is in progress after a deterministic test-fixture fix.

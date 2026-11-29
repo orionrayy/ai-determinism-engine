@@ -2428,3 +2428,13 @@ Bid observations are highly skewed relative to median; do not size orders from t
 - Wokwi CLI MCP is experimental and is not part of this integration. The supported implemented path is the CLI adapter invoked by orchestration. No ChatGPT-native MCP connection is claimed.
 - Cloudflare was not changed or deployed. The live connected account inventory previously showed 0 Workers, D1, KV, Durable Objects and Queues, plus one unmapped Pages project; no persistent Cloudflare orchestration runtime is established.
 - Official references: https://docs.wokwi.com/wokwi-ci/cli-usage ; https://docs.wokwi.com/wokwi-ci/getting-started ; https://docs.wokwi.com/wokwi-ci/mcp-support
+
+## Document production quality standard — 2026-11-29
+
+- Adopted `docs/DOCUMENT_PRODUCTION_STANDARD_V1.md` and Document Craft 1.1.0 as the reusable source-first standard for all paginated document creation, revision, conversion and audit tasks.
+- The source brief, rubric, official template and latest editable source take precedence over generic design defaults. Preserve genre, section order, typography, margins, page orientation, diagram topology, tables, signature layout and all evidence-supported details.
+- DOCX work requires OOXML inspection of section geometry, inherited paragraph/run formatting, tables, image anchors, captions, page fields and header/footer linkage; visual centering cannot be inferred from paragraph alignment alone.
+- Mandatory screenshot workflow: baseline render; all-page contact sheets; full-resolution review of changed pages and neighbors/high-risk sections; defect register; localized source edit; full re-render; before/after diff; final TOC/list/page-number synchronization; exact-build preflight and hashes.
+- Separate content integrity, layout integrity, visual composition and reader usability. A mechanical PASS is not aesthetic acceptance, user approval or institutional signoff.
+- Public learning records must stay de-identified and synthetic. Client documents, identities, source images and artifact hashes remain in the private workspace.
+- Product Custom Instructions and native ChatGPT Memory remain separate user-controlled surfaces; this repository update does not claim those Settings were changed.

@@ -321,16 +321,19 @@ def routing_prompt_hint(goal: str) -> str:
     selected = selected_skill_ids(goal)
     if not selected:
         return "No repository-local writing/design skill matched this goal."
+    catalog = load_skill_catalog()
     parts = []
     if "document-craft" in selected:
+        version = str(_entry_by_id(catalog, "document-craft")["version"])
         parts.append(
-            "document-craft@1.0.0: for academic papers, coursework, reports and practicum/PKL documents, "
+            f"document-craft@{version}: for academic papers, coursework, reports and practicum/PKL documents, "
             "include suitable drafting and independent review stages; use natural, evidence-grounded prose, "
             "check citations, and never fabricate sources or observations."
         )
     if "hallmark" in selected:
+        version = str(_entry_by_id(catalog, "hallmark")["version"])
         parts.append(
-            "hallmark@2.0.0: for website/UI/front-end deliverables, include implementation and independent review "
+            f"hallmark@{version}: for website/UI/front-end deliverables, include implementation and independent review "
             "for distinctive visual direction, responsive behavior, accessibility and generic-design pitfalls."
         )
     return "Repository-local skill planning hints (the runtime authorizes selected skills after planning): " + " ".join(parts)
