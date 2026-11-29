@@ -98,7 +98,7 @@ Use GitHub Issues as cross-agent inbox, PRs as work/evidence exchange, ORCHESTRA
 
 ## 8. Cloudflare decision
 
-The live Cloudflare identity exposed one account different from the old account ID in CLOUDFLARE_GITHUB_INTEGRATION.md. The visible account returned empty Workers, D1, KV, Durable Objects, and Queues inventories. Pages inventory was not validated because the first request used an invalid pagination parameter.
+The live Cloudflare identity exposed one account different from the old account ID in CLOUDFLARE_GITHUB_INTEGRATION.md. The visible account returned empty Workers, D1, KV, Durable Objects, and Queues inventories. A corrected Pages list request returned one project named `testijofue1`; its latest production deployment (`bba65926...`) reports `success` on 2026-11-25 and was triggered ad hoc with an empty commit hash. No repository/source mapping to the memory system is established.
 
 Cloudflare is not required for the first iteration: GitHub is already the canonical and auditable store, and the private vault is already provisioned. Do not create a second state store now. Reconsider Cloudflare only when an authenticated ingress/search/sync workload has a measured need and the correct account is reconciled. Check free limits and charges before provisioning.
 
