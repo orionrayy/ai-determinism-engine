@@ -1,0 +1,101 @@
+name: Wokwi Firmware Validation
+
+on:
+  pull_request:
+    paths:
+      - "orchestrator/wokwi.py"
+      - "orchestrator/test_wokwi.py"
+      - "orchestrator/orchestrator.py"
+      - "orchestrator/tools.json"
+      - "examples/wokwi-esp32-hello/**"
+      - ".github/workflows/wokwi-firmware-validation.yml"
+  workflow_dispatch:
+    inputs:
+      timeout_ms:
+        description: "Wokwi simulation duration in milliseconds (1000..60000)"
+        required: true
+        type: string
+        default: "30000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wokwi-firmware-validation-global
+  cancel-in-progress: false
+
+jobs:
+  build-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned PlatformIO Core
+        run: python -m pip install --disable-pip-version-check platformio==6.2.0
+
+      - name: Build ESP32 fixture
+        run: pio run -d examples/wokwi-esp32-hello
+
+      - name: Download and verify pinned Wokwi CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            "https://github.com/wokwi/wokwi-cli/releases/download/v0.29.1/wokwi-cli-linuxstatic-x64" \
+            --output "$RUNNER_TEMP/wokwi-cli"
+          printf '%s  %s\n' \
+            "3c9d6da007d008a3822ab468318037285440055132c59fd659d7306e40f14258" \
+            "$RUNNER_TEMP/wokwi-cli" | sha256sum --check --status
+          install -d "$RUNNER_TEMP/wokwi-bin"
+          install -m 0755 "$RUNNER_TEMP/wokwi-cli" "$RUNNER_TEMP/wokwi-bin/wokwi-cli"
+          echo "$RUNNER_TEMP/wokwi-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/wokwi-bin/wokwi-cli" --version
+
+      - name: Lint Wokwi circuit
+        working-directory: examples/wokwi-esp32-hello
+        run: wokwi-cli lint
+
+      - name: Run optional cloud simulation on manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: examples/wokwi-esp32-hello
+        shell: bash
+        env:
+          WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+          SIMULATION_TIMEOUT_MS: ${{ inputs.timeout_ms }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$WOKWI_CLI_TOKEN" ]]; then
+            echo "SIMULATION_SKIPPED: Configure WOKWI_CLI_TOKEN in repository Actions secrets." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ ! "$WOKWI_CLI_TOKEN" =~ ^wok_[A-Za-z0-9_-]{40}$ ]]; then
+            echo "WOKWI_CLI_TOKEN is present but fails the documented format check; value was not displayed."
+            exit 1
+          fi
+          if [[ ! "$SIMULATION_TIMEOUT_MS" =~ ^[0-9]+$ ]] || (( SIMULATION_TIMEOUT_MS < 1000 || SIMULATION_TIMEOUT_MS > 60000 )); then
+            echo "timeout_ms must be between 1000 and 60000."
+            exit 1
+          fi
+          mkdir -p .orchestrator-artifacts
+          wokwi-cli . \
+            --timeout "$SIMULATION_TIMEOUT_MS" \
+            --timeout-exit-code 1 \
+            --expect-text "WOKWI_SIMULATION_PASS" \
+            --serial-log-file ".orchestrator-artifacts/wokwi-ci-serial.log"
+          echo "SIMULATION_PASS: Wokwi returned the expected Serial Monitor marker." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload sanitized fixture Serial Monitor evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wokwi-fixture-serial-${{ github.run_id }}-${{ github.run_attempt }}
+          path: examples/wokwi-esp32-hello/.orchestrator-artifacts/wokwi-ci-serial.log
+          if-no-files-found: ignore
+          retention-days: 3
