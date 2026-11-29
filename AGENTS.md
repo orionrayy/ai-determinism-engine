@@ -20,3 +20,25 @@ This repository participates in a cross-provider development environment. For ev
 - Repository: `orionrayy/ai-determinism-engine`.
 - For `orionrayy/ai-determinism-engine`, `ORCHESTRATION_MEMORY.md` remains the canonical technical/project memory.
 - GitHub remains the canonical source-control system. Cloudflare complements it as the runtime and infrastructure plane; do not replace Git history or PR review with Cloudflare Artifacts.
+
+
+## Mandatory conversation memory bootstrap
+
+For every new ChatGPT or Arena task, attempt to retrieve the latest control-plane context before substantive work:
+1. Read ORCHESTRATION_MEMORY.md, CHATGPT_AGENT_PROFILE.md, MEMORY_CONTEXT_ARCHITECTURE.md, and memory&context/README.md.
+2. Read memory&context/INDEX.md, latest-context.json, and the current repository catalog.
+3. Retrieve relevant records from the private repository orionrayy/project-memory-and-database. Follow POLICIES/DATA_HANDLING.md.
+4. Inspect relevant GitHub handoff Issues, PRs, comments, CI runs, and exact base commit.
+5. Refresh the list of repositories actually visible to the connected GitHub integration when scope changes.
+
+For each captured user bubble, attempt to create a unique folder under memory&context/chats/<source>/<date>/<conversation-id>/<bubble-id>/. Store only sanitized summary metadata in this public repository. Detailed conversation records belong in the private memory vault. Verify each write by reading the record back. A failed or unavailable connector must be reported as PARTIAL/BLOCKED; never claim automatic capture or persistence without evidence.
+
+The current ChatGPT product does not expose a verified always-on event hook for every native user message in this deployment. These instructions define the required agent behavior when a tool-enabled turn begins; they do not guarantee that the platform triggers a tool call for every bubble.
+
+## Arena Agent Mode branch and provider boundaries
+
+Arena coding sessions use a platform-generated branch such as arena/<session-id>-<repo>. Do not instruct the Arena agent to rename or switch away from that branch. Arena's audited coding sandbox supports native git/gh and GitHub issue/PR workflows but did not have Cloudflare access. Cloudflare live inspection must use an authorized ChatGPT Cloudflare connection or the user.
+
+## Public/private memory boundary
+
+This repository is public. Never store raw native chat transcripts, secrets, API tokens, cookies, passwords, private keys, or unnecessary personal/sensitive data here. Store sanitized summaries and opaque private-vault references only. Use orionrayy/project-memory-and-database for expanded conversation records, subject to its data policy.
