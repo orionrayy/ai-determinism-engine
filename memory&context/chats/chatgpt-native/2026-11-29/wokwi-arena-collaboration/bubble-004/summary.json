@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "wokwi-arena-collaboration",
+  "bubble_id": "bubble-004",
+  "date": "2026-11-29",
+  "source": "chatgpt-native",
+  "status": "partial",
+  "intent_summary": "Find a durable agent-to-agent collaboration path between Arena.ai and ChatGPT that survives session changes and exchanges tasks, context, decisions, and evidence.",
+  "user_message_summary": "The user requested a flexible agentic partnership between Arena and ChatGPT, including cross-session memory and direct or automatic communication if possible.",
+  "assistant_digest": "The assistant created a shared GitHub bridge specification on draft PR #201 and coordination inbox Issue #202. The proposed mechanism uses GitHub Issues, comments, PRs, commits, and canonical repository memory; it does not provide private-session wakeup.",
+  "decisions": [
+    "GitHub is the auditable cross-agent message bus.",
+    "ORCHESTRATION_MEMORY.md remains canonical technical memory."
+  ],
+  "constraints": [
+    "Do not claim direct private-session communication or automatic wake-up when no such interface exists."
+  ],
+  "tasks": [
+    "Perform Arena handshake and verify actual branch and connector boundaries."
+  ],
+  "evidence": [
+    "ai-determinism-engine Issue #202",
+    "ai-determinism-engine PR #201"
+  ],
+  "projects": [
+    "ai-determinism-engine",
+    "arena-collaboration"
+  ],
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-004/record.md",
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine/issues/202",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/201"
+  ],
+  "content_sha256": "77b4624501b5d2bcccb5d6869652924e67af4ab53a2a1a062b537780bb45b16b"
+}
