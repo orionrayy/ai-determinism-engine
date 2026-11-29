@@ -73,7 +73,7 @@ class WokwiProjectValidationTests(unittest.TestCase):
         self.assertEqual(metadata["part_count"], 1)
 
     def test_rejects_repository_path_traversal(self):
-        with self.assertRaisesRegex(wokwi.WokwiExecutionError, "relative path"):
+        with self.assertRaisesRegex(wokwi.WokwiExecutionError, "stay inside"):
             wokwi.validate_project(self.root, "../outside", "")
 
     def test_rejects_missing_compiled_firmware(self):
