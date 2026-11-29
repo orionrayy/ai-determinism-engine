@@ -5,7 +5,7 @@ import json
 import sqlite3
 import time
 import uuid
-from typing import Any, Callable, Protocol
+from typing import Any, Callable, Protocol, runtime_checkable
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,6 +21,7 @@ class QueueClaimRecord:
     partition: str
 
 
+@runtime_checkable
 class TaskQueue(Protocol):
     def enqueue(self, task_id: str, tenant_id: str, payload: dict[str, Any], *,
                 dedupe_key: str, available_at: int | None = None,
