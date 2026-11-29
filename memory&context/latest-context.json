@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-11-29",
   "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-006",
-  "bubble_count": 6,
+  "latest_bubble_id": "bubble-007",
+  "bubble_count": 7,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "docs/arena-chatgpt-agent-bridge-20261129",
@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "readback_verified_for_bubble_001_through_bubble_006"
+    "verification": "readback_verified_for_bubble_001_through_bubble_007"
   },
   "arena": {
     "handshake_issue": 202,
@@ -30,15 +30,15 @@
     "initial_ci_run": 46234036958,
     "initial_ci_result": "success_on_pre-JSON-record-head",
     "initial_failure": "path traversal test exposed slug normalization defect; fix and expanded tests committed, rerun pending",
-    "latest_ci_result": "success",
-    "latest_ci_expected_records": 6,
+    "latest_ci_result": "pending_after_bubble_007_capture",
+    "latest_ci_expected_records": 7,
     "digest_correction": "bubble-007 SHA-256 typo corrected in commit 2dfe184a62e4383f40138df76751f28dd43bc159",
-    "latest_ci_run": 46234964385,
+    "latest_ci_run": null,
     "latest_ci_run_number": 22,
     "latest_ci_head": "3b51b2ef30ac1ae92343196daf3011bdcebad17f",
     "latest_ci_tests": 9,
-    "latest_ci_records": 6,
-    "validation_note": "Run #22 passed 9/9 unit tests and validated all 6 summary.json records on the archive-cleanup PR state. Six expanded private records were independently read back.",
+    "latest_ci_records": 7,
+    "validation_note": "Bubble-007 has been captured as a new user message after the user confirmed Custom Instructions were enabled; rerun CI to validate 9 tests and 7 records.",
     "pr_201_title": "feat(memory): add Arena–ChatGPT bridge and persistent context foundation",
     "pr_201_head": "7e6bb7fcf6d35368b76a28be64ba7a0943ebe4a6",
     "pr_201_base": "main",
@@ -74,16 +74,15 @@
   "chatgpt": {
     "product_personality_setting": "Profesional",
     "custom_instructions_file_characters": 1286,
-    "custom_instructions_saved_in_product_settings": false,
+    "custom_instructions_saved_in_product_settings": "user_reported_enabled_2026-11-29",
     "native_bubble_auto_webhook": "not_available_or_not_verified",
     "new_chat_bootstrap": "documented_in_profile_and_startup_checklist"
   },
   "next_actions": [
-    "Arena agent reviews the latest PR diff and responds to ChatGPT's review comment.",
-    "User reviews PR #201 and decides when to mark it ready and merge.",
-    "User pastes CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md into ChatGPT Settings > Personalization > Custom Instructions.",
-    "Historical ChatGPT import requires a user-provided data export.",
-    "Continue explicit per-turn memory capture while no native per-message webhook is available.",
+    "Verify the post-capture CI run for 9 tests and 7 records.",
+    "Mark PR #201 ready and merge to main after final checks.",
+    "Update canonical ORCHESTRATION_MEMORY.md and private setup checkpoint with verified merge evidence.",
+    "Retain explicit limits: native ChatGPT does not expose an always-on per-message webhook.",
     "Reconcile Cloudflare account mapping before any resource mutation."
   ]
 }
