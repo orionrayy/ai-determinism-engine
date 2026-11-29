@@ -1,5 +1,21 @@
 # ORCHESTRATION MEMORY — Canonical Control-Plane Context
 
+## Document production quality checkpoint — 2026-11-29
+
+A reusable source-first document engineering standard is being introduced on review branch `docs/document-quality-standard-20261129`. It extends the existing Document Craft prompt and does not change orchestration execution policy, research governance or any project phase authorization.
+
+- Skill: `.agents/skills/document-craft/SKILL.md` version 1.1.0, explicitly pinned in `.agents/skills/catalog.json`.
+- Shared procedure: `docs/DOCUMENT_PRODUCTION_STANDARD_V1.md`.
+- ChatGPT routing: `CHATGPT_AGENT_PROFILE.md`, root `AGENTS.md` and the concise `CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md` bootstrap file.
+- Default document task sequence: source/template inspection → requirement traceability → semantic structure → OOXML/style/section audit → build → render all pages → all-page contact sheets → full-resolution inspection of changed pages and neighbors → controlled correction → full rerender → page-map/TOC synchronization → before/after diff → exact-build/hash validation.
+- Four independent acceptance gates: content integrity, layout integrity, visual composition and reader usability. Structural/automated PASS never implies aesthetic, reader or institutional acceptance.
+- Source fidelity is mandatory for every genre: preserve the client's real section order, organization-chart nodes/connectors, workflow steps, signature relationships and supplied typography; unknown material remains unknown.
+- Sanitized lessons from recent document work are added to the public Project-SKRIPSI quality case-learning document. Original client files, names, personal data and screenshots remain in the private workspace.
+- Project-SKRIPSI review branch `docs/document-fidelity-visual-qa-20261129` adds a reusable standard and project instructions. Existing PRs #1 and #4 remain unmerged candidates and must not be described as released.
+- The private expanded bubble record is stored in `orionrayy/project-memory-and-database` under the document-quality conversation vault. Public memory contains only a sanitized summary.
+- Native ChatGPT Memory/Settings are not directly writable by repository tooling, and no verified always-on per-bubble webhook exists. Repository bootstrap instructions are durable only after merge/read-back; product Settings remain user-controlled.
+
+
 ## Purpose
 
 This file is the durable, version-controlled memory of the AI orchestration control plane. Before modifying the orchestrator, treat this document and the current source tree as the source of truth. Do not assume older conversation state is still accurate without checking the repository.
