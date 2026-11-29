@@ -196,10 +196,7 @@ def run_cli(
             env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            bufsize=1,
+            bufsize=0,
         )
     except OSError as exc:
         raise WokwiExecutionError(f"Could not start Wokwi CLI: {type(exc).__name__}.") from exc
@@ -215,7 +212,7 @@ def run_cli(
             chunk = stream.read(4096)
             if not chunk:
                 break
-            encoded = chunk.encode("utf-8", "replace")
+            encoded = chunk if isinstance(chunk, bytes) else str(chunk).encode("utf-8", "replace")
             with lock:
                 remaining = MAX_PROCESS_OUTPUT_BYTES - len(captured)
                 if remaining > 0:
@@ -328,7 +325,7 @@ def execute_wokwi_simulation(node: Any, repository_root: Path) -> dict[str, Any]
     except (OSError, ValueError) as exc:
         raise WokwiExecutionError("Serial log directory is unsafe or unavailable.") from exc
     serial_log_path = project / serial_relative
-    if serial_log_path.exists():
+    if os.path.lexists(str(serial_log_path)):
         raise WokwiExecutionError("Refusing to overwrite evidence from a previous Wokwi attempt.")
 
     command = [
