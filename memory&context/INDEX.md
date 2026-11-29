@@ -5,11 +5,11 @@ Updated: 2026-11-29
 ## Current conversation archive
 - Conversation: chatgpt-native-2026-11-29-wokwi-arena-collaboration
 - Source: ChatGPT native conversation, active visible context
-- Bubble count captured: 6 user bubbles
+- Bubble count captured: 7 user bubbles
 - Public summaries: memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Detailed private records: orionrayy/project-memory-and-database, memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Exact original timestamps: unavailable for earlier bubbles; date-only metadata is used.
-- Capture status: prepared for PR merge and private-vault write verification.
+- Capture status: PARTIAL. Seven sanitized summaries are staged in PR #201; seven expanded private records are verified in the private vault. Public summaries become canonical only after PR #201 is merged.
 
 ## Quick links
 - [Architecture](../MEMORY_CONTEXT_ARCHITECTURE.md)
@@ -27,3 +27,7 @@ Updated: 2026-11-29
 - UNKNOWN: source data was unavailable or ambiguous.
 
 This index does not claim that future native ChatGPT bubbles will be saved automatically. The operating instructions require a capture attempt on every user turn and explicit reporting when it cannot run.
+
+- Latest checkpoint: [latest-context.json](latest-context.json)
+- Public sanitizer/validator: [capture_bubble.py](tools/capture_bubble.py)
+- Validation workflow: [.github/workflows/memory-context-validation.yml](../.github/workflows/memory-context-validation.yml)
