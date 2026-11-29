@@ -59,7 +59,7 @@ class SkillRuntimeTests(unittest.TestCase):
         self.assertTrue({"research", "draft", "review"}.issubset(attached))
         self.assertNotIn("publish", attached)
         for node in nodes[:3]:
-            self.assertIn("VERIFIED REPOSITORY SKILL CONTEXT: document-craft@1.0.0", node.input["instruction"])
+            self.assertIn("VERIFIED REPOSITORY SKILL CONTEXT: document-craft@1.1.0", node.input["instruction"])
             self.assertIn("Never invent sources", node.input["instruction"])
             self.assertEqual(len(node.input["skill_context"]), 1)
             self.assertTrue(node.input["skill_context"][0]["manifest_digest"].startswith("sha256:"))
