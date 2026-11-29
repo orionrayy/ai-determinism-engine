@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "captured_at": "2026-11-29",
+  "source": "GitHub connected account repository listing",
+  "account_login": "orionrayy",
+  "completeness": "snapshot_of_repositories_visible_to_current_connector_not_proof_of_all_account_repositories",
+  "repositories": [
+    {
+      "full_name": "orionrayy/ai-determinism-engine",
+      "visibility": "public",
+      "default_branch": "main",
+      "size_kb": 11717,
+      "role": "orchestration-control-plane",
+      "canonical_memory": "ORCHESTRATION_MEMORY.md"
+    },
+    {
+      "full_name": "orionrayy/ace-math-puzzle",
+      "visibility": "private",
+      "default_branch": "main",
+      "size_kb": 281,
+      "role": "project-source-repository"
+    },
+    {
+      "full_name": "orionrayy/project-memory-and-database",
+      "visibility": "private",
+      "default_branch": "main",
+      "size_kb": 5682,
+      "role": "private-memory-and-context-vault"
+    },
+    {
+      "full_name": "orionrayy/projects",
+      "visibility": "public",
+      "default_branch": "main",
+      "size_kb": 2677,
+      "role": "project-collection-and-portfolio"
+    },
+    {
+      "full_name": "orionrayy/sugarnymous-platform",
+      "visibility": "private",
+      "default_branch": "main",
+      "size_kb": 141,
+      "role": "application-source-repository"
+    },
+    {
+      "full_name": "orionrayy/black-iso-android",
+      "visibility": "private",
+      "default_branch": "main",
+      "size_kb": 1327,
+      "role": "android-project-source"
+    },
+    {
+      "full_name": "orionrayy/project-SKRIPSI",
+      "visibility": "public",
+      "default_branch": "main",
+      "size_kb": 1339,
+      "role": "academic-document-engine"
+    },
+    {
+      "full_name": "orionrayy/something-for-the-nameless",
+      "visibility": "public",
+      "default_branch": "main",
+      "size_kb": 0,
+      "role": "repository-present-content_not_audited"
+    }
+  ]
+}

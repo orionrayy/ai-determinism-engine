@@ -1,0 +1,22 @@
+name: Memory Context Validation
+on:
+  pull_request:
+    paths:
+      - 'memory&context/**'
+      - '.github/workflows/memory-context-validation.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s 'memory&context/tests' -p 'test_*.py' -v
+      - name: Validate captured records
+        run: python 'memory&context/tools/capture_bubble.py' validate --root 'memory&context/chats'

@@ -248,3 +248,15 @@ These primitives are side-effect-free and do not replace the supervisor. Existin
 Free-first, read-only SOL market scanner and paper-trading research. Phase 0 has no live order capability. Context, runbook, source inventory, risk policy, and session handoff are in [projects/sol-sentinel](projects/sol-sentinel/README.md). See [the conversation context](projects/sol-sentinel/CONVERSATION_CONTEXT.md) and [the project session log](projects/sol-sentinel/SESSION_LOG.md).
 
 Current development branch: `feat/sol-sentinel-paper-trader-v1`. Its CI workflow checks Python compilation and offline unit tests. The IDR 3,500,000 target is an aspiration, not a forecast or guarantee.
+
+
+## Persistent conversation memory and agent profile
+
+- [Technical ChatGPT agent profile](CHATGPT_AGENT_PROFILE.md)
+- [Free-plan custom instructions (1,286 characters)](CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md)
+- [Memory/context architecture](MEMORY_CONTEXT_ARCHITECTURE.md)
+- [Public memory index](memory&context/README.md)
+- [Private conversation vault](https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context)
+- [Arena–ChatGPT collaboration bridge](ARENA_CHATGPT_AGENT_BRIDGE.md)
+
+The public memory&context folder stores sanitized indexes and one compact summary folder per captured bubble. Expanded conversation records belong in the private memory vault. Native ChatGPT history is not automatically streamed to GitHub; full historic import requires a user-provided data export.
