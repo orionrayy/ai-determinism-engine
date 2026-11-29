@@ -6,7 +6,7 @@ The orchestration worker can route an explicit Wokwi simulation goal to the buil
 
 The adapter validates the selected project directory, `wokwi.toml`, `diagram.json`, and compiled firmware paths before contacting Wokwi. It invokes the CLI without a shell, captures bounded process output, writes a sanitized Serial Monitor log, hashes the evidence, and uploads the log as a short-retention GitHub Actions artifact.
 
-The Wokwi CLI is pinned to v0.29.1 and its Linux x64 binary is SHA-256 checked before execution. The current per-run simulation cap is 60,000 simulated milliseconds. Simulation failures and timeouts are never automatically retried because provider quota may already have been consumed.
+The Wokwi CLI is pinned to v0.29.1 and its Linux x64 binary is SHA-256 checked before execution. On a Live orchestration run, the preflight builds a missing PlatformIO firmware image with PlatformIO Core 6.2.0; it does not forward the Wokwi token to the build process. Other toolchains must provide the compiled firmware declared in `wokwi.toml`. The current per-run simulation cap is 60,000 simulated milliseconds. Simulation failures and timeouts are never automatically retried because provider quota may already have been consumed.
 
 ## One-time credential setup
 
