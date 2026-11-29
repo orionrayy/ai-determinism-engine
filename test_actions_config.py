@@ -341,6 +341,7 @@ class ActionsConfigTests(unittest.TestCase):
 
     def test_wokwi_fixture_workflow_builds_lints_and_gates_cloud_simulation(self):
         self.assertIn("workflow_dispatch:", self.wokwi_validation)
+        self.assertIn("group: orchestrator-wokwi-simulation-global", self.wokwi_validation)
         self.assertIn("platformio==6.2.0", self.wokwi_validation)
         self.assertIn("wokwi-cli lint", self.wokwi_validation)
         self.assertIn("github.event_name == 'workflow_dispatch'", self.wokwi_validation)
