@@ -8,12 +8,20 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from .wokwi import (
-    DEFAULT_PROJECT_PATH,
-    WokwiExecutionError,
-    is_wokwi_simulation_goal,
-    parse_wokwi_directives,
-)
+try:
+    from .wokwi import (
+        DEFAULT_PROJECT_PATH,
+        WokwiExecutionError,
+        is_wokwi_simulation_goal,
+        parse_wokwi_directives,
+    )
+except ImportError:
+    from wokwi import (
+        DEFAULT_PROJECT_PATH,
+        WokwiExecutionError,
+        is_wokwi_simulation_goal,
+        parse_wokwi_directives,
+    )
 
 WOKWI_TOKEN_RE = re.compile(r"wok_[A-Za-z0-9_-]{40}")
 PLATFORMIO_CORE_VERSION = "6.2.0"
