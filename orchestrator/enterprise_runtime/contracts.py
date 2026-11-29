@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 import hashlib
 import json
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol, runtime_checkable
 
 PROTOCOL_VERSION = "1.0"
 
@@ -379,8 +380,6 @@ class WorkerRegistration:
 
 # Adapter contracts are structural: implementations may be local, remote, or hosted.
 # Runtime-checkable protocols let CI verify adapters without creating live resources.
-from collections.abc import Callable, Iterable
-from typing import Protocol, runtime_checkable
 
 
 @runtime_checkable
