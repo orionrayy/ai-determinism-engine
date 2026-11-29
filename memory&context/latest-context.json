@@ -90,9 +90,11 @@
       "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.json",
       "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.md",
       "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/record.md",
-      "public_summary_009_markdown_repaired": true,
-      "private_index_reconciled": true,
-      "status": "writes_created; readback_verification_pending"
+      "bubble009_public_markdown_repaired": true,
+      "bubble009_private_record_readback_verified": true,
+      "private_index_reconciled_through_bubble_010": true,
+      "public_index_reconciled_through_bubble_010": true,
+      "status": "VERIFIED_READBACK"
     },
     "wokwi_cli_integration": {
       "status": "merged_and_ci_verified",
@@ -108,7 +110,12 @@
       "simulation_timeout_max_ms": 60000,
       "actual_cloud_simulation": "not_verified; skipped on pull_request",
       "wokwi_cli_secret_status": "not_observed",
-      "cloudflare_runtime": "not_provisioned_or_mapped"
+      "cloudflare_runtime": "not_provisioned_or_mapped",
+      "post_merge_ci": {
+        "run_id": 46238497587,
+        "result": "success",
+        "tested_head": "5e44313f76a3f18813d0f063e2eb22c565ca164a"
+      }
     }
   },
   "cloudflare": {
