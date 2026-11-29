@@ -1,0 +1,52 @@
+name: Playwright Toolkit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tooling/playwright-free-first/**'
+      - '.github/workflows/playwright-toolkit.yml'
+  pull_request:
+    paths:
+      - 'tooling/playwright-free-first/**'
+      - '.github/workflows/playwright-toolkit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-toolkit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tooling/playwright-free-first
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser doctor
+        run: npm run doctor
+      - name: Run Playwright tests
+        run: npm test
+      - name: Upload test evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-toolkit-evidence
+          path: |
+            tooling/playwright-free-first/playwright-report/
+            tooling/playwright-free-first/test-results/
+          if-no-files-found: warn
+          retention-days: 14
