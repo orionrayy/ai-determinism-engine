@@ -15,6 +15,8 @@ on:
       - main
     paths:
       - "orchestrator/**"
+      - "examples/wokwi-esp32-hello/**"
+      - ".github/workflows/wokwi-firmware-validation.yml"
       - "control-plane/**"
       - "render.yaml"
       - "bridge_server.py"
@@ -48,6 +50,8 @@ on:
       - ".github/workflows/orchestrator-approval.yml"
       - ".github/actionlint.yaml"
       - "orchestrator/**"
+      - "examples/wokwi-esp32-hello/**"
+      - ".github/workflows/wokwi-firmware-validation.yml"
       - "control-plane/**"
       - ".github/workflows/bridge-deploy.yml"
       - "gateway.py"
