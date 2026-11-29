@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "wokwi-arena-collaboration",
+  "bubble_id": "bubble-010",
+  "date": "2026-11-29",
+  "source": "chatgpt-native",
+  "status": "verified",
+  "intent_summary": "Complete the Wokwi CLI and AI Orchestrator integration, validate it, merge it into main, and preserve a verified checkpoint.",
+  "user_message_summary": "The user authorizes proceeding with and completing the Wokwi and orchestration integration.",
+  "assistant_digest": "Implemented and merged PR #205 into main. Added a deterministic Wokwi CLI orchestration adapter, guarded firmware preparation, pinned CLI checksum verification, ESP32 PlatformIO fixture, diagram lint and manual cloud-simulation workflow, Serial Monitor evidence handling, quota-aware effect contracts, no-retry behavior for uncertain outcomes, and shared simulation concurrency control. Exact-head Orchestrator Tests and Wokwi Firmware Validation passed. The cloud-simulation step was skipped on pull_request events by design; WOKWI_CLI_TOKEN presence and actual cloud simulation remain unverified.",
+  "decisions": [
+    "Keep GitHub Actions as the Android-controlled execution environment; no local Android toolchain is required.",
+    "Use the official Wokwi CLI path as the implemented simulator adapter; do not claim a native ChatGPT MCP connection.",
+    "Cap each simulation at 60 seconds and serialize manual and orchestrated simulations through one shared concurrency group.",
+    "Block automatic retry and reconciliation for uncertain quota-consuming simulations.",
+    "Require WOKWI_CLI_TOKEN as a GitHub Actions repository secret; never request or expose the token in chat.",
+    "Keep Cloudflare unmodified; no mapped persistent Cloudflare runtime is currently required for this GitHub-hosted runner architecture."
+  ],
+  "constraints": [
+    "A passing firmware compile and circuit lint do not prove a cloud simulation passed.",
+    "Actual cloud simulation remains not verified until a manual dispatch or Live orchestration run completes with the expected Serial Monitor marker.",
+    "PlatformIO projects can be built automatically with pinned PlatformIO Core 6.2.0; other toolchains must provide the firmware path declared by wokwi.toml.",
+    "Wokwi simulation time is plan-limited; a Free account is not an unlimited cloud simulation runtime."
+  ],
+  "tasks": [
+    "For a real cloud simulation, configure the WOKWI_CLI_TOKEN repository secret in GitHub Settings > Secrets and variables > Actions, then run Wokwi Firmware Validation manually with a 30000 ms timeout.",
+    "Confirm Serial Monitor contains WOKWI_SIMULATION_PASS and inspect the short-retention artifact.",
+    "For orchestration-driven execution, use Actions > AI Orchestrator with Live enabled and a goal specifying project_path, timeout_ms, and expect_text."
+  ],
+  "evidence": [
+    "PR #205 merged: https://github.com/orionrayy/ai-determinism-engine/pull/205",
+    "Merge commit: https://github.com/orionrayy/ai-determinism-engine/commit/8364c88eb7a82ee673b58d5c2bc0453dc9a4f74e",
+    "Canonical memory checkpoint commit: https://github.com/orionrayy/ai-determinism-engine/commit/5e44313f76a3f18813d0f063e2eb22c565ca164a",
+    "Exact-head Orchestrator Tests run 46238269933: success.",
+    "Exact-head Wokwi Firmware Validation run 46238269936: success; PlatformIO build, Wokwi CLI checksum and circuit lint passed; cloud simulation step skipped on pull_request.",
+    "Post-merge Orchestrator Tests run 46238497587 on main head 5e44313f76a3f18813d0f063e2eb22c565ca164a: success.",
+    "Live account inventory previously confirmed no Cloudflare Workers, D1, KV, Durable Objects or Queues, and one Pages project without verified mapping to this repository."
+  ],
+  "projects": [
+    "ai-determinism-engine",
+    "wokwi",
+    "arena-chatgpt-collaboration"
+  ],
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/blob/main/memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/record.md",
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/.github/workflows/orchestrator.yml",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/.github/workflows/wokwi-firmware-validation.yml",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/orchestrator/wokwi.py",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/docs/guides/WOKWI_INTEGRATION.md",
+    "https://github.com/docs.wokwi.com/wokwi-ci/cli-usage",
+    "https://docs.wokwi.com/wokwi-ci/getting-started"
+  ]
+}
