@@ -311,7 +311,7 @@ def render_markdown(report: dict[str, Any]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--format", choices=("json", "markdown"), default="text")
+    parser.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     parser.add_argument("--output", type=Path, help="optional report path; never written by default")
     parser.add_argument("--strict", action="store_true", help="return non-zero when any check is not ready")
     args = parser.parse_args()
