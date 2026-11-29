@@ -34,12 +34,12 @@ RAW_FIELD_NAMES = {
     "conversation_dump", "entire_chat"
 }
 SECRET_PATTERNS = [
-    (re.compile(r"(?i)(api[_ -]?key|access[_ -]?token|refresh[_ -]?token|password|passwd|client[_ -]?secret)\\s*[:=]\\s*[\"']?[^\\s\"',;]+"), r"\\1=[REDACTED]"),
-    (re.compile(r"\\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\\b"), "[REDACTED_GITHUB_TOKEN]"),
-    (re.compile(r"\\bsk-[A-Za-z0-9_-]{20,}\\b"), "[REDACTED_API_KEY]"),
-    (re.compile(r"(?i)\\bBearer\\s+[^\\s,;]+"), "Bearer [REDACTED]"),
-    (re.compile(r"\\bAKIA[0-9A-Z]{16}\\b"), "[REDACTED_AWS_KEY]"),
-    (re.compile(r"\\bxox[baprs]-[A-Za-z0-9-]{10,}\\b"), "[REDACTED_SLACK_TOKEN]")
+    (re.compile(r"(?i)(api[_ -]?key|access[_ -]?token|refresh[_ -]?token|password|passwd|client[_ -]?secret)\s*[:=]\s*[\"']?[^\s\"',;]+"), r"\1=[REDACTED]"),
+    (re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"), "[REDACTED_GITHUB_TOKEN]"),
+    (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"), "[REDACTED_API_KEY]"),
+    (re.compile(r"(?i)\bBearer\s+[^\s,;]+"), "Bearer [REDACTED]"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[REDACTED_AWS_KEY]"),
+    (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"), "[REDACTED_SLACK_TOKEN]")
 ]
 
 def slug(value: str) -> str:
@@ -49,7 +49,7 @@ def slug(value: str) -> str:
     raw = value.strip()
     if not raw or raw in {".", ".."} or ".." in raw:
         raise ValueError("invalid path component")
-    if "/" in raw or "\\\\" in raw or any(ord(char) < 32 for char in raw):
+    if "/" in raw or "\\" in raw or any(ord(char) < 32 for char in raw):
         raise ValueError("path separators/control characters are forbidden")
     normalized = re.sub(r"[^a-zA-Z0-9._-]+", "-", raw).strip(".-_")
     if not normalized or normalized in {".", ".."} or ".." in normalized:
@@ -100,13 +100,12 @@ def validate_record(record: dict[str, Any]) -> None:
             raise ValueError(field + " must be a string")
         if field in {"conversation_id", "bubble_id", "intent_summary", "user_message_summary"} and not record[field].strip():
             raise ValueError(field + " must be non-empty")
-    # Validate the path components before constructing any output path.
     slug(record["source"])
     slug(record["conversation_id"])
     slug(record["bubble_id"])
 
 def canonical_bytes(record: dict[str, Any]) -> bytes:
-    return (json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+    return (json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 def record_digest(record: dict[str, Any]) -> str:
     payload = {key: value for key, value in record.items() if key != "content_sha256"}
@@ -139,7 +138,6 @@ def capture_record(record: dict[str, Any], root: Path) -> tuple[Path, str]:
             handle.flush()
             os.fsync(handle.fileno())
         try:
-            # Hard-link creation is atomic and refuses to overwrite an existing record.
             os.link(temp_path, output)
         except FileExistsError:
             if output.read_bytes() == payload:
@@ -174,10 +172,10 @@ def command_expand(args: argparse.Namespace) -> int:
     print(json.dumps(record, ensure_ascii=False, indent=2))
     if args.vault_file:
         vault_path = Path(args.vault_file)
-        print("\\n--- EXPANDED PRIVATE RECORD ---\\n")
+        print("\n--- EXPANDED PRIVATE RECORD ---\n")
         print(vault_path.read_text(encoding="utf-8"))
     else:
-        print("\\nPrivate expansion pointer: " + str(record.get("private_vault_ref", "")), file=sys.stderr)
+        print("\nPrivate expansion pointer: " + str(record.get("private_vault_ref", "")), file=sys.stderr)
         print("Fetch the referenced private vault file through the authorized GitHub connector, then pass it with --vault-file.", file=sys.stderr)
     return 0
 
@@ -193,7 +191,7 @@ def main() -> int:
     validate.set_defaults(func=command_validate)
     expand = sub.add_parser("expand", help="read a summary and optionally append an expanded private vault record")
     expand.add_argument("--file", required=True, help="sanitized summary JSON")
-    expand.add_argument("--vault-file", help="private expanded record previously retrieved through an authorized connector")
+    expand.add_argument("--vault-file", help="private expanded record retrieved through an authorized connector")
     expand.set_defaults(func=command_expand)
     args = parser.parse_args()
     try:
