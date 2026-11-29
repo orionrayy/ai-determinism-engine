@@ -375,3 +375,108 @@ class WorkerRegistration:
             "network_class": self.network_class, "resources": dict(self.resources),
             "health": dict(self.health), "drain_state": dict(self.drain_state),
         }
+
+
+# Adapter contracts are structural: implementations may be local, remote, or hosted.
+# Runtime-checkable protocols let CI verify adapters without creating live resources.
+from collections.abc import Callable, Iterable
+from typing import Protocol, runtime_checkable
+
+
+@runtime_checkable
+class ArtifactStore(Protocol):
+    def put_bytes(self, key: str, data: bytes) -> str: ...
+    def get_bytes(self, key: str) -> bytes: ...
+    def exists(self, key: str) -> bool: ...
+    def delete(self, key: str) -> None: ...
+
+
+@runtime_checkable
+class WorkflowStore(Protocol):
+    def write_snapshot(
+        self,
+        workflow_id: str,
+        tenant_id: str,
+        state: dict[str, Any],
+        *,
+        generation: int,
+        watermark: int,
+        artifact_refs: Iterable[dict[str, Any]] = (),
+    ) -> Any: ...
+    def reconstruct(
+        self,
+        workflow_id: str,
+        reducer: Callable[[dict[str, Any], Any], dict[str, Any]],
+    ) -> dict[str, Any]: ...
+    def verify(
+        self,
+        workflow_id: str,
+        reducer: Callable[[dict[str, Any], Any], dict[str, Any]],
+    ) -> bool: ...
+
+
+@runtime_checkable
+class EventStore(Protocol):
+    def append_event(
+        self,
+        workflow_id: str,
+        event_type: str,
+        payload: dict[str, Any],
+        *,
+        sequence: int,
+    ) -> Any: ...
+    def load_manifest(self, workflow_id: str) -> Any: ...
+
+
+@runtime_checkable
+class LeaseStore(Protocol):
+    def acquire_lease(self, workflow_id: str) -> Any: ...
+    def renew_lease(self, workflow_id: str, fence_epoch: int) -> Any: ...
+    def release_lease(self, workflow_id: str, fence_epoch: int) -> None: ...
+
+
+@runtime_checkable
+class EffectStore(Protocol):
+    def claim_effect(
+        self,
+        workflow_id: str,
+        effect_id: str,
+        semantic_digest: str,
+        fence_epoch: int,
+    ) -> Any: ...
+    def complete_effect(
+        self,
+        workflow_id: str,
+        effect_id: str,
+        semantic_digest: str,
+        fence_epoch: int,
+        output_sha256: str = "",
+    ) -> None: ...
+    def resolve_effect(
+        self,
+        workflow_id: str,
+        effect_id: str,
+        semantic_digest: str,
+        fence_epoch: int,
+        *,
+        outcome: str,
+        output_sha256: str = "",
+    ) -> None: ...
+    def inspect_effect(self, workflow_id: str, effect_id: str) -> dict[str, Any]: ...
+
+
+@runtime_checkable
+class CapabilityRegistry(Protocol):
+    def register(self, manifest: SkillManifest, *, verify_digest: bool = True) -> None: ...
+    def get(self, skill_id: str, version: str) -> SkillManifest: ...
+    def authorize(
+        self,
+        envelope: TaskEnvelope,
+        *,
+        trust_level: str,
+        network_class: str,
+        free_only: bool,
+        granted_permissions: Mapping[str, Any] | None = None,
+    ) -> SkillManifest: ...
+    def list(self) -> tuple[SkillManifest, ...]: ...
+    def health(self) -> dict[str, Any]: ...
