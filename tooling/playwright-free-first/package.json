@@ -1,0 +1,22 @@
+{
+  "name": "playwright-free-first-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first, free-first browser automation and deterministic smoke testing with Playwright.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22 <27" },
+  "scripts": {
+    "preflight": "node scripts/preflight.mjs",
+    "setup": "node scripts/preflight.mjs && playwright install chromium",
+    "doctor": "node scripts/doctor.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:chromium": "playwright test --project=chromium",
+    "report": "playwright show-report playwright-report",
+    "codegen": "playwright codegen",
+    "capture": "node scripts/capture.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.65.1" }
+}
