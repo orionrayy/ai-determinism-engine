@@ -68,8 +68,16 @@ class CaptureBubbleTests(unittest.TestCase):
                 capture_bubble.capture_record(record, Path(tmp))
 
     def test_path_traversal_is_rejected(self):
-        with self.assertRaises(ValueError):
-            capture_bubble.slug("../outside")
+        for value in ("../outside", "..\\\\outside", "folder/child", "folder\\\\child"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                capture_bubble.slug(value)
+
+    def test_schema_version_is_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record = sample()
+            del record["schema_version"]
+            with self.assertRaises(ValueError):
+                capture_bubble.capture_record(record, Path(tmp))
 
     def test_unknown_status_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -77,6 +85,18 @@ class CaptureBubbleTests(unittest.TestCase):
             record["status"] = "PASS"
             with self.assertRaises(ValueError):
                 capture_bubble.capture_record(record, Path(tmp))
+
+    def test_record_digest_is_stable(self):
+        record = sample()
+        self.assertEqual(capture_bubble.record_digest(record), capture_bubble.record_digest(dict(record)))
+
+    def test_validation_accepts_captured_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, _ = capture_bubble.capture_record(sample(), Path(tmp))
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            without_digest = {key:value for key,value in saved.items() if key != "content_sha256"}
+            capture_bubble.validate_record(without_digest)
+            self.assertEqual(saved["content_sha256"], capture_bubble.record_digest(saved))
 
 
 if __name__ == "__main__":
