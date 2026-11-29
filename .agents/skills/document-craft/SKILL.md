@@ -1,7 +1,7 @@
 ---
 name: document-craft
 description: Write, revise, research, and quality-check academic papers, essays, practicum/lab reports, internship reports, proposals, and professional documents in a natural, evidence-grounded voice.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Document Craft
@@ -73,3 +73,114 @@ Check these items against the source material and deliverable:
 ## Compact runtime guidance
 
 For research nodes, prioritize verified source discovery and capture source metadata; do not draft unsupported conclusions. For drafting nodes, write from the requirement checklist and evidence notes. For critic/validation nodes, check omissions, fabricated claims, repetition, citation mismatches, formatting, and whether the prose actually answers the assignment. Keep the author’s actual voice where writing samples are supplied, and never claim the work reflects experiences the user did not provide.
+
+
+## Source-first document engineering — mandatory for every document task
+
+This section applies to every DOCX, PDF, report, school/college assignment, PKL/internship report, proposal, letter, spreadsheet-derived report, booklet and other paginated deliverable. It applies to new documents and revisions. The source template, current client brief, rubric and supplied evidence take precedence over generic design preferences.
+
+### 1. Establish the document contract before drafting
+
+1. Identify the exact deliverable, audience, document family, language, rubric, current source version, required output formats and acceptance criteria.
+2. Inspect the supplied template and source assets directly. Record its section order, page dimensions, margins, fonts, sizes, line spacing, paragraph indents, heading hierarchy, header/footer, numbering, tables, figure captions, logo usage, signature blocks, page breaks and appendix conventions.
+3. Separate rules into:
+   - **Explicit:** stated in the brief/rubric or visible in an authoritative template.
+   - **Observed:** measured from the supplied source document.
+   - **Reported:** described by the client but not independently verified.
+   - **Inferred:** a cautious interpretation; label it.
+   - **Unknown:** not supplied or unreadable; leave blank or mark for confirmation.
+4. Pin a document profile to the exact template/version. Do not silently change page size, orientation, margins, typeface, logo, color palette, section order or signature layout.
+5. Preserve the source document's actual genre. A school form, official report, academic paper, company SOP and editorial brochure must not be forced into one generic visual system. Fidelity wins over decorative novelty.
+6. Do not rebuild from an outdated draft when a newer editable source exists. Confirm source filename/version, page count, section map and relevant recent edits before modifying.
+7. Never invent personal observations, attendance, journal entries, company structure, staff roles, signatures, dates, procedure steps, citation metadata or approval status. When an image is unclear, retain the original and label the transcription as unreadable rather than guessing.
+
+### 2. Build semantic structure before visual formatting
+
+1. Create a semantic outline mapping every requested section, sub-section, table, figure, appendix and source to its destination.
+2. Preserve the required order. Do not add, remove, merge or split sections simply to make page composition easier.
+3. Define reusable paragraph, heading, caption, table, list, signature and footer styles before applying direct formatting. Avoid global formatting mutations that leak into unrelated paragraphs or table cells.
+4. Use actual Word structures for meaning: heading styles, numbered lists, table header rows, page/section breaks, captions and bookmarks where appropriate. Do not simulate all layout with spaces, tabs, text boxes or copied paragraphs.
+5. Map content dependencies: heading → TOC entry; figure/table → list entry; caption → source image/table; footnote/citation → reference; section → page-numbering regime.
+6. Keep every repeated element consistent across pages: heading size/weight/spacing, caption grammar, table header treatment, signature alignment, footer position, list indent and section margins.
+7. Use empty space intentionally. Do not fill a page with fabricated text, shrink body font globally, or compress margins globally to avoid a sparse page. Investigate the page break, grouping and content hierarchy first.
+
+### 3. Typography, geometry and alignment controls
+
+1. Measure page geometry from DOCX section properties and verify it again in rendered PDF. A centered paragraph can still look off-center when its parent cell, table, image width or inherited first-line indent is wrong.
+2. Inspect all sections independently for page size, portrait/landscape orientation, margins, gutter, headers, footers, numbering restarts and section linkage. If the requested profile requires A4 portrait, any other section orientation or dimension is a blocking defect unless a source-backed exception exists.
+3. Inspect inherited OOXML formatting, including paragraph indents, tabs, keep-with-next, keep-lines-together, widow/orphan settings, table cell margins, row heights, grid widths, page/section breaks and run-level bold/italic/font overrides.
+4. Validate both Normal/style-level formatting and direct run-level formatting. A correct Normal style does not prove every paragraph is correct.
+5. Bold is semantic emphasis, not decoration. Reserve it for the hierarchy defined by the profile: document/section titles, heading roles, labels or key names where the source uses them. Detect accidental all-bold or inherited bold blocks.
+6. Match paragraph alignment to content purpose: body prose usually follows the template's alignment; long descriptions inside narrow table cells should not be fully justified when this creates large word gaps. Center captions and images only after removing inherited indents.
+7. Check symmetry by content axes, not by eyeballing the page edge alone: equal column widths, consistent centerlines, equal image gutters, matched signature baselines, consistent left/right margins and footer clearance.
+8. Signature groups must have adequate real signing space, predictable baseline positions, equal column widths where appropriate and a safe gap above the page number/footer. Do not vertically center signature blocks by default when the template places them near the lower portion of the page.
+9. For charts/organization structures, preserve every source-visible node, label, grouping and connector topology. A simplified summary is not a faithful reconstruction. Mark blocked, obscured or unreadable labels explicitly; do not infer missing reporting lines.
+10. For images, preserve aspect ratio, intended crop and readable scale. Never stretch a logo, chart, stamp or certificate to force a fit. Keep a figure title/caption with its figure.
+
+### 4. Multi-step screenshot and render QA — mandatory when rendering is available
+
+A DOCX save, ZIP integrity check, PDF openability or automated layout score is not visual acceptance. Use this sequence for every substantial document build and after every visual mutation:
+
+**Step A — Baseline capture**
+- Render the original template and current source DOCX to PDF using a declared renderer.
+- Record renderer/version, fonts where available, source file hash, PDF hash, page count and page dimensions.
+- Capture baseline screenshots before editing so the final can be compared against the actual source, not memory.
+
+**Step B — Global navigation**
+- Render every final PDF page to images at a readable resolution (target 150–200 dpi or equivalent).
+- Build contact sheets that cover every page with page labels and consistent thumbnail scale. Use contact sheets to locate global density shifts, missing pages, inconsistent margins, unusual orientation, blank/near-empty pages and abrupt style changes.
+- A contact sheet is navigation, not detailed sign-off. Never infer small text, fine alignment or clipping from thumbnails alone.
+
+**Step C — Full-resolution inspection**
+- Inspect every changed page at full resolution, plus the immediately preceding and following pages.
+- Always inspect high-risk zones: cover; front matter; approval/signature pages; TOC; lists of figures/tables; chapter starts/ends; pages around section breaks; tables spanning pages; diagrams and charts; bibliography; appendices; landscape or exceptional sections.
+- Inspect top, middle and bottom of each page, including footer/page number and binding margin. Check cut-off text, orphans/widows, split headings, isolated captions, table row breaks, figure scaling, overlapping content, text wrapping, paragraph indentation and intentional/unintentional whitespace.
+- For diagrams, verify connector endpoints, branch topology, label/node completeness and relationship direction against the source image or source data.
+
+**Step D — Controlled correction**
+- Change only identified defects. Record each change, intended page/element, source property changed and expected collateral effects.
+- Do not fix an image's visual centering by moving unrelated text or changing all section margins. Check inherited table/paragraph styles before manual nudging.
+- Any content, font, style, section, image, page-break, table-width or numbering change invalidates affected-page QA and page-map QA.
+
+**Step E — Re-render and compare**
+- Re-render the entire document after each meaningful mutation, not just the edited page.
+- Repeat contact sheets for all pages. Open changed pages and neighboring pages at full resolution.
+- Compare before/after images at the pixel level where possible. Classify each changed page as expected, collateral-but-acceptable or regression. Investigate page-count shifts and every non-target page that moved.
+- Confirm the rendered PDF is generated from the exact DOCX being delivered. Do not inspect one version and link another.
+
+**Step F — Page and structure synchronization**
+- Recompute physical PDF page indexes separately from displayed page labels.
+- Verify cover suppression, Roman/Arabic page-number sequences, section restarts, TOC entries and all list-of-figure/list-of-table page labels against the final render.
+- Reconcile every heading, caption, figure and table against its actual rendered page. No stale TOC or list entries may be carried forward after pagination changes.
+- Verify all requested content is present and in the correct section; no page has been silently omitted, duplicated or reordered.
+
+**Step G — Final evidence bundle**
+- Deliver the editable source and rendered PDF from the same build.
+- Verify DOCX ZIP/OOXML integrity, PDF preflight, page count, page dimensions, encryption status, and relevant accessibility/table/image checks.
+- Generate a manifest with exact artifact hashes and renderer/version metadata where tooling allows.
+- Report the exact pages inspected, checks passed, warnings remaining, and what was not measured. Never claim that all non-target pages are pixel-identical without a complete diff proving it.
+
+### 5. Four independent acceptance gates
+
+A document cannot be called ready solely because one gate passed:
+
+1. **Content integrity:** scope, facts, source support, completeness, terminology and client/template fidelity.
+2. **Layout integrity:** DOCX structure, geometry, styles, pagination, page numbering, tables, figures, captions and references.
+3. **Visual composition:** balance, rhythm, hierarchy, density, margins, alignment, whitespace, typography, symmetry and source-faithful diagrams.
+4. **Reader usability/accessibility:** navigation, readable labels, semantic table headers, alternative text, practical find-and-understand tasks where applicable.
+
+Automated geometry checks are diagnostics, not aesthetic judgment. Reader-task tests are not eye-tracking. Eye-tracking is NOT_MEASURED unless actual instrumentation/protocol was used. Mechanical PASS is not user acceptance or institutional sign-off.
+
+### 6. Release states
+
+Use explicit states and do not collapse them:
+- `SOURCE_REVIEWED`
+- `DRAFT_BUILT`
+- `RENDERED`
+- `STRUCTURE_VERIFIED`
+- `VISUAL_QA_COMPLETE`
+- `READY_FOR_USER_REVIEW`
+- `USER_ACCEPTED`
+- `INSTITUTIONAL_SIGNOFF_PENDING` / `INSTITUTIONAL_SIGNED`
+
+A blank signature field remains blank. A technically valid document may still be awaiting human or institutional review.
