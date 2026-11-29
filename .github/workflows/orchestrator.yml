@@ -163,6 +163,16 @@ jobs:
           restore-keys: |
             orchestrator-research-v1-
 
+      - name: Prepare Wokwi firmware for live simulation
+        if: contains(toJSON(github.event), 'wokwi')
+        shell: bash
+        env:
+          ORCHESTRATOR_GOAL: ${{ steps.goal.outputs.goal }}
+          ORCHESTRATOR_LIVE: ${{ inputs.live && 'true' || 'false' }}
+          ORCHESTRATOR_REQUESTED_MODE: ${{ github.event.client_payload.requested_mode || 'dry-run' }}
+          WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+        run: python3 -m orchestrator.wokwi_prepare
+
       - name: Install verified Wokwi CLI (only when token is configured)
         shell: bash
         env:
@@ -251,6 +261,7 @@ jobs:
             **/.orchestrator-artifacts/wokwi-serial-*.log
           if-no-files-found: ignore
           retention-days: 3
+          include-hidden-files: true
 
       - name: Persist state
         if: always()
