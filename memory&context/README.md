@@ -38,3 +38,10 @@ Use tools/capture_bubble.py to validate and write a sanitized public record from
 Native ChatGPT does not expose a verified webhook that automatically forwards every user bubble into this repository. ChatGPT Memory is selective and is not a full transcript archive. Full historic import requires a user-initiated ChatGPT data export and a reviewed import into the private vault.
 
 ChatGPT custom MCP server connections are currently documented for Business and Enterprise/Edu, not this user's Free plan. Use built-in connected GitHub access when available; report exact limitations if a future chat is read-only or lacks the connector.
+
+## Current context pointers
+
+- [Latest context checkpoint](latest-context.json)
+- [Per-bubble archive index](INDEX.md)
+- [Startup checklist](startup/CHAT_STARTUP_CHECKLIST.md)
+- [Capture/validate/expand CLI](tools/capture_bubble.py)
