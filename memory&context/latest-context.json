@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-11-29",
   "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-008",
-  "bubble_count": 8,
+  "latest_bubble_id": "bubble-009",
+  "bubble_count": 9,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "readback_verified_for_bubble_001_through_bubble_008"
+    "verification": "readback_verification_pending_for_bubble_009"
   },
   "arena": {
     "handshake_issue": 202,
@@ -84,6 +84,15 @@
         "pages_projects": 1
       },
       "unmapped_pages_project": "testijofue1"
+    },
+    "memory_capture": {
+      "bubble_id": "bubble-009",
+      "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-009/summary.json",
+      "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-009/record.md",
+      "public_record_created": true,
+      "private_record_created": true,
+      "prior_private_index_drift": "bubble-008 existed but was omitted from private INDEX.md; index entry added in this branch",
+      "status": "branch_records_created; readback_and_CI_pending"
     }
   },
   "cloudflare": {
