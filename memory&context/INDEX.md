@@ -9,7 +9,7 @@ Updated: 2026-11-29
 - Public summaries: memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Detailed private records: orionrayy/project-memory-and-database, memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Exact original timestamps: unavailable for earlier bubbles; date-only metadata is used.
-- Capture status: PARTIAL. Seven sanitized summaries are staged in PR #201; seven expanded private records are verified in the private vault. Public summaries become canonical only after PR #201 is merged.
+- Capture status: VERIFIED. Seven sanitized summaries are merged on main; seven expanded private records are verified in the private vault.
 - Setup checkpoint: [arena-chatgpt-memory-setup.md](checkpoints/2026-11-29/arena-chatgpt-memory-setup.md)
 
 ## Quick links
