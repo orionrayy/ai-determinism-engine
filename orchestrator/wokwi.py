@@ -246,16 +246,25 @@ def _prepare_serial_log(project: Path, relative_path: Path, token: str) -> tuple
         raise WokwiExecutionError("Serial log directory is unsafe or unavailable.") from exc
 
     log_path = project / relative_path
+    if log_path.is_symlink():
+        raise WokwiExecutionError("Refusing a symlinked Wokwi serial evidence file.")
     try:
-        raw = log_path.read_bytes()
-    except OSError as exc:
+        resolved_log = log_path.resolve(strict=True)
+        resolved_log.relative_to(project.resolve(strict=True))
+        if not resolved_log.is_file():
+            raise WokwiExecutionError("Wokwi Serial Monitor evidence is not a regular file.")
+        file_size = resolved_log.stat().st_size
+        with resolved_log.open("rb") as handle:
+            if file_size > MAX_SERIAL_LOG_BYTES:
+                handle.seek(file_size - MAX_SERIAL_LOG_BYTES)
+            raw = handle.read(MAX_SERIAL_LOG_BYTES)
+    except WokwiExecutionError:
+        raise
+    except (OSError, ValueError) as exc:
         raise WokwiExecutionError(
-            "Wokwi CLI did not produce its declared Serial Monitor log; simulation outcome is uncertain.",
+            "Wokwi CLI did not produce a safe Serial Monitor log; simulation outcome is uncertain.",
             uncertain=True,
         ) from exc
-
-    if len(raw) > MAX_SERIAL_LOG_BYTES:
-        raw = raw[-MAX_SERIAL_LOG_BYTES:]
     decoded = raw.decode("utf-8", "replace")
     sanitized = _redact_text(decoded, token)
     encoded = sanitized.encode("utf-8")
