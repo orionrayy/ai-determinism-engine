@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "updated_at": "2026-11-29",
-  "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-010",
-  "bubble_count": 10,
+  "conversation_id": "document-quality-standard-refresh",
+  "latest_bubble_id": "bubble-002",
+  "bubble_count": 2,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -14,8 +14,8 @@
   },
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
-    "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "readback_verified_for_bubble_001_through_bubble_010"
+    "path": "memory&context/chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/",
+    "verification": "bubble-001 and bubble-002 are being read back from their review branches; PR #11 pending"
   },
   "arena": {
     "handshake_issue": 202,
@@ -116,6 +116,29 @@
         "result": "success",
         "tested_head": "5e44313f76a3f18813d0f063e2eb22c565ca164a"
       }
+    },
+    "document_quality_standards": {
+      "status": "review_branches_created_ci_verification_pending",
+      "orchestration_repository": "orionrayy/ai-determinism-engine",
+      "orchestration_branch": "docs/document-quality-standard-20261129-rebased",
+      "project_skripsi_repository": "orionrayy/project-SKRIPSI",
+      "project_skripsi_pr": 6,
+      "private_vault_repository": "orionrayy/project-memory-and-database",
+      "private_vault_pr": 11,
+      "standards": [
+        "Document Craft 1.1.0",
+        "DOCUMENT_PRODUCTION_STANDARD_V1.md",
+        "DOCUMENT_FIDELITY_AND_VISUAL_QA_STANDARD_V1.md"
+      ],
+      "gates": [
+        "source/template fidelity",
+        "OOXML/layout integrity",
+        "full-document screenshot QA and diffs",
+        "TOC/page-map synchronization",
+        "reader usability/accessibility"
+      ],
+      "custom_instructions_file_characters": 1436,
+      "product_settings_updated": false
     }
   },
   "cloudflare": {
@@ -140,10 +163,174 @@
     "new_chat_bootstrap": "documented_and_custom_instructions_user_reported_active"
   },
   "next_actions": [
-    "Configure WOKWI_CLI_TOKEN as a GitHub Actions repository secret without placing the value in chat.",
-    "Run Actions > Wokwi Firmware Validation manually with timeout_ms=30000 and verify WOKWI_SIMULATION_PASS in the Serial Monitor artifact.",
-    "Alternatively run AI Orchestrator with Live=true and goal specifying project_path=examples/wokwi-esp32-hello, timeout_ms=30000, and expect_text=WOKWI_SIMULATION_PASS.",
-    "Use the connected GitHub Actions execution path for Android-controlled orchestration; keep Cloudflare runtime unmapped until exact resources are verified.",
-    "Attempt a distinct idempotent capture on each tool-enabled user turn; report BLOCKED/PARTIAL when connectors are unavailable."
-  ]
+    "Verify CI for the clean orchestration PR, Project-SKRIPSI PR #6 and private vault PR #11.",
+    "Reconcile any failing check, then merge only validated document-standard and memory changes into main.",
+    "Read back each canonical main file and validate memory bubble records.",
+    "Manually paste the 1,436-character Custom Instructions bootstrap into ChatGPT Settings if product-level persistence is desired."
+  ],
+  "previous_conversation": {
+    "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
+    "latest_bubble_id": "bubble-010",
+    "bubble_count": 10,
+    "control_plane": {
+      "repository": "orionrayy/ai-determinism-engine",
+      "branch": "main",
+      "canonical_memory": "ORCHESTRATION_MEMORY.md",
+      "profile": "CHATGPT_AGENT_PROFILE.md",
+      "custom_instructions": "CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md",
+      "memory_root": "memory&context/"
+    },
+    "arena": {
+      "handshake_issue": 202,
+      "bridge_pr": 201,
+      "status": "handshake_verified; bridge_merged; pull_based_handoff_only",
+      "active_session_branch_pattern": "arena/<session-id>-<repo>",
+      "cloudflare_access": "not_available_in_audited_arena_sandbox",
+      "handshake_issue_status": "closed_completed"
+    },
+    "current_work": {
+      "pr_201_status": "merged",
+      "pr_201_merge_required_for_main_visibility": true,
+      "initial_ci_run": 46234036958,
+      "initial_ci_result": "success_on_pre-JSON-record-head",
+      "initial_failure": "path traversal test exposed slug normalization defect; fix and expanded tests committed, rerun pending",
+      "latest_ci_result": "success",
+      "latest_ci_expected_records": 7,
+      "digest_correction": "bubble-007 SHA-256 typo corrected in commit 2dfe184a62e4383f40138df76751f28dd43bc159",
+      "latest_ci_run": 46235680483,
+      "latest_ci_run_number": 28,
+      "latest_ci_head": "07408ca3a0cdc4775aedaf152c38a650a5c9d96d",
+      "latest_ci_tests": 9,
+      "latest_ci_records": 7,
+      "validation_note": "GitHub Actions run #28 passed on the final PR head: 9/9 unit tests and 7/7 summary.json records. The merged tree was read back from main. Seven expanded private records were read back.",
+      "pr_201_title": "feat(memory): add Arena–ChatGPT bridge and persistent context foundation",
+      "pr_201_head": "07408ca3a0cdc4775aedaf152c38a650a5c9d96d",
+      "pr_201_base": "main",
+      "pr_201_mergeable": true,
+      "pr_201_draft": false,
+      "pr_201_merged": true,
+      "main_ahead_since_merge_base": 2,
+      "main_recent_changes": [
+        "Playwright free-first toolkit",
+        "Playwright remote Wokwi workflow",
+        "ORCHESTRATION_MEMORY.md checkpoint"
+      ],
+      "chatgpt_pr_comment_id": 7252007772,
+      "cloudflare_historical_inventory_superseded": true,
+      "cloudflare_audit_doc": "CLOUDFLARE_CONNECTION_AUDIT_2026-11-29.md",
+      "cloudflare_integration_contract_updated": true,
+      "pr_201_merge_commit": "4a2a13b0505dbb593c391ddeede0d3e101b9769f",
+      "pr_201_merged_at": "2026-11-29T06:56:39Z",
+      "canonical_memory_update_commit": "32dc88b1ac1632f2dba7a6c8d785452f3b399bc1",
+      "public_setup_checkpoint_commit": "9543106a842c16dfad8b39b6a4f3f65af319d022",
+      "issue_202_status": "closed_completed",
+      "issue_202_closed_at": "2026-11-29T06:58:17Z",
+      "wokwi_remote_browser": {
+        "status": "available_read_only_on_main",
+        "workflow": ".github/workflows/playwright-remote-wokwi.yml",
+        "latest_verified_run": 46232630707,
+        "artifact_id": 15298906612,
+        "artifact_expires_at": "2026-12-02T06:15:43Z",
+        "scope": "public_wokwi_page_inspection_only"
+      },
+      "orchestration_runtime": {
+        "github_repository_access": "verified",
+        "arena_bridge": "merged",
+        "bridge_ci_run": 46235680483,
+        "cloudflare_runtime": "not_available_or_not_mapped",
+        "live_inventory": {
+          "workers": 0,
+          "d1": 0,
+          "kv": 0,
+          "durable_objects": 0,
+          "queues": 0,
+          "pages_projects": 1
+        },
+        "unmapped_pages_project": "testijofue1"
+      },
+      "memory_capture": {
+        "bubble_id": "bubble-010",
+        "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.json",
+        "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.md",
+        "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/record.md",
+        "bubble009_public_markdown_repaired": true,
+        "bubble009_private_record_readback_verified": true,
+        "private_index_reconciled_through_bubble_010": true,
+        "public_index_reconciled_through_bubble_010": true,
+        "status": "VERIFIED_READBACK"
+      },
+      "wokwi_cli_integration": {
+        "status": "merged_and_ci_verified",
+        "pull_request": 205,
+        "merge_commit": "8364c88eb7a82ee673b58d5c2bc0453dc9a4f74e",
+        "canonical_memory_commit": "5e44313f76a3f18813d0f063e2eb22c565ca164a",
+        "exact_head_before_merge": "3c0934b22d573c076739451f35b10a1d09223b2a",
+        "orchestrator_tests_run": 46238269933,
+        "wokwi_firmware_validation_run": 46238269936,
+        "post_merge_orchestrator_tests_run": 46238497587,
+        "cli_version": "0.29.1",
+        "simulation_timeout_default_ms": 30000,
+        "simulation_timeout_max_ms": 60000,
+        "actual_cloud_simulation": "not_verified; skipped on pull_request",
+        "wokwi_cli_secret_status": "not_observed",
+        "cloudflare_runtime": "not_provisioned_or_mapped",
+        "post_merge_ci": {
+          "run_id": 46238497587,
+          "result": "success",
+          "tested_head": "5e44313f76a3f18813d0f063e2eb22c565ca164a"
+        }
+      },
+      "document_quality_standards": {
+        "status": "review_branches_created_ci_verification_pending",
+        "orchestration_repository": "orionrayy/ai-determinism-engine",
+        "orchestration_branch": "docs/document-quality-standard-20261129-rebased",
+        "project_skripsi_repository": "orionrayy/project-SKRIPSI",
+        "project_skripsi_pr": 6,
+        "private_vault_repository": "orionrayy/project-memory-and-database",
+        "private_vault_pr": 11,
+        "standards": [
+          "Document Craft 1.1.0",
+          "DOCUMENT_PRODUCTION_STANDARD_V1.md",
+          "DOCUMENT_FIDELITY_AND_VISUAL_QA_STANDARD_V1.md"
+        ],
+        "gates": [
+          "source/template fidelity",
+          "OOXML/layout integrity",
+          "full-document screenshot QA and diffs",
+          "TOC/page-map synchronization",
+          "reader usability/accessibility"
+        ],
+        "custom_instructions_file_characters": 1436,
+        "product_settings_updated": false
+      }
+    },
+    "cloudflare": {
+      "audit_date": "2026-11-29",
+      "current_connected_account_matches_old_repo_mapping": false,
+      "workers": 0,
+      "d1_databases": 0,
+      "kv_namespaces": 0,
+      "durable_object_namespaces": 0,
+      "queues": 0,
+      "pages_projects": 1,
+      "unmapped_pages_project": "testijofue1",
+      "latest_pages_deployment_status": "success",
+      "latest_pages_deployment_date": "2026-11-25",
+      "provisioning_performed": false
+    },
+    "chatgpt": {
+      "product_personality_setting": "Profesional",
+      "custom_instructions_file_characters": 1286,
+      "custom_instructions_saved_in_product_settings": "user_reported_enabled_2026-11-29",
+      "native_bubble_auto_webhook": "not_available_or_not_verified",
+      "new_chat_bootstrap": "documented_and_custom_instructions_user_reported_active"
+    },
+    "next_actions": [
+      "Configure WOKWI_CLI_TOKEN as a GitHub Actions repository secret without placing the value in chat.",
+      "Run Actions > Wokwi Firmware Validation manually with timeout_ms=30000 and verify WOKWI_SIMULATION_PASS in the Serial Monitor artifact.",
+      "Alternatively run AI Orchestrator with Live=true and goal specifying project_path=examples/wokwi-esp32-hello, timeout_ms=30000, and expect_text=WOKWI_SIMULATION_PASS.",
+      "Use the connected GitHub Actions execution path for Android-controlled orchestration; keep Cloudflare runtime unmapped until exact resources are verified.",
+      "Attempt a distinct idempotent capture on each tool-enabled user turn; report BLOCKED/PARTIAL when connectors are unavailable."
+    ]
+  }
 }
