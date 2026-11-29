@@ -311,6 +311,20 @@ def execute_wokwi_simulation(node: Any, repository_root: Path) -> dict[str, Any]
             "WOKWI_CLI_TOKEN is missing or invalid. Add the token as a GitHub Actions repository secret; do not paste it into a prompt."
         )
 
+    workflow_id = str(node_input.get("workflow_id") or "workflow")
+    node_id = str(getattr(node, "id", "wokwi") or "wokwi")
+    identity = hashlib.sha256(f"{workflow_id}:{node_id}".encode("utf-8")).hexdigest()[:16]
+    serial_relative = Path(".orchestrator-artifacts") / f"wokwi-serial-{identity}.log"
+    artifact_dir = project / ".orchestrator-artifacts"
+    try:
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        artifact_dir.resolve(strict=True).relative_to(project.resolve(strict=True))
+    except (OSError, ValueError) as exc:
+        raise WokwiExecutionError("Serial log directory is unsafe or unavailable.") from exc
+    serial_log_path = project / serial_relative
+    if os.path.lexists(str(serial_log_path)):
+        raise WokwiExecutionError("Refusing to overwrite evidence from a previous Wokwi attempt.")
+
     cli = shutil.which("wokwi-cli")
     if not cli:
         raise WokwiExecutionError("Verified Wokwi CLI binary is not installed on this runner.")
@@ -326,20 +340,6 @@ def execute_wokwi_simulation(node: Any, repository_root: Path) -> dict[str, Any]
             "Wokwi CLI version check failed: " + _redact_text(version_output, token)[-2_000:]
         )
     cli_version = _redact_text(version_output.strip(), token)[:120]
-
-    workflow_id = str(node_input.get("workflow_id") or "workflow")
-    node_id = str(getattr(node, "id", "wokwi") or "wokwi")
-    identity = hashlib.sha256(f"{workflow_id}:{node_id}".encode("utf-8")).hexdigest()[:16]
-    serial_relative = Path(".orchestrator-artifacts") / f"wokwi-serial-{identity}.log"
-    artifact_dir = project / ".orchestrator-artifacts"
-    try:
-        artifact_dir.mkdir(parents=True, exist_ok=True)
-        artifact_dir.resolve(strict=True).relative_to(project.resolve(strict=True))
-    except (OSError, ValueError) as exc:
-        raise WokwiExecutionError("Serial log directory is unsafe or unavailable.") from exc
-    serial_log_path = project / serial_relative
-    if os.path.lexists(str(serial_log_path)):
-        raise WokwiExecutionError("Refusing to overwrite evidence from a previous Wokwi attempt.")
 
     command = [
         cli,
