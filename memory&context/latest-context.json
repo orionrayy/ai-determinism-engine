@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-11-29",
+  "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
+  "latest_bubble_id": "bubble-007",
+  "bubble_count": 7,
+  "control_plane": {
+    "repository": "orionrayy/ai-determinism-engine",
+    "branch": "docs/arena-chatgpt-agent-bridge-20261129",
+    "canonical_memory": "ORCHESTRATION_MEMORY.md",
+    "profile": "CHATGPT_AGENT_PROFILE.md",
+    "custom_instructions": "CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md",
+    "memory_root": "memory&context/"
+  },
+  "private_vault": {
+    "repository": "orionrayy/project-memory-and-database",
+    "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
+    "verification": "readback_verified_for_bubble_001_through_bubble_006; bubble_007_pending_write"
+  },
+  "arena": {
+    "handshake_issue": 202,
+    "bridge_pr": 201,
+    "status": "handshake_verified; pull_based_handoff_only",
+    "active_session_branch_pattern": "arena/<session-id>-<repo>",
+    "cloudflare_access": "not_available_in_audited_arena_sandbox"
+  },
+  "current_work": {
+    "pr_201_status": "open_draft",
+    "pr_201_merge_required_for_main_visibility": true,
+    "initial_ci_run": 46234036958,
+    "initial_ci_result": "failure",
+    "initial_failure": "path traversal test exposed slug normalization defect; fix and expanded tests committed, rerun pending"
+  },
+  "cloudflare": {
+    "audit_date": "2026-11-29",
+    "current_connected_account_matches_old_repo_mapping": false,
+    "workers": 0,
+    "d1_databases": 0,
+    "kv_namespaces": 0,
+    "durable_object_namespaces": 0,
+    "queues": 0,
+    "pages_projects": 1,
+    "unmapped_pages_project": "testijofue1",
+    "latest_pages_deployment_status": "success",
+    "latest_pages_deployment_date": "2026-11-25",
+    "provisioning_performed": false
+  },
+  "chatgpt": {
+    "product_personality_setting": "Profesional",
+    "custom_instructions_file_characters": 1286,
+    "custom_instructions_saved_in_product_settings": false,
+    "native_bubble_auto_webhook": "not_available_or_not_verified",
+    "new_chat_bootstrap": "documented_in_profile_and_startup_checklist"
+  },
+  "next_actions": [
+    "Rerun Memory Context Validation workflow on the latest PR #201 head and repair failures.",
+    "Verify seventh public summary and private record after writes.",
+    "Review PR #201 and require user merge approval before main becomes canonical.",
+    "User pastes CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md into ChatGPT Settings > Personalization > Custom Instructions.",
+    "Use ChatGPT data export for historical conversation import if desired; no native per-message webhook exists.",
+    "Reconcile Cloudflare account mapping before any resource mutation."
+  ]
+}
