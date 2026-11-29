@@ -95,3 +95,20 @@ The integration is considered fully wired only after:
 - build status and preview links are visible in GitHub;
 - production deployment remains gated until separately approved;
 - a real test commit produces a verifiable Cloudflare build and expected runtime behavior.
+
+
+## Superseding live connection audit — 2026-11-29
+
+The inventory and account mapping above are a historical snapshot from 2026-11-01. A fresh read-only Cloudflare connector audit on 2026-11-29 authenticated against a different account identity than the ID recorded in the historical snapshot. Do not assume the older account ID or resource inventory is the currently connected account.
+
+Current connector-visible inventory:
+- Workers: 0
+- D1 databases: 0
+- KV namespaces: 0
+- Durable Objects namespaces: 0
+- Queues: 0
+- Pages projects: 1 — `testijofue1` (`testijofue1.pages.dev`)
+
+The Pages project has a latest production deployment reported as `success` on 2026-11-25. It was triggered ad hoc, has an empty commit hash, and no verified source-repository mapping to `ai-determinism-engine` or `project-memory-and-database`. Do not treat this Pages project as part of the memory system.
+
+No resources were created, deleted, modified, or redeployed during this audit. Before any Cloudflare write operation, the user must confirm the intended account and exact resource mapping. The separate read-only audit note is `CLOUDFLARE_CONNECTION_AUDIT_2026-11-29.md`.
