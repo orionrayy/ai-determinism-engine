@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-11-29",
   "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-007",
-  "bubble_count": 7,
+  "latest_bubble_id": "bubble-008",
+  "bubble_count": 8,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "readback_verified_for_bubble_001_through_bubble_007"
+    "verification": "readback_verified_for_bubble_001_through_bubble_008"
   },
   "arena": {
     "handshake_issue": 202,
@@ -61,7 +61,30 @@
     "canonical_memory_update_commit": "32dc88b1ac1632f2dba7a6c8d785452f3b399bc1",
     "public_setup_checkpoint_commit": "9543106a842c16dfad8b39b6a4f3f65af319d022",
     "issue_202_status": "closed_completed",
-    "issue_202_closed_at": "2026-11-29T06:58:17Z"
+    "issue_202_closed_at": "2026-11-29T06:58:17Z",
+    "wokwi_remote_browser": {
+      "status": "available_read_only_on_main",
+      "workflow": ".github/workflows/playwright-remote-wokwi.yml",
+      "latest_verified_run": 46232630707,
+      "artifact_id": 15298906612,
+      "artifact_expires_at": "2026-12-02T06:15:43Z",
+      "scope": "public_wokwi_page_inspection_only"
+    },
+    "orchestration_runtime": {
+      "github_repository_access": "verified",
+      "arena_bridge": "merged",
+      "bridge_ci_run": 46235680483,
+      "cloudflare_runtime": "not_available_or_not_mapped",
+      "live_inventory": {
+        "workers": 0,
+        "d1": 0,
+        "kv": 0,
+        "durable_objects": 0,
+        "queues": 0,
+        "pages_projects": 1
+      },
+      "unmapped_pages_project": "testijofue1"
+    }
   },
   "cloudflare": {
     "audit_date": "2026-11-29",
@@ -85,9 +108,10 @@
     "new_chat_bootstrap": "documented_and_custom_instructions_user_reported_active"
   },
   "next_actions": [
-    "On each new ChatGPT/Arena task, retrieve the latest main memory index and relevant private-vault records before work.",
-    "Attempt a distinct, idempotent per-bubble capture on each tool-enabled user turn; report BLOCKED/PARTIAL when write tools are unavailable.",
-    "Reconcile Cloudflare account identity before provisioning any runtime.",
-    "Import historical native ChatGPT conversations only from a user-provided data export."
+    "Use GitHub Actions > Remote Wokwi Browser for read-only inspection of a public Wokwi URL.",
+    "Add Wokwi CLI simulation only after WOKWI_CLI_TOKEN, project configuration, and current plan/quota are verified.",
+    "Continue repository-level orchestration through the connected GitHub account and Actions.",
+    "Reconcile Cloudflare account/resource mapping before provisioning or relying on a persistent runtime.",
+    "Attempt a distinct idempotent bubble capture on every tool-enabled user turn and report BLOCKED/PARTIAL when a write connector is unavailable."
   ]
 }
