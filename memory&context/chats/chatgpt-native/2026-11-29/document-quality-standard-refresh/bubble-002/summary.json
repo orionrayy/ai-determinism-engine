@@ -1,0 +1,48 @@
+{
+  "assistant_digest": "Verified connected repositories, canonical memory and existing document-quality branches. Implemented Document Craft 1.1.0 and a reusable document production standard on a clean orchestration branch; Project-SKRIPSI standard PR #6 received a deterministic Windows-test fixture correction and refreshed manifest; the private memory archive has a second bubble prepared. CI and PR merge state remain to be verified before claiming publication to main.",
+  "bubble_id": "bubble-002",
+  "constraints": [
+    "Do not overwrite or force-update diverged branches; rebase/recreate from current main while preserving verified changes.",
+    "Do not treat open PR candidates #1 and #4 in Project-SKRIPSI as merged or released tools.",
+    "No P0-P9 research authorization or acceptance state is altered.",
+    "No automatic native ChatGPT per-bubble webhook is claimed; future capture remains tool-enabled and read-back verified."
+  ],
+  "conversation_id": "document-quality-standard-refresh",
+  "date": "2026-11-29",
+  "decisions": [
+    "Use the supplied client/institution brief, rubric, exact template and latest editable source as the precedence order.",
+    "Require OOXML section/style inspection and a baseline-render, all-page contact-sheet, full-resolution inspection, controlled edit, full re-render and before/after diff workflow.",
+    "Keep content integrity, layout integrity, visual composition and reader usability as independent acceptance gates.",
+    "Preserve all source-visible nodes, hierarchy and connector topology in diagrams; never replace detailed client structures with simplified guesses.",
+    "Keep client-specific files and personal details private; publish only de-identified engineering patterns and synthetic regression cases.",
+    "Do not claim the ChatGPT native Memory or product Custom Instructions setting was changed by repository writes."
+  ],
+  "evidence": [
+    "https://github.com/orionrayy/ai-determinism-engine",
+    "https://github.com/orionrayy/project-SKRIPSI",
+    "https://github.com/orionrayy/project-memory-and-database"
+  ],
+  "intent_summary": "Continue implementation of the persistent, source-first document-production and visual-QA standard across the orchestration control plane, Project-SKRIPSI and the private memory vault.",
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context/chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/bubble-002/record.md",
+  "projects": [
+    "ai-determinism-engine",
+    "project-SKRIPSI",
+    "project-memory-and-database"
+  ],
+  "schema_version": "1.0",
+  "source": "chatgpt-native",
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine/tree/docs/document-quality-standard-20261129-rebased",
+    "https://github.com/orionrayy/project-SKRIPSI/pull/6",
+    "https://github.com/orionrayy/project-memory-and-database/pull/11"
+  ],
+  "status": "verified",
+  "tasks": [
+    "Verify GitHub Actions results for the rebased orchestration PR, Project-SKRIPSI PR #6 and private-vault PR #11.",
+    "Merge only validated, conflict-free documentation and memory changes into their canonical branches.",
+    "Provide the concise bootstrap text that must be pasted manually into ChatGPT Custom Instructions.",
+    "Use the document production standard on all future paginated documents whenever relevant source and rendering tools are available."
+  ],
+  "user_message_summary": "The user instructed the agent to continue implementing the previously requested persistent document-quality improvements.",
+  "content_sha256": "a2bb78a269d2f5e5038c37e5f1d7c032ebd1107f17031b439b0c78453cfb2ba7"
+}
