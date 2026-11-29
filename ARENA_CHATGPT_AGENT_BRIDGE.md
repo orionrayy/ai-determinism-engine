@@ -165,7 +165,7 @@ For a task-specific handoff, prefer the issue and PR. Append a concise checkpoin
 
 ## 8. Copy-paste bootstrap prompt for Arena
 
-Use this at the start of a new Arena Agent Mode session after enabling its GitHub connector:
+Use this at the start of a new Arena Agent Mode coding session after attaching the repository and confirming native git/gh access:
 
 ```text
 We are continuing a shared multi-agent project with ChatGPT. Open the attached repository orionrayy/ai-determinism-engine. If this is an Arena coding session, use its native git and gh CLI access; do not look for an unavailable github connector slug.
