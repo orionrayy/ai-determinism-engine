@@ -192,22 +192,21 @@ class WokwiExecutionTests(unittest.TestCase):
     def test_existing_log_is_not_overwritten(self):
         temp, root, project, node = self._fixture()
         self.addCleanup(temp.cleanup)
+        identity = __import__("hashlib").sha256(
+            b"wf-test:n01-wokwi-simulate"
+        ).hexdigest()[:16]
+        existing = project / ".orchestrator-artifacts" / f"wokwi-serial-{identity}.log"
+        existing.parent.mkdir(parents=True, exist_ok=True)
+        existing.write_text("OLD EVIDENCE\\n", encoding="utf-8")
         token = "wok_" + "C" * 40
-
-        def fake_run(command, *, cwd, env, timeout_seconds):
-            if "--version" in command:
-                return 0, "wokwi-cli v0.29.1"
-            log_index = command.index("--serial-log-file") + 1
-            log_path = Path(cwd) / command[log_index]
-            log_path.parent.mkdir(parents=True, exist_ok=True)
-            log_path.write_text("OLD EVIDENCE\n", encoding="utf-8")
-            return 0, "simulation completed"
 
         with patch.dict(os.environ, {"WOKWI_CLI_TOKEN": token}, clear=True), patch.object(
             wokwi.shutil, "which", return_value="/usr/bin/wokwi-cli"
-        ), patch.object(wokwi, "run_cli", side_effect=fake_run):
-            result = wokwi.execute_wokwi_simulation(node, root)
-        self.assertEqual((root / result["serial_log_file"]).read_text(), "OLD EVIDENCE\n")
+        ), patch.object(wokwi, "run_cli") as runner:
+            with self.assertRaisesRegex(wokwi.WokwiExecutionError, "Refusing to overwrite"):
+                wokwi.execute_wokwi_simulation(node, root)
+        self.assertEqual(existing.read_text(), "OLD EVIDENCE\\n")
+        runner.assert_not_called()
 
 
 if __name__ == "__main__":
