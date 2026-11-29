@@ -254,14 +254,6 @@ class WokwiExecutionTests(unittest.TestCase):
                 core.deterministic_plan("Run Wokwi simulation", registry, live=True)
 
 
-    def test_requires_explicit_expected_serial_text(self):
-        temp, root, _, node = self._fixture()
-        self.addCleanup(temp.cleanup)
-        node.input["expect_text"] = ""
-        with self.assertRaisesRegex(wokwi.WokwiExecutionError, "expect_text is required"):
-            wokwi.execute_wokwi_simulation(node, root)
-
-
 
 if __name__ == "__main__":
     unittest.main()

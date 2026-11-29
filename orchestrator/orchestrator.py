@@ -88,6 +88,11 @@ try:
         refund as refund_federation_quota,
         reserve as reserve_federation_quota,
     )
+    from .wokwi import (
+        execute_wokwi_simulation,
+        is_wokwi_simulation_goal,
+        parse_wokwi_directives,
+    )
 except ImportError:
     from capability_graph import load_health, record_tool_result, route_capability, save_health
     from connector_bridge import (
@@ -141,6 +146,11 @@ except ImportError:
         federation_slot,
         refund as refund_federation_quota,
         reserve as reserve_federation_quota,
+    )
+    from wokwi import (
+        execute_wokwi_simulation,
+        is_wokwi_simulation_goal,
+        parse_wokwi_directives,
     )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1933,6 +1943,8 @@ def new_id(prefix: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex}"
 
 def classify_risk(capability: str) -> str:
+    if capability == "wokwi":
+        return "medium"
     if capability in {"deploy", "publish", "delete", "external_write"}:
         return "high"
     if capability in {"build", "edit", "send"}:
@@ -1942,16 +1954,18 @@ def classify_risk(capability: str) -> str:
 RISK_ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 BUILTIN_TOOLS = {
     "gemini", "openai", "firecrawl", "research_bundle",
-    "wikipedia", "webhook", "github", "connector_bridge", "local_validator", "artifact_verifier",
+    "wikipedia", "webhook", "github", "connector_bridge", "wokwi_cli", "local_validator", "artifact_verifier",
     "blueprint_compiler", "noop",
 }
-BUILTIN_FREE_TOOLS = {"gemini", "research_bundle", "wikipedia", "github", "connector_bridge", "local_validator", "artifact_verifier", "blueprint_compiler", "noop"}
+BUILTIN_FREE_TOOLS = {"gemini", "research_bundle", "wikipedia", "github", "connector_bridge", "wokwi_cli", "local_validator", "artifact_verifier", "blueprint_compiler", "noop"}
 
 def required_risk(node: Node, registry: dict[str, dict[str, Any]]) -> str:
     floor = classify_risk(node.capability)
     side_effects = set(registry.get(node.tool, {}).get("side_effects", []))
     if "external_request" in side_effects:
         floor = "high"
+    elif "simulation_quota" in side_effects and RISK_ORDER.get(floor, 0) < RISK_ORDER["medium"]:
+        floor = "medium"
     if node.tool == "github" and node.input.get("action") in {"create_issue", "create_or_update_file", "delete_file", "dispatch_workflow"}:
         floor = "high"
     return floor
@@ -2139,7 +2153,21 @@ def deterministic_plan(goal: str, registry: dict[str, dict[str, Any]], live: boo
         "execute": "webhook",
     }
 
-    if any(k in g for k in ("blueprint", "visual bible", "technical blueprint", "workload specification")):
+    if is_wokwi_simulation_goal(goal):
+        if live and not os.environ.get("WOKWI_CLI_TOKEN", "").strip():
+            raise ValueError(
+                "Wokwi simulation is blocked: configure WOKWI_CLI_TOKEN as a GitHub Actions repository secret before enabling Live execution."
+            )
+        plan = [
+            (
+                "n01-wokwi-simulate",
+                "wokwi",
+                "Run a bounded Wokwi firmware simulation and validate the Serial Monitor evidence.",
+                [],
+                "tester",
+            ),
+        ]
+    elif any(k in g for k in ("blueprint", "visual bible", "technical blueprint", "workload specification")):
         plan = [
             ("n01-blueprint-compile", "blueprint", "Compile the bounded workload blueprint into traceable execution units.", [], "architect"),
             ("n02-blueprint-validate", "validate", "Critically validate compilation coverage, dependency safety, provenance, and resource bounds.", ["n01-blueprint-compile"], "critic"),
@@ -2217,6 +2245,9 @@ def deterministic_plan(goal: str, registry: dict[str, dict[str, Any]], live: boo
             contract={},
             agent_role=role,
         )
+        if capability == "wokwi":
+            node.input.update(parse_wokwi_directives(goal))
+            node.max_retries = 0
         if capability in {"analyze", "draft", "validate"} and any(
             keyword in g for keyword in ("research", "compare", "literature", "study", "analysis")
         ):
@@ -3974,6 +4005,8 @@ def execute_node(node: Node, goal: str, dry_run: bool) -> dict[str, Any]:
             finally:
                 node.input.pop("payload", None)
         return execute_connector_bridge(node, goal, dry_run)
+    if node.tool == "wokwi_cli":
+        return execute_wokwi_simulation(node, ROOT)
     if node.tool == "blueprint_compiler":
         return execute_blueprint_compiler(node, goal)
     if node.tool == "artifact_verifier":
@@ -5765,7 +5798,13 @@ def create_workflow(
         enforce_free=True,
         model=planner_model,
     )
-    if os.environ.get("ORCHESTRATOR_LLM_PLANNER", "true").lower() == "true" and planner_available and nodes is None:
+    force_deterministic = is_wokwi_simulation_goal(goal)
+    if (
+        os.environ.get("ORCHESTRATOR_LLM_PLANNER", "true").lower() == "true"
+        and planner_available
+        and nodes is None
+        and not force_deterministic
+    ):
         try:
             from llm_planner import plan_goal
             nodes = plan_goal(goal, registry, Node, validate_dag, live=live)

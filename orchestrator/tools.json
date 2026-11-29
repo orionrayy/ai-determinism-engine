@@ -252,5 +252,33 @@
       "compile"
     ],
     "description": "Side-effect-free structured blueprint compiler"
+  },
+  "capability:wokwi": {
+    "default_tool": "wokwi_cli",
+    "fallback_tools": [],
+    "description": "Run a bounded Wokwi firmware simulation and validate Serial Monitor output."
+  },
+  "wokwi_cli": {
+    "required_env": "WOKWI_CLI_TOKEN",
+    "free_tier": true,
+    "risk": "medium",
+    "side_effects": [
+      "simulation_quota"
+    ],
+    "cost_class": "provider_quota",
+    "cost_model": "Wokwi CI allowance is plan-limited and not unlimited; each simulation consumes the account's rolling 30-day time quota.",
+    "allowed_actions": [
+      "simulate"
+    ],
+    "max_timeout_ms": 60000,
+    "effect_contracts": {
+      "*": {
+        "identity": "engine",
+        "retry": "blocked",
+        "reconciliation": "none",
+        "fencing": "engine",
+        "notes": "A cloud simulation may consume quota even when the response is uncertain. Never automatically retry or replan a started simulation."
+      }
+    }
   }
 }

@@ -43,7 +43,7 @@ concurrency:
   # Serialize retries/continuations for the exact workflow identity. Issue events
   # are source-ingress only; approvals are translated to repository_dispatch by
   # orchestrator-approval.yml so they use the same workflow_id group.
-  group: ${{ github.workflow }}-${{ github.event_name == 'repository_dispatch' && (github.event.client_payload.workflow_id || github.event.client_payload.event_id || github.event.client_payload.idempotency_key || github.run_id) || github.event_name == 'issues' && github.event.issue.number || github.event_name == 'schedule' && 'scheduled-recovery' || github.run_id }}
+  group: ${{ contains(toJSON(github.event), 'wokwi') && 'orchestrator-wokwi-simulation-global' || format('{0}-{1}', github.workflow, github.event_name == 'repository_dispatch' && (github.event.client_payload.workflow_id || github.event.client_payload.event_id || github.event.client_payload.idempotency_key || github.run_id) || github.event_name == 'issues' && github.event.issue.number || github.event_name == 'schedule' && 'scheduled-recovery' || github.run_id) }}
   cancel-in-progress: false
   queue: max
 
@@ -163,6 +163,38 @@ jobs:
           restore-keys: |
             orchestrator-research-v1-
 
+      - name: Prepare Wokwi firmware for live simulation
+        if: contains(toJSON(github.event), 'wokwi')
+        shell: bash
+        env:
+          ORCHESTRATOR_GOAL: ${{ steps.goal.outputs.goal }}
+          ORCHESTRATOR_LIVE: ${{ inputs.live && 'true' || 'false' }}
+          ORCHESTRATOR_REQUESTED_MODE: ${{ github.event.client_payload.requested_mode || 'dry-run' }}
+          WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+        run: python3 -m orchestrator.wokwi_prepare
+
+      - name: Install verified Wokwi CLI (only when token is configured)
+        if: contains(toJSON(github.event), 'wokwi')
+        shell: bash
+        env:
+          WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$WOKWI_CLI_TOKEN" ]]; then
+            echo "Wokwi CLI remains disabled: configure the WOKWI_CLI_TOKEN repository secret to enable simulation." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          install -d "$RUNNER_TEMP/wokwi-bin"
+          curl --fail --silent --show-error --location \
+            "https://github.com/wokwi/wokwi-cli/releases/download/v0.29.1/wokwi-cli-linuxstatic-x64" \
+            --output "$RUNNER_TEMP/wokwi-cli"
+          printf '%s  %s\n' \
+            "3c9d6da007d008a3822ab468318037285440055132c59fd659d7306e40f14258" \
+            "$RUNNER_TEMP/wokwi-cli" | sha256sum --check --status
+          install -m 0755 "$RUNNER_TEMP/wokwi-cli" "$RUNNER_TEMP/wokwi-bin/wokwi-cli"
+          echo "$RUNNER_TEMP/wokwi-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/wokwi-bin/wokwi-cli" --version
+
       - name: Run orchestrator
         env:
           ORCHESTRATOR_GOAL: ${{ steps.goal.outputs.goal }}
@@ -170,6 +202,7 @@ jobs:
           ORCHESTRATOR_APPROVE_HIGH_RISK: ${{ inputs.approve_high_risk && 'true' || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
           ORCHESTRATOR_RESEARCH_URL: ${{ secrets.ORCHESTRATOR_RESEARCH_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           ORCHESTRATOR_RESUME: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
@@ -219,6 +252,17 @@ jobs:
           if [ "$ORCHESTRATOR_REQUESTED_MODE" = "live" ]; then args+=(--live); fi
           if [ "$ORCHESTRATOR_APPROVE_HIGH_RISK" = "true" ]; then args+=(--approve-high-risk); fi
           python3 orchestrator/orchestrator.py "${args[@]}"
+
+      - name: Upload sanitized Wokwi Serial Monitor evidence
+        if: always() && contains(toJSON(github.event), 'wokwi')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wokwi-serial-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            **/.orchestrator-artifacts/wokwi-serial-*.log
+          if-no-files-found: ignore
+          retention-days: 3
+          include-hidden-files: true
 
       - name: Persist state
         if: always()

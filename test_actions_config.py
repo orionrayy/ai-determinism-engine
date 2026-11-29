@@ -20,6 +20,7 @@ class ActionsConfigTests(unittest.TestCase):
         cls.approval = (ROOT / '.github' / 'workflows' / 'orchestrator-approval.yml').read_text()
         cls.federation = (ROOT / '.github' / 'workflows' / 'orchestrator-agent-federation.yml').read_text()
         cls.tests = (ROOT / '.github' / 'workflows' / 'orchestrator-tests.yml').read_text()
+        cls.wokwi_validation = (ROOT / '.github' / 'workflows' / 'wokwi-firmware-validation.yml').read_text()
         cls.bridge_deploy = (ROOT / '.github' / 'workflows' / 'bridge-deploy.yml').read_text()
         cls.private_input_deploy = (ROOT / '.github' / 'workflows' / 'private-input-deploy.yml').read_text()
         cls.private_input_tests = (ROOT / '.github' / 'workflows' / 'private-input-tests.yml').read_text()
@@ -318,6 +319,45 @@ class ActionsConfigTests(unittest.TestCase):
         self.assertIn("git push origin HEAD:main", self.orchestrator)
         self.assertIn("State persistence rebase conflict; refusing to overwrite concurrent main state.", self.orchestrator)
         self.assertIn("State persistence push failed after bounded retries.", self.orchestrator)
+
+
+    def test_wokwi_registry_is_free_first_and_nonretryable(self):
+        registry = json.loads((ROOT / "orchestrator" / "tools.json").read_text())
+        spec = registry["wokwi_cli"]
+        contract = spec["effect_contracts"]["*"]
+        self.assertTrue(spec["free_tier"])
+        self.assertEqual(spec["required_env"], "WOKWI_CLI_TOKEN")
+        self.assertEqual(spec["max_timeout_ms"], 60000)
+        self.assertIn("simulation_quota", spec["side_effects"])
+        self.assertEqual(contract["retry"], "blocked")
+        self.assertEqual(contract["reconciliation"], "none")
+
+    def test_orchestrator_wokwi_path_is_secret_backed_and_serialized(self):
+        self.assertIn("WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}", self.orchestrator)
+        self.assertIn("3c9d6da007d008a3822ab468318037285440055132c59fd659d7306e40f14258", self.orchestrator)
+        self.assertIn("orchestrator-wokwi-simulation-global", self.orchestrator)
+        self.assertIn("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02", self.orchestrator)
+        self.assertIn("retention-days: 3", self.orchestrator)
+
+    def test_wokwi_fixture_workflow_builds_lints_and_gates_cloud_simulation(self):
+        self.assertIn("workflow_dispatch:", self.wokwi_validation)
+        self.assertIn("group: orchestrator-wokwi-simulation-global", self.wokwi_validation)
+        self.assertIn("platformio==6.2.0", self.wokwi_validation)
+        self.assertIn("wokwi-cli lint", self.wokwi_validation)
+        self.assertIn("github.event_name == 'workflow_dispatch'", self.wokwi_validation)
+        self.assertIn("secrets.WOKWI_CLI_TOKEN", self.wokwi_validation)
+        self.assertIn("--expect-text", self.wokwi_validation)
+        self.assertIn("WOKWI_SIMULATION_PASS", self.wokwi_validation)
+
+    def test_wokwi_firmware_fixture_is_consistent(self):
+        config = (ROOT / "examples" / "wokwi-esp32-hello" / "wokwi.toml").read_text()
+        diagram = json.loads((ROOT / "examples" / "wokwi-esp32-hello" / "diagram.json").read_text())
+        firmware = (ROOT / "examples" / "wokwi-esp32-hello" / "src" / "main.cpp").read_text()
+        self.assertIn(".pio/build/esp32dev/firmware.bin", config)
+        self.assertEqual(diagram["version"], 1)
+        self.assertEqual(diagram["parts"][0]["type"], "board-esp32-devkit-c-v4")
+        self.assertIn("WOKWI_SIMULATION_PASS", firmware)
+
 
 if __name__ == '__main__':
     unittest.main()
