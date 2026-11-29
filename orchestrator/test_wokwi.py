@@ -9,6 +9,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import wokwi
+import orchestrator as core
+from effect_contract import resolve_effect_contract
 
 
 class WokwiGoalParsingTests(unittest.TestCase):
@@ -207,6 +209,50 @@ class WokwiExecutionTests(unittest.TestCase):
                 wokwi.execute_wokwi_simulation(node, root)
         self.assertEqual(existing.read_text(), "OLD EVIDENCE\\n")
         runner.assert_not_called()
+
+
+    def test_capability_is_free_gated_and_never_retryable(self):
+        registry = json.loads(
+            (Path(__file__).resolve().parent / "tools.json").read_text(encoding="utf-8")
+        )
+        spec = registry["wokwi_cli"]
+        contract = resolve_effect_contract(
+            SimpleNamespace(tool="wokwi_cli", input={}),
+            registry,
+        )
+        self.assertTrue(spec["free_tier"])
+        self.assertEqual(spec["required_env"], "WOKWI_CLI_TOKEN")
+        self.assertEqual(spec["max_timeout_ms"], 60000)
+        self.assertIn("simulation_quota", spec["side_effects"])
+        self.assertEqual(contract.retry, "blocked")
+        self.assertEqual(contract.reconciliation, "none")
+        self.assertEqual(contract.identity, "engine")
+
+    def test_explicit_goal_routes_to_one_wokwi_node(self):
+        registry = json.loads(
+            (Path(__file__).resolve().parent / "tools.json").read_text(encoding="utf-8")
+        )
+        nodes = core.deterministic_plan(
+            "Run Wokwi simulation project_path=examples/demo timeout_ms=20000 expect_text=BOOT_OK",
+            registry,
+            live=False,
+        )
+        self.assertEqual(len(nodes), 1)
+        self.assertEqual(nodes[0].tool, "wokwi_cli")
+        self.assertEqual(nodes[0].capability, "wokwi")
+        self.assertEqual(nodes[0].max_retries, 0)
+        self.assertEqual(nodes[0].input["project_path"], "examples/demo")
+        self.assertEqual(nodes[0].input["timeout_ms"], 20000)
+        self.assertEqual(nodes[0].input["expect_text"], "BOOT_OK")
+
+    def test_live_plan_fails_with_actionable_missing_secret_message(self):
+        registry = json.loads(
+            (Path(__file__).resolve().parent / "tools.json").read_text(encoding="utf-8")
+        )
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "configure WOKWI_CLI_TOKEN"):
+                core.deterministic_plan("Run Wokwi simulation", registry, live=True)
+
 
 
 if __name__ == "__main__":
