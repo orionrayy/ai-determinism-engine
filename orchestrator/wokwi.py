@@ -298,6 +298,10 @@ def execute_wokwi_simulation(node: Any, repository_root: Path) -> dict[str, Any]
 
     expect_text = str(node_input.get("expect_text") or "")
     fail_text = str(node_input.get("fail_text") or "")
+    if not expect_text:
+        raise WokwiExecutionError(
+            "expect_text is required so a timed-out simulation cannot be reported as a pass."
+        )
     if len(expect_text) > 300 or len(fail_text) > 300:
         raise WokwiExecutionError("Serial Monitor assertions are limited to 300 characters.")
 
