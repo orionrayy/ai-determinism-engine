@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "updated_at": "2026-11-29",
-  "conversation_id": "document-quality-standard-refresh",
-  "latest_bubble_id": "bubble-002",
-  "bubble_count": 2,
+  "conversation_id": "wokwi-arena-collaboration",
+  "latest_bubble_id": "bubble-011",
+  "bubble_count": 11,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -353,5 +353,30 @@
       "Use the connected GitHub Actions execution path for Android-controlled orchestration; keep Cloudflare runtime unmapped until exact resources are verified.",
       "Attempt a distinct idempotent capture on each tool-enabled user turn; report BLOCKED/PARTIAL when connectors are unavailable."
     ]
+  },
+  "memory_capture": {
+    "bubble_id": "bubble-011",
+    "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/summary.json",
+    "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/summary.md",
+    "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/record.md",
+    "public_json_readback_sha": "fb106009d9223f1ee427b7aa41ef74ec25d31246",
+    "public_markdown_readback_sha": "5c3c0fd3b79ab54b4d226bc75691429737264990",
+    "private_record_readback_sha": "b01c836019538c2caf466bab7f51e8df1ce9ce79",
+    "status": "VERIFIED_READBACK"
+  },
+  "current_product": {
+    "name": "SakuIoT Lab",
+    "status": "local_mvp_and_archives_verified; commercial_launch_not_live",
+    "local_demo": "/mnt/data/sakuiot-lab/dist/SakuIoT-Lab.html",
+    "demo_archive": "/mnt/data/SakuIoT-Lab-Demo-01.zip",
+    "source_archive": "/mnt/data/SakuIoT-Lab-Source-01.zip",
+    "premium_pack": "/mnt/data/SakuIoT-Lab-Starter-Pack-01.zip",
+    "local_tests": "17/17 passed",
+    "github_repository": "orionrayy/projects",
+    "github_branch": "feat/sakuiot-lab-product-20261129",
+    "github_commit": "6e39a6ece13963fc66ce1b10cc7925803a0e0a6b",
+    "github_branch_scope": "README checkpoint only; source assets not yet pushed",
+    "physical_hardware_validation": "not_run",
+    "storefront_checkout_revenue": "not_verified"
   }
 }
