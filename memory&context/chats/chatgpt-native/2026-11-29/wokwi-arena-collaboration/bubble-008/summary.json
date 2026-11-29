@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "wokwi-arena-collaboration",
+  "bubble_id": "bubble-008",
+  "date": "2026-11-29",
+  "source": "chatgpt-native",
+  "status": "verified",
+  "intent_summary": "Check whether the Wokwi workflow and the AI orchestration control plane are ready to use.",
+  "user_message_summary": "The user asks whether Wokwi and orchestration are already available.",
+  "assistant_digest": "Verified that the Remote Wokwi Browser workflow file is present on the default main branch and a GitHub-hosted Chromium run succeeded on the public Wokwi homepage, producing screenshot and JSON evidence. The runner is read-only and unauthenticated; it cannot edit projects, wiring or firmware, or start simulations. Verified the orchestration repository and Arena–ChatGPT bridge are available through the connected GitHub account, with PR #201 merged and its CI passing. A live Cloudflare inventory showed no Workers, D1, KV, Durable Objects or Queues, and one unmapped Pages project, so no persistent Cloudflare orchestration runtime is currently established.",
+  "decisions": [
+    "Treat Wokwi browser inspection as available, but do not claim full Wokwi simulation or project editing is ready.",
+    "Use GitHub Actions as the Android-operated browser execution path; local Android Playwright installation is not required.",
+    "Treat orchestration source code, repository access and CI as available; treat always-on Cloudflare runtime as unavailable/unmapped.",
+    "Keep Wokwi CLI/MCP integration separate from the read-only Playwright browser workflow."
+  ],
+  "constraints": [
+    "The Wokwi browser workflow accepts HTTPS URLs on wokwi.com and its subdomains and uses an unauthenticated isolated browser context.",
+    "The remote workflow does not sign in, save projects, edit firmware or wiring, or start a simulation.",
+    "Actual Wokwi CLI simulation requires WOKWI_CLI_TOKEN; MCP support in the Wokwi CLI is experimental.",
+    "Do not claim Cloudflare hosts orchestration until the connected account has a mapped runtime and verified deployment.",
+    "Free-first execution must account for provider quotas; do not promise unlimited free simulation time."
+  ],
+  "tasks": [
+    "For read-only inspection, use GitHub Actions > Remote Wokwi Browser > Run workflow and provide a public Wokwi project URL.",
+    "For firmware simulation, add a separately gated Wokwi CLI job after WOKWI_CLI_TOKEN and plan quota are verified.",
+    "Continue orchestration tasks through the connected GitHub repository and Actions while persistent-runtime mapping remains unresolved."
+  ],
+  "evidence": [
+    "Default-branch file: .github/workflows/playwright-remote-wokwi.yml; workflow_dispatch input project_url is configured.",
+    "Default-branch source: tooling/playwright-free-first/scripts/inspect-wokwi.mjs; enforced READ_ONLY behavior and HTTPS Wokwi host allowlist.",
+    "Wokwi browser run 46232630707 completed SUCCESS; artifact 15298906612 remote-wokwi-inspection remained unexpired at verification time.",
+    "The run inspected https://wokwi.com/ with HTTP 200; the saved PR record reports zero page errors and zero failed requests, with one console HTTP 401 resource warning.",
+    "GitHub repo orionrayy/ai-determinism-engine is visible to the connected account with admin, push and pull permissions.",
+    "Arena bridge PR #201 merged at commit 4a2a13b0505dbb593c391ddeede0d3e101b9769f; Issue #202 marked complete; CI run 46235680483 passed 9/9 tests and 7/7 memory records.",
+    "Live Cloudflare account inventory returned 0 Workers, 0 D1, 0 KV namespaces, 0 Durable Object namespaces, 0 Queues, and 1 Pages project testijofue1 with no repository mapping established.",
+    "Official Wokwi docs: https://docs.wokwi.com/wokwi-ci/cli-installation ; https://docs.wokwi.com/wokwi-ci/cli-usage ; https://docs.wokwi.com/wokwi-ci/mcp-support ; https://docs.wokwi.com/wokwi-ci/getting-started"
+  ],
+  "projects": [
+    "ai-determinism-engine",
+    "wokwi",
+    "arena-chatgpt-collaboration"
+  ],
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-008/record.md",
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/.github/workflows/playwright-remote-wokwi.yml",
+    "https://github.com/orionrayy/ai-determinism-engine/blob/main/tooling/playwright-free-first/scripts/inspect-wokwi.mjs",
+    "https://github.com/orionrayy/ai-determinism-engine/actions/runs/46232630707",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/201",
+    "https://github.com/orionrayy/ai-determinism-engine/issues/202",
+    "https://github.com/orionrayy/ai-determinism-engine/actions/runs/46235680483"
+  ],
+  "content_sha256": "8e1ceb13fe552061261cc8b89fca3c8b28786379fd920e6b575df980051aa885"
+}
