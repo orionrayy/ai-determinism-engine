@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wokwi-firmware-validation-global
+  group: orchestrator-wokwi-simulation-global
   cancel-in-progress: false
 
 jobs:
