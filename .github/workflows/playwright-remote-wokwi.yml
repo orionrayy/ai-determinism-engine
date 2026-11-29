@@ -12,10 +12,6 @@ on:
     paths:
       - 'tooling/playwright-free-first/**'
       - '.github/workflows/playwright-remote-wokwi.yml'
-  push:
-    paths:
-      - 'tooling/playwright-free-first/**'
-      - '.github/workflows/playwright-remote-wokwi.yml'
 
 permissions:
   contents: read
