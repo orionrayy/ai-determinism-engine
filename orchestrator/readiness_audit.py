@@ -169,7 +169,7 @@ def audit_repository(
     checks.append(_check(
         "enterprise_runtime_fabric",
         "Portable enterprise-runtime contracts and adapters",
-        "ready" if protocols_present and modules_present else "partial",
+        "ready" if protocols_present and modules_present and runtime_integrated else "partial",
         "reference-only" if not runtime_integrated else "core-integrated",
         ["orchestrator/enterprise_runtime/contracts.py"] + [p for p in enterprise_files if _exists(base, p)],
         "Reference modules and local tests exist, but the core GitHub Actions scheduler does not consume the queue/worker/state-store fabric as its production execution path."
