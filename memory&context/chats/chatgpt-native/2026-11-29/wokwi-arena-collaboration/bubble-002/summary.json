@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "wokwi-arena-collaboration",
+  "bubble_id": "bubble-002",
+  "date": "2026-11-29",
+  "source": "chatgpt-native",
+  "status": "partial",
+  "intent_summary": "Narrow the storage estimate to Wokwi's online project model because the cloud simulator handles build automatically.",
+  "user_message_summary": "The user requested that analysis focus only on Wokwi Online because its build process is automatic and differs from local development.",
+  "assistant_digest": "The assistant revised the scope to online project data and virtual SD-card assets, excluding local compiler/build caches. Size ranges remained estimates rather than official limits.",
+  "decisions": [
+    "Do not count local compiler, build cache, or local toolchain as Wokwi Cloud project data."
+  ],
+  "constraints": [
+    "Keep online storage separate from local workflow storage."
+  ],
+  "tasks": [
+    "Separate source files, diagram, dependency references/uploads, and virtual SD assets."
+  ],
+  "evidence": [
+    "Conversation bubble 002"
+  ],
+  "projects": [
+    "wokwi-research"
+  ],
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-002/record.md",
+  "source_refs": [],
+  "content_sha256": "745954f6ecf36afc00312ea231f2315a5de2d8e31b622a62f55c4f73f00cb28a"
+}
