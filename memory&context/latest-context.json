@@ -30,8 +30,9 @@
     "initial_ci_run": 46234036958,
     "initial_ci_result": "success_on_pre-JSON-record-head",
     "initial_failure": "path traversal test exposed slug normalization defect; fix and expanded tests committed, rerun pending",
-    "latest_ci_result": "pending_on_head_with_seven_JSON_records",
-    "latest_ci_expected_records": 7
+    "latest_ci_result": "pending_after_bubble_007_digest_correction",
+    "latest_ci_expected_records": 7,
+    "digest_correction": "bubble-007 SHA-256 typo corrected in commit 2dfe184a62e4383f40138df76751f28dd43bc159"
   },
   "cloudflare": {
     "audit_date": "2026-11-29",
