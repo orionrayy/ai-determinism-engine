@@ -249,8 +249,6 @@ def _prepare_serial_log(project: Path, relative_path: Path, token: str) -> tuple
         raise WokwiExecutionError("Serial log directory is unsafe or unavailable.") from exc
 
     log_path = project / relative_path
-    if log_path.exists():
-        raise WokwiExecutionError("Refusing to overwrite an existing Wokwi serial evidence file.")
     try:
         raw = log_path.read_bytes()
     except OSError as exc:
@@ -323,6 +321,12 @@ def execute_wokwi_simulation(node: Any, repository_root: Path) -> dict[str, Any]
     node_id = str(getattr(node, "id", "wokwi") or "wokwi")
     identity = hashlib.sha256(f"{workflow_id}:{node_id}".encode("utf-8")).hexdigest()[:16]
     serial_relative = Path(".orchestrator-artifacts") / f"wokwi-serial-{identity}.log"
+    artifact_dir = project / ".orchestrator-artifacts"
+    try:
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        artifact_dir.resolve(strict=True).relative_to(project.resolve(strict=True))
+    except (OSError, ValueError) as exc:
+        raise WokwiExecutionError("Serial log directory is unsafe or unavailable.") from exc
     serial_log_path = project / serial_relative
     if serial_log_path.exists():
         raise WokwiExecutionError("Refusing to overwrite evidence from a previous Wokwi attempt.")
