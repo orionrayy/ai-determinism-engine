@@ -30,9 +30,15 @@
     "initial_ci_run": 46234036958,
     "initial_ci_result": "success_on_pre-JSON-record-head",
     "initial_failure": "path traversal test exposed slug normalization defect; fix and expanded tests committed, rerun pending",
-    "latest_ci_result": "pending_after_bubble_007_digest_correction",
+    "latest_ci_result": "success",
     "latest_ci_expected_records": 7,
-    "digest_correction": "bubble-007 SHA-256 typo corrected in commit 2dfe184a62e4383f40138df76751f28dd43bc159"
+    "digest_correction": "bubble-007 SHA-256 typo corrected in commit 2dfe184a62e4383f40138df76751f28dd43bc159",
+    "latest_ci_run": 46234494388,
+    "latest_ci_run_number": 13,
+    "latest_ci_head": "2dfe184a62e4383f40138df76751f28dd43bc159",
+    "latest_ci_tests": 9,
+    "latest_ci_records": 7,
+    "validation_note": "Run #13 validated 9 unit tests and 7 captured summary.json records; the current PR remains open/draft and these files are not in main until user-approved merge."
   },
   "cloudflare": {
     "audit_date": "2026-11-29",
@@ -56,10 +62,10 @@
     "new_chat_bootstrap": "documented_in_profile_and_startup_checklist"
   },
   "next_actions": [
-    "Confirm latest Memory Context Validation run passes and reports seven JSON records.",
-    "Review and merge PR #201 only after user approval.",
-    "User pastes CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md into ChatGPT Settings > Personalization > Custom Instructions.",
-    "Import historical ChatGPT data only from a user-provided export if requested.",
+    "User reviews and merges PR #201 when satisfied.",
+    "Paste CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md into ChatGPT Settings > Personalization > Custom Instructions.",
+    "Use user-provided ChatGPT data export for historical conversation import if desired.",
+    "Use explicit per-turn capture while ChatGPT native bubble webhook remains unavailable.",
     "Reconcile Cloudflare account mapping before any resource mutation."
   ]
 }
