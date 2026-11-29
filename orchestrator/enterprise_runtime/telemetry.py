@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import threading
 import time
-from typing import Any, Protocol
+from typing import Any, Protocol, runtime_checkable
 
 
+@runtime_checkable
 class TelemetrySink(Protocol):
     def emit(self, event: dict[str, Any]) -> None: ...
 
