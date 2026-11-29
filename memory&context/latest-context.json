@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-11-29",
   "conversation_id": "chatgpt-native-2026-11-29-wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-009",
-  "bubble_count": 9,
+  "latest_bubble_id": "bubble-010",
+  "bubble_count": 10,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "readback_verification_pending_for_bubble_009"
+    "verification": "readback_verified_for_bubble_001_through_bubble_010"
   },
   "arena": {
     "handshake_issue": 202,
@@ -86,13 +86,29 @@
       "unmapped_pages_project": "testijofue1"
     },
     "memory_capture": {
-      "bubble_id": "bubble-009",
-      "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-009/summary.json",
-      "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-009/record.md",
-      "public_record_created": true,
-      "private_record_created": true,
-      "prior_private_index_drift": "bubble-008 existed but was omitted from private INDEX.md; index entry added in this branch",
-      "status": "branch_records_created; readback_and_CI_pending"
+      "bubble_id": "bubble-010",
+      "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.json",
+      "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.md",
+      "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/record.md",
+      "public_summary_009_markdown_repaired": true,
+      "private_index_reconciled": true,
+      "status": "writes_created; readback_verification_pending"
+    },
+    "wokwi_cli_integration": {
+      "status": "merged_and_ci_verified",
+      "pull_request": 205,
+      "merge_commit": "8364c88eb7a82ee673b58d5c2bc0453dc9a4f74e",
+      "canonical_memory_commit": "5e44313f76a3f18813d0f063e2eb22c565ca164a",
+      "exact_head_before_merge": "3c0934b22d573c076739451f35b10a1d09223b2a",
+      "orchestrator_tests_run": 46238269933,
+      "wokwi_firmware_validation_run": 46238269936,
+      "post_merge_orchestrator_tests_run": 46238497587,
+      "cli_version": "0.29.1",
+      "simulation_timeout_default_ms": 30000,
+      "simulation_timeout_max_ms": 60000,
+      "actual_cloud_simulation": "not_verified; skipped on pull_request",
+      "wokwi_cli_secret_status": "not_observed",
+      "cloudflare_runtime": "not_provisioned_or_mapped"
     }
   },
   "cloudflare": {
@@ -117,10 +133,10 @@
     "new_chat_bootstrap": "documented_and_custom_instructions_user_reported_active"
   },
   "next_actions": [
-    "Use GitHub Actions > Remote Wokwi Browser for read-only inspection of a public Wokwi URL.",
-    "Add Wokwi CLI simulation only after WOKWI_CLI_TOKEN, project configuration, and current plan/quota are verified.",
-    "Continue repository-level orchestration through the connected GitHub account and Actions.",
-    "Reconcile Cloudflare account/resource mapping before provisioning or relying on a persistent runtime.",
-    "Attempt a distinct idempotent bubble capture on every tool-enabled user turn and report BLOCKED/PARTIAL when a write connector is unavailable."
+    "Configure WOKWI_CLI_TOKEN as a GitHub Actions repository secret without placing the value in chat.",
+    "Run Actions > Wokwi Firmware Validation manually with timeout_ms=30000 and verify WOKWI_SIMULATION_PASS in the Serial Monitor artifact.",
+    "Alternatively run AI Orchestrator with Live=true and goal specifying project_path=examples/wokwi-esp32-hello, timeout_ms=30000, and expect_text=WOKWI_SIMULATION_PASS.",
+    "Use the connected GitHub Actions execution path for Android-controlled orchestration; keep Cloudflare runtime unmapped until exact resources are verified.",
+    "Attempt a distinct idempotent capture on each tool-enabled user turn; report BLOCKED/PARTIAL when connectors are unavailable."
   ]
 }
