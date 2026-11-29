@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "wokwi-arena-collaboration",
+  "bubble_id": "bubble-001",
+  "date": "2026-11-29",
+  "source": "chatgpt-native",
+  "status": "partial",
+  "intent_summary": "Determine whether Wokwi projects are cloud-stored, local, or Git-managed, and estimate typical project storage size.",
+  "user_message_summary": "The user asked whether Wokwi projects use a repository model like GitHub, can be local, and how large each project usually is.",
+  "assistant_digest": "The assistant described Wokwi Cloud, local project workflow, and GitHub as complementary. Initial size ranges were planning estimates and not official quotas.",
+  "decisions": [
+    "Separate cloud project storage from local development/build folders."
+  ],
+  "constraints": [
+    "Do not equate Wokwi project cloud size with local build output."
+  ],
+  "tasks": [
+    "Verify Wokwi Cloud's exact stored project assets and documented limits."
+  ],
+  "evidence": [
+    "Conversation bubble 001"
+  ],
+  "projects": [
+    "wokwi-research"
+  ],
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-001/record.md",
+  "source_refs": [],
+  "content_sha256": "17d32b4dce2b4658a99233c1fd14335e5fdc5bcb5eb705fd4238b35318a90bec"
+}
