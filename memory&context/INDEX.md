@@ -40,6 +40,8 @@ This index does not claim that future native ChatGPT bubbles will be saved autom
 - Bubble count captured: 2 user bubbles; sanitized records are stored under `memory&context/chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/`.
 - Bubble 1: persistent source-first document quality and visual QA standard.
 - Bubble 2: continuation of repository implementation and verification.
-- Public summaries are read-back verified on the review branch; detailed context is stored in the private vault PR #11.
-- Orchestration standard branch: `docs/document-quality-standard-20261129-rebased`.
-- Project-SKRIPSI standard: PR #6; its Windows CI rerun is in progress after a deterministic test-fixture fix.
+- Public summaries are merged and read-back verified on `main`; detailed context is merged and read-back verified in the private vault.
+- Orchestration standard PR #208 merged at `b316f452e10e670a5fa209ecec061545f23d5bbe`; Document Craft 1.1.0 and `DOCUMENT_PRODUCTION_STANDARD_V1.md` are on `main`.
+- Project-SKRIPSI PR #6 merged at `1e4c3ab0f1fe37e7a0c4e463450e6fd2b546c713`; all six CI matrix jobs passed before merge.
+- Private vault PR #11 merged at `bb5e101f461dd211bc9a214f22b436fa94d192c6`; bubble-001 and bubble-002 records and index were read back from `main`.
+- PR #1 and #4 remain open feature candidates; their QA engines are not yet merged into `project-SKRIPSI/main`.
