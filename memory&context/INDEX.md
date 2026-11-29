@@ -5,12 +5,12 @@ Updated: 2026-11-29
 ## Current conversation archive
 - Conversation: chatgpt-native-2026-11-29-wokwi-arena-collaboration
 - Source: ChatGPT native conversation, active visible context
-- Bubble count captured: 8 user bubbles
+- Bubble count captured: 9 user bubbles
 - Public summaries: memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Detailed private records: orionrayy/project-memory-and-database, memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Exact original timestamps: unavailable for earlier bubbles; date-only metadata is used.
-- Capture status: VERIFIED. Eight sanitized summaries are merged on main; eight expanded private records are verified in the private vault.
-- Latest bubble: bubble-008 — Wokwi and orchestration readiness; public and private records read back successfully.
+- Capture status: VERIFIED. Nine sanitized summaries are included in the capture branch; nine expanded private records are included in the private vault branch.
+- Latest bubble: bubble-009 — ChatGPT Free setup and orchestration maturity assessment.
 - Setup checkpoint: [arena-chatgpt-memory-setup.md](checkpoints/2026-11-29/arena-chatgpt-memory-setup.md)
 
 ## Quick links
