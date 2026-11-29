@@ -260,3 +260,15 @@ Current development branch: `feat/sol-sentinel-paper-trader-v1`. Its CI workflow
 - [Arena–ChatGPT collaboration bridge](ARENA_CHATGPT_AGENT_BRIDGE.md)
 
 The public memory&context folder stores sanitized indexes and one compact summary folder per captured bubble. Expanded conversation records belong in the private memory vault. Native ChatGPT history is not automatically streamed to GitHub; full historic import requires a user-provided data export.
+
+## Wokwi firmware simulation from Android
+
+The AI Orchestrator has a quota-bounded `wokwi_cli` adapter. It validates the project, compiled firmware and Wokwi diagram, then runs a pinned Wokwi CLI simulation and uploads a sanitized Serial Monitor log. No local Android browser or toolchain install is required.
+
+Configure the `WOKWI_CLI_TOKEN` repository secret in GitHub Settings → Secrets and variables → Actions. Then use Actions → AI Orchestrator → Run workflow with Live enabled and a goal such as:
+
+```text
+Run Wokwi simulation project_path=examples/wokwi-esp32-hello timeout_ms=30000 expect_text=WOKWI_SIMULATION_PASS
+```
+
+The integration serializes Wokwi simulations, caps each run at 60 seconds, and blocks automatic retry after any uncertain simulation outcome. See [the full Wokwi integration guide](docs/guides/WOKWI_INTEGRATION.md) and the [ESP32 smoke fixture](examples/wokwi-esp32-hello/).
