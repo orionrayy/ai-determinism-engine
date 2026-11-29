@@ -6,7 +6,7 @@
   "bubble_count": 7,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
-    "branch": "docs/arena-chatgpt-agent-bridge-20261129",
+    "branch": "main",
     "canonical_memory": "ORCHESTRATION_MEMORY.md",
     "profile": "CHATGPT_AGENT_PROFILE.md",
     "custom_instructions": "CHATGPT_CUSTOM_INSTRUCTIONS_FREE.md",
@@ -25,26 +25,26 @@
     "cloudflare_access": "not_available_in_audited_arena_sandbox"
   },
   "current_work": {
-    "pr_201_status": "open_draft",
+    "pr_201_status": "merged",
     "pr_201_merge_required_for_main_visibility": true,
     "initial_ci_run": 46234036958,
     "initial_ci_result": "success_on_pre-JSON-record-head",
     "initial_failure": "path traversal test exposed slug normalization defect; fix and expanded tests committed, rerun pending",
-    "latest_ci_result": "pending_after_bubble_007_digest_fix",
+    "latest_ci_result": "success",
     "latest_ci_expected_records": 7,
     "digest_correction": "bubble-007 SHA-256 typo corrected in commit 2dfe184a62e4383f40138df76751f28dd43bc159",
-    "latest_ci_run": null,
-    "latest_ci_run_number": 22,
+    "latest_ci_run": 46235680483,
+    "latest_ci_run_number": 28,
     "latest_ci_head": "3b51b2ef30ac1ae92343196daf3011bdcebad17f",
     "latest_ci_tests": 9,
     "latest_ci_records": 7,
-    "validation_note": "A first seven-record CI attempt found a digest typo in bubble-007; the digest was corrected, and a new validation run is pending.",
+    "validation_note": "GitHub Actions run #28 passed on the final PR head: 9/9 unit tests and 7/7 summary.json records. PR #201 was squash-merged and the merge commit was read back on main.",
     "pr_201_title": "feat(memory): add Arena–ChatGPT bridge and persistent context foundation",
     "pr_201_head": "7e6bb7fcf6d35368b76a28be64ba7a0943ebe4a6",
     "pr_201_base": "main",
     "pr_201_mergeable": true,
-    "pr_201_draft": true,
-    "pr_201_merged": false,
+    "pr_201_draft": false,
+    "pr_201_merged": true,
     "main_ahead_since_merge_base": 2,
     "main_recent_changes": [
       "Playwright free-first toolkit",
@@ -55,7 +55,10 @@
     "cloudflare_historical_inventory_superseded": true,
     "cloudflare_audit_doc": "CLOUDFLARE_CONNECTION_AUDIT_2026-11-29.md",
     "cloudflare_integration_contract_updated": true,
-    "archive_correction": "The visible conversation contains six user messages. A provisional duplicate bubble-007 was removed; implementation progress is preserved in a separate setup checkpoint."
+    "archive_correction": "The visible conversation contains six user messages. A provisional duplicate bubble-007 was removed; implementation progress is preserved in a separate setup checkpoint.",
+    "pr_201_merge_commit": "4a2a13b0505dbb593c391ddeede0d3e101b9769f",
+    "pr_201_merged_at": "2026-11-29T06:56:39Z",
+    "canonical_memory_update_commit": "32dc88b1ac1632f2dba7a6c8d785452f3b399bc1"
   },
   "cloudflare": {
     "audit_date": "2026-11-29",
@@ -76,13 +79,12 @@
     "custom_instructions_file_characters": 1286,
     "custom_instructions_saved_in_product_settings": "user_reported_enabled_2026-11-29",
     "native_bubble_auto_webhook": "not_available_or_not_verified",
-    "new_chat_bootstrap": "documented_in_profile_and_startup_checklist"
+    "new_chat_bootstrap": "documented_and_custom_instructions_user_reported_active"
   },
   "next_actions": [
-    "Verify the post-capture CI run for 9 tests and 7 records.",
-    "Mark PR #201 ready and merge to main after final checks.",
-    "Update canonical ORCHESTRATION_MEMORY.md and private setup checkpoint with verified merge evidence.",
-    "Retain explicit limits: native ChatGPT does not expose an always-on per-message webhook.",
-    "Reconcile Cloudflare account mapping before any resource mutation."
+    "Use memory preflight on every new ChatGPT/Arena task.",
+    "Attempt a distinct, idempotent per-bubble capture on each tool-enabled user turn; report BLOCKED/PARTIAL when write tools are unavailable.",
+    "Reconcile Cloudflare account identity before provisioning any runtime.",
+    "Import historical native ChatGPT conversations only from a user-provided data export."
   ]
 }
