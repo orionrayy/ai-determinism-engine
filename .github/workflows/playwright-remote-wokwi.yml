@@ -1,0 +1,57 @@
+name: Remote Wokwi Browser
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_url:
+        description: "Public Wokwi URL (HTTPS, wokwi.com only). Leave empty for the Wokwi homepage."
+        required: false
+        type: string
+        default: "https://wokwi.com/"
+  pull_request:
+    paths:
+      - 'tooling/playwright-free-first/**'
+      - '.github/workflows/playwright-remote-wokwi.yml'
+  push:
+    paths:
+      - 'tooling/playwright-free-first/**'
+      - '.github/workflows/playwright-remote-wokwi.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: remote-wokwi-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inspect-wokwi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tooling/playwright-free-first
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Inspect Wokwi page (read-only)
+        env:
+          WOKWI_URL: ${{ inputs.project_url || 'https://wokwi.com/' }}
+        run: node scripts/inspect-wokwi.mjs
+      - name: Upload screenshot and inspection report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: remote-wokwi-inspection
+          path: |
+            tooling/playwright-free-first/artifacts/wokwi-inspection/
+          if-no-files-found: warn
+          retention-days: 3
