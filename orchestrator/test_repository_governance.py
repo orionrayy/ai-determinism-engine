@@ -47,6 +47,12 @@ class RepositoryGovernanceTests(unittest.TestCase):
         self.assertNotIn('cat /tmp/orchestrator_goal.txt', content)
         self.assertNotIn('"Goal: $goal_summary"', content)
 
+    def test_job_summary_loads_state_only_after_encrypted_restore_succeeds(self):
+        content = self.read_workflow("orchestrator.yml")
+        step = content.split("- name: Restored workflow summary", 1)[1].split("\n      - name:", 1)[0]
+        self.assertIn("if: always() && steps.state_restore.outcome == 'success'", step)
+        self.assertIn("from orchestrator.orchestrator import load_state", step)
+
     def test_path_independent_governance_check_is_present(self):
         content = self.read_workflow("repository-governance.yml")
         self.assertIn("pull_request:", content)
