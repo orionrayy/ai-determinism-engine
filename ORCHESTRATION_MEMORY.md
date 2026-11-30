@@ -2438,3 +2438,18 @@ Bid observations are highly skewed relative to median; do not size orders from t
 - Separate content integrity, layout integrity, visual composition and reader usability. A mechanical PASS is not aesthetic acceptance, user approval or institutional signoff.
 - Public learning records must stay de-identified and synthetic. Client documents, identities, source images and artifact hashes remain in the private workspace.
 - Product Custom Instructions and native ChatGPT Memory remain separate user-controlled surfaces; this repository update does not claim those Settings were changed.
+
+
+
+## Focused orchestration gap remediation — 2026-11-30
+
+- Main after remediation PR #207: `f2c7236fc96eb0377237642895674e454a68ae41`.
+- PR #207 merged adapter protocols (`ArtifactStore`, `WorkflowStore`, `EventStore`, `LeaseStore`, `EffectStore`, `CapabilityRegistry`), runtime conformance checks, offline readiness doctor, PR/manual readiness CI and an evidence-based gap matrix.
+- CI: post-merge Orchestrator Tests run #46359310946 succeeded (498 orchestrator tests, 90 auxiliary tests, 9 evaluation cases). Readiness Audit run #46358953379 succeeded. Wokwi Firmware Validation run #46358953274 succeeded for fixture build, CLI verification and circuit lint; cloud simulation was not run.
+- Worker safety hardening is now on main: validate `TaskResultEnvelope.worker_id` against the claim; accept retries only when outcome is failed and retry class is safe/reconcile; dead-letter inconsistent/unknown outcomes; unclassified exceptions dead-letter by default. Commits `9fd959f32ddd56bd88ac9ffd25ee6ebb96c78af9` and `a1b7e496122622a002be0b4ada42f694d769c461`; CI runs #46359114807 and #46359139042 succeeded.
+- **Public-state confidentiality is the highest remaining risk.** Current `.orchestrator` workflow shards are written to the public repository. `sanitize_for_durable` redacts credential-like keys/patterns but retains arbitrary `goal`, instruction and contextual text. The checked-in state manifest was empty during the audit, but future workflow runs can persist text. Do not store sensitive live task input in this public state backend.
+- PR #198 is the encrypted state branch candidate (AES-256-GCM, HKDF, opaque HMAC paths, fail-closed restore/persist, non-force update). It is still draft and requires the out-of-band GitHub secret `ORCHESTRATOR_STATE_ENCRYPTION_KEY` (canonical Base64, exactly 32 random bytes), rebasing against current main, and hosted restore/persist/ciphertext-only proof. No secret was generated or modified.
+- PR #199 remains draft/local Playwright MCP foundation; no custom MCP connector can be installed on ChatGPT Free. Use supported native app connectors or GitHub-hosted runners.
+- Cloudflare current authenticated account inventory: Workers 0, D1 0, KV 0, Durable Object namespaces 0, Queues 0, Pages projects 1 (unmapped). No deployment/resource writes were performed.
+- Enterprise runtime queue/state/worker/admission/skills/telemetry components remain reference implementations. Main production scheduler is not yet queue/worker-backed. Issue #149 remains the controlled runtime migration plan.
+- Gemini Free API use must be treated as non-confidential because Google's pricing page states Free-tier prompts/outputs may be used to improve Google products. Never send secrets or sensitive user/client data through that path.
