@@ -31,6 +31,57 @@ class TaskQueue(Protocol):
     def enqueue(self, task_id: str, tenant_id: str, payload: dict[str, Any], *,
                 dedupe_key: str, available_at: int | None = None,
                 priority: int = 0, partition: str = "default",
+                max_attempts: int = 8) -> bool: ...
+    def claim(self, worker_id: str, *, lease_seconds: int = 120,
+              partition: str | None = None) -> QueueClaimRecord | None: ...
+    def renew(self, claim: QueueClaimRecord, *, lease_seconds: int = 120) -> bool: ...
+    def ack(self, claim: QueueClaimRecord) -> bool: ...
+    def nack(self, claim: QueueClaimRecord, error: str, *,
+             retry_at: int | None = None, dead_letter: bool = Falsclass SQLiteTaskQueue:
+    """Reference queue with transactional claim/ack/nack semantics."""
+
+    def __init__(self, database: str = ":memory:") -> None:
+        self.db = sqlite3.connect(database, timeout=30, isolation_level=None,
+                                  check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self._lock = threading.RLock()
+        self._init()
+
+    def _init(self) -> None:
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS tasks (
+            task_id TEXT PRIMARY KEY,
+            tenant_id TEXT NOT NULL,
+            payload_json TEXT NOT NULL,
+            dedupe_key TEXT NOT NULL UNIQUE,
+            status TEXT NOT NULL CHECK(status IN ('queued','processing','completed','failed','dead')),
+            attempt INTEGER NOT NULL DEFAULT 0,
+            max_attempts INTEGER NOT NULL DEFAULT 8,
+            available_at INTEGER NOT NULL,
+            priority INTEGER NOT NULL DEFAULT 0,
+            partition TEXT NOT NULL DEFAULT 'default',
+            worker_id TEXT,
+            claim_id TEXT,
+            lease_expires_at INTEGER,
+            last_error TEXT NOT NULL DEFAULT '',
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS tasks_ready_idx
+          ON tasks(status, available_at, priority DESC, created_at);
+        CREATE INDEX IF NOT EXISTS tasks_lease_idx
+          ON tasks(status, lease_expires_at);
+        CREATE INDEX IF NOT EXISTS tasks_tenant_idx
+          ON tasks(tenant_id, status);
+        """)
+
+    def close(self) -> None:
+        with self._lock:
+            self.db.close()
+
+    def enqueue(self, task_id: str, tenant_id: str, payload: dict[str, Any], *,
+                dedupe_key: str, available_at: int | None = None,
+                priority: int = 0, partition: str = "default",
                 max_attempts: int = 8) -> bool:
         now = int(time.time())
         payload_json = json.dumps(payload, sort_keys=True, separators=(",", ":"))
@@ -331,16 +382,17 @@ class PostgresTaskQueue:
                 conn.commit()
                 return "stale"
             status = "dead" if dead_letter or int(row[0]) >= int(row[1]) else "queued"
+            committed_at = int(time.time())
             cur.execute(
                 """UPDATE orchestrator_tasks SET status=%s,worker_id=NULL,claim_id=NULL,
                    lease_expires_at=NULL,available_at=%s,last_error=%s,updated_at=%s
                    WHERE task_id=%s AND status='processing'
                      AND worker_id=%s AND claim_id=%s AND lease_expires_at>%s""",
-                (status, now if retry_at is None else int(retry_at), str(error)[:2048],
-                 now, claim.task_id, claim.worker_id, claim.claim_id, int(time.time())),
+                (status, committed_at if retry_at is None else int(retry_at), str(error)[:2048],
+                 committed_at, claim.task_id, claim.worker_id, claim.claim_id, committed_at),
             )
             conn.commit()
-            return status
+            return status if cur.rowcount == 1 else "stale"
         finally:
             conn.close()
 
