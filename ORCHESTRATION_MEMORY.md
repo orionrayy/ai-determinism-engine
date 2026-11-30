@@ -2500,3 +2500,18 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 - Post-merge Orchestrator Tests #46361177963 passed on the merge commit.
 - Final checkpoint run #46361235358 passed after the canonical memory/doc updates: 501 orchestrator tests, 90 auxiliary tests and 9/9 evaluation cases.
 - The SQLite reference queue binds idempotency to tenant + canonical payload + dedupe key. Identical retries with a regenerated task_id remain no-op; conflicting task_id/dedupe_key reuse for different intent raises QueueIdentityConflict. Scheduling policy is first-writer-wins.
+
+
+## P0 encrypted workflow-state candidate — current-main checkpoint 2026-11-30
+
+- Historical PR #198 was not rebased or merged because its branch was 63 commits behind current main at audit time.
+- Current-main draft PR #214: https://github.com/orionrayy/ai-determinism-engine/pull/214
+- Exact candidate head: `7b9cf6f571fe5d1c5e9950bb52190c7d7f40398d`; base: `d65895e73102aa5aa577ac17f75ad387701f2cdf`. Candidate is ahead 17 commits with zero behind.
+- Added encrypted state adapter modules (AES-256-GCM, repository-scoped HKDF-SHA256, HMAC opaque path tokens, integrity checks, fail-closed restore/persist, conflict-aware object-level three-way merge and bounded non-force push).
+- Main orchestrator, scheduled recovery and continuation now restore before reading workflow state and persist to the encrypted `orchestrator-state` branch. The candidate removes direct `.orchestrator` state commit/push to `main`; scheduled terminal compaction is explicitly saved before encrypted persistence.
+- Public job summary now redacts raw goals; scheduler recovery retains detailed failure markers only on runner-local temporary storage and prints failure counts rather than raw provider text.
+- Exact-head Orchestrator Tests #46371666123 SUCCESS: 7/7 Node encrypted-state integration tests, 515 orchestrator tests, 90 auxiliary tests, and 9 evaluation cases. Repository Governance #46371666021 SUCCESS.
+- Main baseline after isolating candidate-only governance tests, run #46371101206: SUCCESS.
+- Candidate remains **DRAFT / NOT MERGED / NOT ACTIVATED**. No `ORCHESTRATOR_STATE_ENCRYPTION_KEY` was generated, viewed, set or changed, and no hosted `orchestrator-state` branch was created.
+- User-owned activation gate: generate canonical Base64 for exactly 32 random bytes locally and add it directly in GitHub Settings → Secrets and variables → Actions. Never share the key in chat, issue, commit or workflow input. Then run a separately authorized hosted canary for restore in a different runner, encrypted persistence, remote-head verification, ciphertext-only state branch, and missing/wrong-key/tamper failure.
+- Local Git-bare tests and GitHub Actions CI validate code behavior but do not prove repository secret presence or hosted branch write permission. Do not merge/activate before the hosted acceptance gate passes.
