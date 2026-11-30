@@ -2,7 +2,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from orchestrator.readiness_audit import audit_repository, render_markdown
+import sys
+from pathlib import Path
+
+_ORCHESTRATOR_DIR = Path(__file__).resolve().parent
+if str(_ORCHESTRATOR_DIR) not in sys.path:
+    sys.path.insert(0, str(_ORCHESTRATOR_DIR))
+
+from readiness_audit import audit_repository, render_markdown
 
 
 class ReadinessAuditTests(unittest.TestCase):
