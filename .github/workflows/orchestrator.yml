@@ -282,14 +282,15 @@ jobs:
         if: always()
         shell: bash
         run: |
+          set -euo pipefail
           # Workflow goals may contain private input. Never publish them in the
           # public repository's Actions summary; expose only execution metadata.
-          printf '%s' "## AI Orchestrator
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+          ## AI Orchestrator
 
           - Goal: [redacted]
           - Repository: $GITHUB_REPOSITORY
-          " >> "$GITHUB_STEP_SUMMARY"
-
+          EOF
       - name: Restored workflow summary
         if: always() && steps.state_restore.outcome == 'success'
         shell: bash
