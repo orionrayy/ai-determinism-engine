@@ -257,13 +257,15 @@ class WorkerTests(unittest.TestCase):
             time.sleep(3.2)
             competing_claim = q.claim("competing-worker", lease_seconds=3)
             self.assertIsNone(competing_claim)
+            release.set()
+            running.join(timeout=5)
+            self.assertFalse(running.is_alive())
+            self.assertEqual(q.status("long-task"), "completed")
         finally:
             release.set()
-            if "running" in locals():
+            if "running" in locals() and running.is_alive():
                 running.join(timeout=5)
-                self.assertFalse(running.is_alive())
             q.close()
-        self.assertEqual(q.status("long-task"), "completed")
 
     def test_worker_discards_result_when_lease_renewal_fails(self):
         class RenewalUnavailableQueue(SQLiteTaskQueue):
