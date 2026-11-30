@@ -50,6 +50,12 @@ class EncryptedStateWorkflowGovernanceTests(unittest.TestCase):
         self.assertNotIn('cat /tmp/orchestrator_goal.txt', workflow)
         self.assertNotIn('Goal: $goal_summary', workflow)
 
+    def test_summary_state_reader_is_guarded_by_restore_success(self):
+        workflow = read_workflow("orchestrator.yml")
+        step = workflow.split("- name: Restored workflow summary", 1)[1].split("\n      - name:", 1)[0]
+        self.assertIn("if: always() && steps.state_restore.outcome == 'success'", step)
+        self.assertIn("from orchestrator.orchestrator import load_state", step)
+
     def test_scheduled_terminal_compaction_is_saved_before_encrypted_persist(self):
         runtime = (ROOT / "orchestrator" / "scheduled_recovery.py").read_text(encoding="utf-8")
         self.assertIn("save_state,", runtime)
