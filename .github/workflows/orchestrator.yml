@@ -363,15 +363,7 @@ jobs:
           fi
           marker=/tmp/orchestrator_recovery_failures.json
           if [ -f "$marker" ]; then
-            failure_count="$(python3 - "$marker" <<'PY'
-          import json, sys
-          with open(sys.argv[1], encoding="utf-8") as handle:
-              failures = json.load(handle)
-          if not isinstance(failures, list):
-              raise SystemExit("invalid recovery failure marker")
-          print(len(failures))
-          PY
-            )"
+            failure_count="$(python3 -c 'import json,sys; value=json.load(open(sys.argv[1], encoding="utf-8")); assert isinstance(value, list); print(len(value))' "$marker")"
             if [ "$failure_count" != "0" ]; then
               echo "Scheduled recovery recorded $failure_count failure(s); details withheld from public logs."
               exit 1
