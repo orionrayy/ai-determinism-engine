@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-11-30",
   "conversation_id": "wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-013",
-  "bubble_count": 13,
+  "latest_bubble_id": "bubble-014",
+  "bubble_count": 14,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "Conversation index reconciled through bubble-013. Private bubble-011, bubble-012 and bubble-013 records read back; older archive entries retained from prior checkpoint."
+    "verification": "bubble-001 through bubble-014 records are present; bubble-014 read-back verification pending"
   },
   "arena": {
     "handshake_issue": 202,
@@ -466,14 +466,14 @@
     ]
   },
   "memory_capture": {
-    "bubble_id": "bubble-011",
-    "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/summary.json",
-    "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/summary.md",
-    "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/record.md",
-    "public_json_readback_sha": "fb106009d9223f1ee427b7aa41ef74ec25d31246",
-    "public_markdown_readback_sha": "5c3c0fd3b79ab54b4d226bc75691429737264990",
-    "private_record_readback_sha": "b01c836019538c2caf466bab7f51e8df1ce9ce79",
-    "status": "VERIFIED_READBACK"
+    "bubble_id": "bubble-014",
+    "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/summary.json",
+    "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/summary.md",
+    "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/record.md",
+    "public_index_count": 14,
+    "private_index_count": 14,
+    "verification": "read-back verification pending",
+    "status": "WRITE_COMPLETE_READBACK_PENDING"
   },
   "current_product": {
     "name": "SakuIoT Lab",
