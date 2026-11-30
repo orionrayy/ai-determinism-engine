@@ -5,17 +5,20 @@ Updated: 2026-11-30
 ## Current conversation archive
 - Conversation: chatgpt-native-2026-11-29-wokwi-arena-collaboration
 - Source: ChatGPT native conversation, active visible context
-- Bubble count captured: 14 user bubbles
+- Bubble count captured: 15 user bubbles
 - Public summaries: memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Detailed private records: orionrayy/project-memory-and-database, memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/
 - Exact original timestamps: unavailable for earlier bubbles; date-only metadata is used.
-- Capture status: VERIFIED. Fourteen sanitized JSON/Markdown summaries are captured on main; fourteen expanded private records are present in the private vault.
+- Capture status: VERIFIED. Fifteen sanitized JSON/Markdown summaries are captured on main; fifteen expanded private records are present in the private vault.
 - bubble-011 — SakuIoT Lab digital product creation.
 - bubble-012 — Focused orchestration gap audit and remediation.
 - bubble-013 — Remediation continuation and verified status.
 - bubble-014 — Current-main encrypted workflow-state remediation and P0 acceptance gate.
-- Latest bubble: bubble-014 — Current-main encrypted workflow-state remediation and P0 acceptance gate.
+- bubble-015 — Orchestration continuation and P1 worker lease hardening.
+- Latest bubble: bubble-015 — Orchestration continuation and P1 worker lease hardening.
+- Additional 2026-11-30 record folder: `memory&context/chats/chatgpt-native/2026-11-30/wokwi-arena-collaboration/bubble-015/`.
 - Final P0 candidate: PR #217 (draft, CI-green). Exact-head tests passed; activation remains blocked on owner-managed Actions secret and hosted canary.
+- P1 reference-worker lease hardening: PR #219 (draft, CI-green); lease-renewal regression tests passed, production scheduler integration remains open under Issue #149.
 - Bubble-011: product intent, local artefacts, 17/17 tests and archive verification are recorded; commercial launch remains incomplete.
 
 - Setup checkpoint: [arena-chatgpt-memory-setup.md](checkpoints/2026-11-29/arena-chatgpt-memory-setup.md)
