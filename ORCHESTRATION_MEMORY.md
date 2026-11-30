@@ -2515,3 +2515,9 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 - Candidate remains **DRAFT / NOT MERGED / NOT ACTIVATED**. No `ORCHESTRATOR_STATE_ENCRYPTION_KEY` was generated, viewed, set or changed, and no hosted `orchestrator-state` branch was created.
 - User-owned activation gate: generate canonical Base64 for exactly 32 random bytes locally and add it directly in GitHub Settings → Secrets and variables → Actions. Never share the key in chat, issue, commit or workflow input. Then run a separately authorized hosted canary for restore in a different runner, encrypted persistence, remote-head verification, ciphertext-only state branch, and missing/wrong-key/tamper failure.
 - Local Git-bare tests and GitHub Actions CI validate code behavior but do not prove repository secret presence or hosted branch write permission. Do not merge/activate before the hosted acceptance gate passes.
+
+
+### Main-branch operational warning — 2026-11-30
+- PR #214 is still draft and has not changed main. Main therefore still has the old `git add .orchestrator` / `git push origin HEAD:main` persistence path and the raw-goal Actions summary.
+- The inspected current `.orchestrator/state.json` manifest is empty, but the persistence path remains unsafe for future sensitive goal/task payloads.
+- Do not route sensitive/private workflow payloads through the public main orchestrator until PR #214 passes owner-secret setup and hosted acceptance. P0 remains open.
