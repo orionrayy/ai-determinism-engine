@@ -56,3 +56,27 @@ The runner-local base checkpoint is stored under the system temporary directory 
 ## Acceptance boundary
 
 Local Node tests validate encryption/authentication, path validation, symlink rejection, three-way merge semantics, ciphertext-only Git persistence and restore. They do not prove hosted GitHub Actions permissions, repository-secret configuration, branch governance, concurrent hosted writes or production recovery. Those remain separate G0 acceptance requirements.
+
+
+## Current-main review checkpoint — 2026-11-30
+
+This candidate was ported onto the current main branch rather than merging the historical draft branch. The current main workflow now has explicit candidate steps for:
+- encrypted-state restore before the main orchestrator reads workflow state;
+- encrypted-state restore before scheduled recovery and before continuation decisions;
+- encrypted-state persistence after both the main run and scheduled recovery;
+- fail-closed recovery if restore or persistence cannot be verified.
+
+Public output guardrails in the candidate:
+- The Actions job summary always shows `Goal: [redacted]`; it does not print `/tmp/orchestrator_goal.txt`.
+- Scheduled recovery reports the number of failures but no longer prints raw failure details into public Actions logs. Detailed records remain only in the runner-local temporary marker and are not uploaded.
+
+The current `main` tree at the audit point contained only `.orchestrator/state.json` (100 bytes) with an empty workflow map. Path-specific Git history inspection found two additional historical commits containing only a small `.orchestrator/state.json` manifest (66 and 100 bytes); no workflow-shard files appeared in those inspected trees. This is a bounded point-in-time finding, not proof that no task input ever appeared in an Actions log, an external provider, or another store.
+
+The workflow secret `ORCHESTRATOR_STATE_ENCRYPTION_KEY` was not generated, viewed, or changed by this port. The connected GitHub tool cannot inspect or set repository secrets. No `orchestrator-state` branch was created and no hosted restore/persist was run. The PR must remain draft until the repository owner configures the secret directly in GitHub Settings and a separate, authorized hosted canary verifies:
+1. restore of the branch in a separate runner;
+2. successful encrypted persistence and remote-head verification;
+3. ciphertext-only paths/content in `orchestrator-state`;
+4. tamper/wrong-key/missing-key failure behavior;
+5. no new `.orchestrator` write or goal content committed to `main`.
+
+The current-main candidate also preserves the existing Wokwi, concurrency, workflow input and execution logic rather than replacing the orchestrator workflow wholesale from the older draft branch.
