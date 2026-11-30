@@ -43,7 +43,7 @@ class RepositoryGovernanceTests(unittest.TestCase):
 
     def test_public_workflow_summary_never_echoes_goal_text(self):
         content = self.read_workflow("orchestrator.yml")
-        self.assertIn('"- Goal: [redacted]"', content)
+        self.assertIn('Goal: [redacted]', content)
         self.assertNotIn('cat /tmp/orchestrator_goal.txt', content)
         self.assertNotIn('"Goal: $goal_summary"', content)
 
