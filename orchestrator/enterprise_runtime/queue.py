@@ -107,9 +107,8 @@ class SQLiteTaskQueue:
             ).fetchall()
             if len(rows) == 1:
                 row = rows[0]
-                same_identity = (
-                    str(row["task_id"]) == str(task_id)
-                    and str(row["tenant_id"]) == str(tenant_id)
+                same_semantics = (
+                    str(row["tenant_id"]) == str(tenant_id)
                     and str(row["payload_json"]) == payload_json
                     and str(row["dedupe_key"]) == str(dedupe_key)
                     and int(row["max_attempts"]) == attempts_limit
@@ -120,7 +119,10 @@ class SQLiteTaskQueue:
                         or int(row["available_at"]) == int(available_at)
                     )
                 )
-                if same_identity:
+                # The dedupe key is the semantic idempotency identity. A retry
+                # may arrive with a newly generated task_id and still be the
+                # same operation; the original persisted task remains canonical.
+                if same_semantics:
                     return False
             raise QueueIdentityConflict(
                 "task_id or dedupe_key is already bound to a different semantic request"
