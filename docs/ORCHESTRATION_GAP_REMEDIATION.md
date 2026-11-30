@@ -192,3 +192,14 @@ Google's Gemini API pricing page lists a Free tier for eligible models, but also
 - Post-merge CI #46361177963 passed; final checkpoint CI #46361235358 passed after canonical memory/docs updates (501 orchestrator tests, 90 auxiliary tests and 9 evaluation cases).
 - Local multiprocess acceptance from PR #211 remains: four processes, 48 tasks, no duplicate claims; lost-worker lease recovered at attempt 2.
 - These results establish a tested local SQLite reference queue, not production scheduler integration or remote broker guarantees.
+
+
+## P0 current-main encrypted-state candidate — 2026-11-30
+
+- PR #214: https://github.com/orionrayy/ai-determinism-engine/pull/214 (DRAFT, not merged).
+- Exact head `7b9cf6f571fe5d1c5e9950bb52190c7d7f40398d`, base `d65895e73102aa5aa577ac17f75ad387701f2cdf`, ahead 17 / behind 0.
+- Exact-head Orchestrator Tests #46371666123: SUCCESS — Node state integration 7/7, 515 orchestrator tests, 90 auxiliary tests, 9 evaluation cases. Repository Governance #46371666021: SUCCESS. Main baseline #46371101206: SUCCESS.
+- Candidate restores/persists encrypted state before/after orchestrator execution, scheduled recovery and continuation, removes direct workflow-state writes to main, persists scheduled compaction through the canonical state writer, redacts public goal summary and suppresses raw recovery error text in public logs.
+- The old PR #198 branch was not rebased/merged blind. Its code is ported to a current-main branch with current workflow changes preserved.
+- **P0 is still open.** The owner must set `ORCHESTRATOR_STATE_ENCRYPTION_KEY` directly in GitHub Actions settings. The assistant did not generate, inspect or change the secret; no hosted state branch or canary exists. The PR remains draft.
+- Hosted acceptance required before merge: separate-runner restore, encrypted push + remote-head verification, ciphertext-only branch paths/content, wrong-key/tamper/missing-key fail-closed checks and no plaintext state writes to main.
