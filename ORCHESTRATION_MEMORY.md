@@ -2521,3 +2521,15 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 - PR #214 is still draft and has not changed main. Main therefore still has the old `git add .orchestrator` / `git push origin HEAD:main` persistence path and the raw-goal Actions summary.
 - The inspected current `.orchestrator/state.json` manifest is empty, but the persistence path remains unsafe for future sensitive goal/task payloads.
 - Do not route sensitive/private workflow payloads through the public main orchestrator until PR #214 passes owner-secret setup and hosted acceptance. P0 remains open.
+
+
+## P0 final current-main checkpoint — 2026-11-30
+
+- Final current-main draft candidate: PR #217, branch feat/g0-encrypted-state-main-e6b723-rebase-20261130, base e6b723579e91162356f149e8d863c6cfa08f6b69, exact tested head 3ea9abf516d889f902a473b30282fb113f3ce5f4.
+- Exact-head Orchestrator Tests #46372833971: SUCCESS — 515 orchestrator tests, 90 auxiliary tests, 9/9 control-plane evaluation cases. Repository Governance #46372834005: SUCCESS — 6 Python governance tests, 7 Node encrypted-state/Git integration tests and schema checks.
+- PR #217 is the sole current P0 candidate. Older PRs #198, #213, #214, #215 and #216 are closed unmerged/superseded; none was merged.
+- The candidate has AES-256-GCM per-object state encryption, HKDF-SHA256 key derivation, HMAC opaque paths, authenticated metadata, integrity checks, fail-closed restore/persist, conflict-aware three-way object merge and bounded no-force push. Main, scheduled recovery and continuation restore before state reads and persist encrypted objects only. Public job summary redacts goals and detailed state reads are gated on successful restore.
+- Candidate remains DRAFT / NOT MERGED / NOT ACTIVATED. No ORCHESTRATOR_STATE_ENCRYPTION_KEY was generated, viewed, set or changed. No hosted orchestrator-state branch or hosted canary exists.
+- Owner activation gate: generate canonical Base64 for exactly 32 random bytes locally and add directly in GitHub Settings → Secrets and variables → Actions. Never share the key in chat, issues, commits or workflow inputs. Then run a separate hosted canary proving restore on another runner, encrypted persist, remote-head verification, ciphertext-only paths/content, wrong/missing-key/tamper fail-closed behavior and no plaintext main writes.
+- Main remains on the prior plaintext .orchestrator Git persistence and raw-goal summary path until an authorized merge/activation. The current main state manifest was empty and no .orchestrator/workflows history was found in the inspected repository history; this is not a guarantee for future inputs. Keep private/sensitive goals off the main orchestrator path.
+- PR #217 was rebased after the bubble-014 memory updates so its parent includes the current P0-open checkpoint. The separate memory checkpoint PR records the exact test evidence and archive reconciliation.
