@@ -2,8 +2,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from orchestrator.control_plane import ControlPlaneClient
-from orchestrator.enterprise_runtime import (
+import sys
+from pathlib import Path
+
+_ORCHESTRATOR_DIR = Path(__file__).resolve().parent
+if str(_ORCHESTRATOR_DIR) not in sys.path:
+    sys.path.insert(0, str(_ORCHESTRATOR_DIR))
+
+from control_plane import ControlPlaneClient
+from enterprise_runtime import (
     ArtifactStore,
     CapabilityRegistry,
     EffectStore,
@@ -18,7 +25,7 @@ from orchestrator.enterprise_runtime import (
     SQLiteTaskQueue,
     TaskQueue,
 )
-from orchestrator.enterprise_runtime.telemetry import TelemetrySink
+from enterprise_runtime.telemetry import TelemetrySink
 
 
 class EnterpriseAdapterContractTests(unittest.TestCase):
