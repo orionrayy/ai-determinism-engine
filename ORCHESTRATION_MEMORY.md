@@ -2492,3 +2492,11 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 - Regression coverage preserves the legacy duplicate enqueue contract and rejects semantic collisions.
 - Together with PR #211 local multiprocess acceptance (4 processes, 48 tasks, zero duplicate claims; worker-loss lease recovered at attempt 2), this strengthens the SQLite reference queue. It is not proof of remote Postgres/NATS/Cloudflare broker operation or production scheduler integration.
 - Issue #149 checkpoint comment #7269744352 updated with the new contract and test results.
+
+
+## Post-merge P1 queue idempotency verification — 2026-11-30
+
+- PR #212 merged at `c16f5fd364498a2fecd24ebba4c9f2a60254ccc8`.
+- Post-merge Orchestrator Tests #46361177963 passed on the merge commit.
+- Final checkpoint run #46361235358 passed after the canonical memory/doc updates: 501 orchestrator tests, 90 auxiliary tests and 9/9 evaluation cases.
+- The SQLite reference queue binds idempotency to tenant + canonical payload + dedupe key. Identical retries with a regenerated task_id remain no-op; conflicting task_id/dedupe_key reuse for different intent raises QueueIdentityConflict. Scheduling policy is first-writer-wins.
