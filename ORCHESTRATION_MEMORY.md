@@ -2481,3 +2481,14 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 - Added a separate-process recovery test that leaves a one-second lease unacknowledged, then verifies a new process reclaims the task at attempt 2 and completes it.
 - This is local SQLite multiprocess reference evidence only. It does not certify Postgres/NATS/Cloudflare remote brokers, production scheduler integration, distributed failure domains or enterprise throughput.
 - Issue #149 phase checkpoint comment #7269744352 was updated with the result. E2/E4 remain partial until remote adapter conformance and production composition are implemented.
+
+
+## P1 queue semantic idempotency hardening — 2026-11-30
+
+- PR #212 merged to main at `c16f5fd364498a2fecd24ebba4c9f2a60254ccc8`.
+- Final PR-head Orchestrator Tests #46361095999 passed: 501 orchestrator tests, 90 auxiliary tests and 9 evaluation cases. Readiness Audit #46361095805 passed.
+- SQLiteTaskQueue now treats the semantic identity as tenant ID + canonical payload + dedupe key. An identical replay is a no-op even when it arrives with a newly generated task_id; the original stored task remains canonical.
+- Reusing a task_id or dedupe key for a different tenant/payload raises QueueIdentityConflict. Scheduling metadata (max_attempts, priority, partition, available_at) remains first-writer-wins and is not mutated by replay.
+- Regression coverage preserves the legacy duplicate enqueue contract and rejects semantic collisions.
+- Together with PR #211 local multiprocess acceptance (4 processes, 48 tasks, zero duplicate claims; worker-loss lease recovered at attempt 2), this strengthens the SQLite reference queue. It is not proof of remote Postgres/NATS/Cloudflare broker operation or production scheduler integration.
+- Issue #149 checkpoint comment #7269744352 updated with the new contract and test results.
