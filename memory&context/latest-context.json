@@ -195,11 +195,22 @@
       "superseded_memory_validation_pr": 209,
       "remaining_gates": [
         "P0 encrypted public workflow state: PR #198 needs rebase, owner-created repository Actions secret and hosted ciphertext-only acceptance",
-        "P1 production scheduler queue/worker integration under Issue #149",
+        "P1 production scheduler/queue/worker integration under Issue #149; local multiprocess acceptance now verified but remote adapters and production composition remain open",
         "P2 hosted browser adapter and ChatGPT Free MCP boundary",
         "P3 Cloudflare runtime is unmapped and unprovisioned",
         "P4 deployed observability dashboard and remote scale proof"
-      ]
+      ],
+      "queue_multiprocess_pr": 211,
+      "queue_multiprocess_merge": "a0a6159b4e1a5b00df87ab5369dfa4fd0a659f20",
+      "queue_multiprocess_ci_run": 46360599336,
+      "queue_multiprocess_ci_result": "success",
+      "queue_multiprocess_acceptance": {
+        "workers": 4,
+        "tasks": 48,
+        "duplicate_claims": 0,
+        "lease_recovery": "worker loss reclaimed by separate process at attempt 2",
+        "scope": "local SQLite multiprocess reference test; not remote broker or production scheduler proof"
+      }
     }
   },
   "cloudflare": {
