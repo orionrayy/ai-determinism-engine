@@ -285,12 +285,12 @@ jobs:
           set -euo pipefail
           # Workflow goals may contain private input. Never publish them in the
           # public repository's Actions summary; expose only execution metadata.
-          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
-          ## AI Orchestrator
+          printf '%s\n' \
+            "## AI Orchestrator" \
+            "" \
+            "- Goal: [redacted]" \
+            "- Repository: $GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
 
-          - Goal: [redacted]
-          - Repository: $GITHUB_REPOSITORY
-          EOF
       - name: Restored workflow summary
         if: always() && steps.state_restore.outcome == 'success'
         shell: bash
