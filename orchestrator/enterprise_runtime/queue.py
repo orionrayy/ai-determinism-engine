@@ -111,17 +111,12 @@ class SQLiteTaskQueue:
                     str(row["tenant_id"]) == str(tenant_id)
                     and str(row["payload_json"]) == payload_json
                     and str(row["dedupe_key"]) == str(dedupe_key)
-                    and int(row["max_attempts"]) == attempts_limit
-                    and int(row["priority"]) == int(priority)
-                    and str(row["partition"]) == str(partition)
-                    and (
-                        available_at is None
-                        or int(row["available_at"]) == int(available_at)
-                    )
                 )
-                # The dedupe key is the semantic idempotency identity. A retry
-                # may arrive with a newly generated task_id and still be the
-                # same operation; the original persisted task remains canonical.
+                # The semantic identity is tenant + canonical payload + dedupe
+                # key. task_id may be regenerated for an identical retry.
+                # Scheduling metadata (attempt budget, priority, partition and
+                # availability) is first-writer-wins and is never mutated by a
+                # duplicate enqueue, preserving the existing queue contract.
                 if same_semantics:
                     return False
             raise QueueIdentityConflict(
