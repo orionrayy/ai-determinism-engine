@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "claude-github-mcp-connector",
+  "bubble_id": "bubble-001",
+  "date": "2026-11-30",
+  "source": "chatgpt-native",
+  "status": "verified",
+  "intent_summary": "Identify the official GitHub remote MCP endpoint and the safest way to connect the user's GitHub repository to Claude from its custom-connector screen.",
+  "user_message_summary": "The user shared the Claude mobile Add custom connector screen and asked for the GitHub MCP URL for their repository and to connect their GitHub account through Claude.",
+  "assistant_digest": "Verified official endpoint https://api.githubcopilot.com/mcp/ and official repository github/github-mcp-server. Verified the connected GitHub identity as orionrayy and admin access to orionrayy/ai-determinism-engine. Recommended a fine-grained token restricted to that repository and Authorization: Bearer header in Claude's custom connector; do not send the token in chat. The user still needs to generate the token and complete the Claude-side connector setup.",
+  "decisions": [
+    "Use orionrayy/ai-determinism-engine as the target repository based on the canonical project context.",
+    "Use the official GitHub-hosted remote MCP server, not the repository URL as the MCP server URL.",
+    "Prefer a fine-grained personal access token with only the target repository selected, rather than a classic PAT.",
+    "Do not claim the Claude connector is installed or authenticated until the user completes the UI flow and the connector confirms success."
+  ],
+  "constraints": [
+    "Never request or store a password, PAT, OAuth secret, cookie, or session credential in chat.",
+    "The user's device context is Claude mobile on Android; no local Docker or server setup is required for the official remote endpoint.",
+    "Claude account login and GitHub authorization must be completed by the user through Claude/GitHub UI."
+  ],
+  "tasks": [
+    "User: create a fine-grained token limited to ai-determinism-engine and add it to Claude's Request headers as Authorization: Bearer <TOKEN>.",
+    "Assistant: help verify the next connector screen or test results without asking the user to expose the token."
+  ],
+  "evidence": [
+    "https://github.com/github/github-mcp-server",
+    "https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md",
+    "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+  ],
+  "projects": [
+    "orionrayy/ai-determinism-engine"
+  ],
+  "private_vault_ref": "vault:chatgpt-native/2026-11-30/claude-github-mcp-connector/bubble-001",
+  "source_refs": [
+    "GitHub MCP server official remote-server documentation",
+    "Claude Help Center custom connectors documentation",
+    "GitHub PAT fine-grained token documentation",
+    "Connected GitHub repository metadata and authenticated account identity"
+  ],
+  "content_sha256": "959fa6619386b2e9fa4cbb156a94e2f785cf3797ef1e782081888970f08b2893"
+}
