@@ -315,7 +315,7 @@
     "encrypted_state_pr": 217,
     "encrypted_state_pr_url": "https://github.com/orionrayy/ai-determinism-engine/pull/217",
     "encrypted_state_pr_status": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
-    "encrypted_state_pr_base": "dfba43abb81f027984c4310a6224422faf027b9e",
+    "encrypted_state_pr_base": "0b8a9ff537527a91f8da0fa24211780fa72be0ca",
     "encrypted_state_pr_head": "3ea9abf516d889f902a473b30282fb113f3ce5f4",
     "p0_activated": false,
     "no_secret_changes": true,
@@ -327,12 +327,14 @@
     "worker_lease_code_tested_head": "76fec6d6f7cda7698335e1b4a345d42db0e5c0cb",
     "worker_lease_pr_tip": "2bf330aa08cb324333ce6f0ea99785b8d5a9d26b",
     "worker_lease_ci": {
-      "orchestrator_tests_run": 46378730560,
+      "orchestrator_tests_run": 46378957837,
       "orchestrator_tests": "success",
+      "tested_head": "2bf330aa08cb324333ce6f0ea99785b8d5a9d26b",
+      "code_head": "76fec6d6f7cda7698335e1b4a345d42db0e5c0cb",
       "orchestrator_tests_count": 504,
       "auxiliary_tests_count": 90,
       "evaluation_cases": 9,
-      "readiness_run": 46378730736,
+      "readiness_run": 46378957788,
       "readiness": "success",
       "readiness_contract_tests": 10
     },
@@ -345,7 +347,10 @@
       "production scheduler does not use the queue/worker fabric",
       "PostgreSQL is structurally checked only; live PostgreSQL conformance remains open",
       "remote worker, broker and distributed failure-domain campaigns remain unverified"
-    ]
+    ],
+    "encrypted_state_main_checkpoint": "0b8a9ff537527a91f8da0fa24211780fa72be0ca",
+    "encrypted_state_main_checkpoint_ci_run": 46379398667,
+    "encrypted_state_main_checkpoint_ci_result": "success"
   },
   "cloudflare": {
     "audit_date": "2026-11-29",
