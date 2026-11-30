@@ -174,3 +174,13 @@ Google's Gemini API pricing page lists a Free tier for eligible models, but also
 - Four independent processes shared one SQLite queue and completed 48 tasks with no duplicate claims. A separate worker-loss case proved a second process could reclaim an expired lease at attempt 2 and acknowledge it.
 - Scope is local SQLite multiprocess reference acceptance only; remote Postgres/NATS/Cloudflare broker behavior, production scheduler integration and enterprise throughput remain unverified.
 - Issue #149 status checkpoint was updated in comment #7269744352.
+
+
+## P1 semantic idempotency hardening — 2026-11-30
+
+- PR #212 merged to main at `c16f5fd364498a2fecd24ebba4c9f2a60254ccc8`.
+- CI on final PR head: Orchestrator Tests #46361095999 success (501 orchestrator tests, 90 auxiliary tests, 9 evaluation cases); Readiness Audit #46361095805 success.
+- SQLite idempotency key now binds tenant + canonical payload + dedupe key. Identical retries with regenerated task_id remain no-op; a reused task_id/dedupe key with a different tenant or payload fails closed via QueueIdentityConflict.
+- Scheduling metadata is first-writer-wins. This protects the original task's execution policy during retries.
+- Scope is the SQLite reference queue. Production scheduler composition, remote Postgres/NATS/Cloudflare adapters, distributed admission and remote failure proof remain open.
+- Combined with PR #211's local multiprocess proof, P1 reference acceptance is stronger but P1 production runtime is still incomplete.
