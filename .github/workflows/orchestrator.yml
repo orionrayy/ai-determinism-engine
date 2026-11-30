@@ -284,11 +284,11 @@ jobs:
         run: |
           # Workflow goals may contain private input. Never publish them in the
           # public repository's Actions summary; expose only execution metadata.
-          printf '%s\\n' \\
-            "## AI Orchestrator" \\
-            "" \\
-            "- Goal: [redacted]" \\
-            "- Repository: $GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s' "## AI Orchestrator
+
+          - Goal: [redacted]
+          - Repository: $GITHUB_REPOSITORY
+          " >> "$GITHUB_STEP_SUMMARY"
 
       - name: Restored workflow summary
         if: always() && steps.state_restore.outcome == 'success'
@@ -309,7 +309,7 @@ jobs:
                   ),
                   default=None,
               )
-          print(f"- Workflow: `{wf['id']}`" if wf else "- Workflow: n/a")
+          print(f"- Workflow: \`{wf['id']}\`" if wf else "- Workflow: n/a")
           print(f"- Status: **{wf['status']}**" if wf else "- Status: n/a")
           PY
 
