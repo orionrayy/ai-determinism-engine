@@ -37,7 +37,10 @@ class TaskQueue(Protocol):
     def renew(self, claim: QueueClaimRecord, *, lease_seconds: int = 120) -> bool: ...
     def ack(self, claim: QueueClaimRecord) -> bool: ...
     def nack(self, claim: QueueClaimRecord, error: str, *,
-             retry_at: int | None = None, dead_letter: bool = Falsclass SQLiteTaskQueue:
+             retry_at: int | None = None, dead_letter: bool = False) -> str: ...
+
+
+class SQLiteTaskQueue:
     """Reference queue with transactional claim/ack/nack semantics."""
 
     def __init__(self, database: str = ":memory:") -> None:
