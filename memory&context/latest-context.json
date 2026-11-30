@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "bubble-001 through bubble-013 records reconciled; read-back verification pending"
+    "verification": "Conversation index reconciled through bubble-013. Private bubble-011, bubble-012 and bubble-013 records read back; older archive entries retained from prior checkpoint."
   },
   "arena": {
     "handshake_issue": 202,
@@ -92,11 +92,21 @@
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-013/summary.json"
       ],
       "private_paths": [
+        "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-011/record.md",
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-012/record.md",
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-013/record.md"
       ],
-      "prior_private_index_drift": "bubble-011 record existed but was omitted from the private index; adding bubble-011, bubble-012 and bubble-013 rows",
-      "status": "records_written_index_reconciliation_in_progress"
+      "public_index_count": 13,
+      "private_index_count": 13,
+      "prior_private_index_drift": "bubble-011 private record existed but was absent from private index; index row restored",
+      "memory_validation": {
+        "pr": 210,
+        "run_id": 46360303045,
+        "result": "success",
+        "unit_tests": 9,
+        "public_summary_records": 15
+      },
+      "status": "VERIFIED_READBACK_AND_CI"
     },
     "wokwi_cli_integration": {
       "status": "merged_and_ci_verified",
@@ -178,8 +188,13 @@
         "9fd959f32ddd56bd88ac9ffd25ee6ebb96c78af9",
         "a1b7e496122622a002be0b4ada42f694d769c461"
       ],
+      "memory_validation_pr": 210,
+      "memory_validation_merge": "ba9ffdf3498d43a89aae14dfb51cc3d6b8b9ac4b",
+      "memory_validation_run": 46360303045,
+      "memory_validation_result": "success",
+      "superseded_memory_validation_pr": 209,
       "remaining_gates": [
-        "P0 encrypted public workflow state: PR #198 needs rebase, repository Actions secret and hosted ciphertext-only acceptance",
+        "P0 encrypted public workflow state: PR #198 needs rebase, owner-created repository Actions secret and hosted ciphertext-only acceptance",
         "P1 production scheduler queue/worker integration under Issue #149",
         "P2 hosted browser adapter and ChatGPT Free MCP boundary",
         "P3 Cloudflare runtime is unmapped and unprovisioned",
