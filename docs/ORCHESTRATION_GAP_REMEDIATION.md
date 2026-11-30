@@ -1,0 +1,126 @@
+# Orchestration Gap Remediation — 2026-11-29
+
+## Purpose and evidence rules
+
+This document separates capabilities that are implemented and exercised from reference modules, optional integrations, and features blocked by platform/account boundaries. It is not a production-readiness certificate.
+
+Evidence labels:
+- **Verified** — directly present in the inspected default-branch source or reproduced by a test/CI run.
+- **Partial** — source and some tests exist, but the production path or remote runtime is not integrated.
+- **Blocked** — a prerequisite or external capability is absent.
+- **Unverified** — source exists, but no live runtime/credential/remote test was performed.
+
+No Cloudflare resources, billing features, GitHub secrets, DNS, production deployments, or account settings were changed by this remediation.
+
+## Baseline snapshot
+
+Repository: `orionrayy/ai-determinism-engine`
+Baseline branch: `main`
+Baseline commit audited: `bec511b5626b742f5f61dfeee98148d65e23b6bc`
+Remediation branch: `feat/orchestration-gap-remediation-20261129`
+
+### Capability matrix
+
+| Domain | Verified baseline | Current maturity | Main gap / risk | Remediation |
+|---|---|---|---|---|
+| Goal → DAG → node execution | Main orchestrator, deterministic planning, DAG validation, retry/replan, checkpointing and GitHub Actions dispatch are present | **Active bootstrap** | Execution is coupled to finite GitHub workflow runs, not a persistent worker fabric | Keep GitHub Actions as the $0 entry point/fallback; integrate queue/worker adapters behind stable contracts one stage at a time |
+| Event ingress | Manual workflow dispatch, repository dispatch, authorized orchestrator Issues and scheduled recovery exist | **Active, GitHub-mediated** | Not a general authenticated public API; events can be delayed or redelivered | Keep dispatch payload validation, stable event identity and dedupe; add remote ingress only after exact staging runtime mapping |
+| Hard-free policy | Main workflow pins `ORCHESTRATOR_FREE_ONLY=true`; code contains provider/model allowlist and per-workflow LLM call budgeting | **Active policy gate** | Free allowances are provider-controlled and may change; free-tier data-use terms may differ from paid terms | Keep a registry-pinned allowlist and fail closed when a model is not certified; separate cost policy from data-sensitivity policy |
+| State persistence | Per-workflow state shards and a sharded `.orchestrator/state.json` index are present; main currently contains an empty workflow map | **Active Git persistence, confidentiality gap** | Durable workflow state is committed in a PUBLIC repository. A workflow goal or node payload may be sensitive even after common-secret redaction | Do not use public Git state for sensitive live workloads. Complete PR #198 only after an out-of-band 32-byte encryption key is configured and hosted restore/persist + ciphertext-only verification pass |
+| Distributed workflow authority | Signed Cloudflare control-plane client and Worker source implement lease/fence/CAS/outbox/effect operations | **Source-only / unverified** | Current authenticated Cloudflare account exposes no Workers, D1, KV, DO namespaces or Queues; one unrelated Pages project has no verified repo mapping | Map a dedicated staging Worker and state store before provisioning; verify account ownership, free limits, bindings, health and failure recovery |
+| Queue / workers | SQLite queue, Postgres adapter, NATS JetStream seam, segmented file state, worker registry, admission controller and W1–W3 local campaigns exist under `orchestrator/enterprise_runtime/` | **Reference-only** | Core orchestrator does not import/use these adapters as the production execution path; several registries/locks are process-local | Define and test adapter contracts (added by this remediation); then integrate a durable queue and store without changing DAG semantics |
+| Skills / capability registry | Versioned skill manifests, digest checks, trust levels, permission checks, free-mode gating and quarantine are implemented | **Local reference / partially used** | Local in-process registry is not a durable remotely managed capability control plane | Keep manifests digest-pinned; add persistence, signed release provenance and remote health only with adapter tests |
+| Approval / effect safety | Risk classification, approval workflow, effect identity, retry/reconcile policies, fencing, and uncertainty handling exist | **Active core safeguards** | Review separately for each state-changing adapter; one generic approval is not a substitute for least-privilege credentials | Preserve fail-closed defaults, bind approval to exact intent/input digest, never replay uncertain effects without reconciliation |
+| Browser automation | Read-only remote Wokwi Playwright workflow is present; local Playwright MCP foundation exists in draft PR #199 | **Partial** | Remote workflow cannot log in, edit firmware/wiring, save projects or start simulations. Local MCP does not connect to hosted ChatGPT | Keep read-only browser execution as default. Add a separately permissioned browser adapter only with URL allowlists, isolated contexts, sensitive-state exclusion, exact-intent approval and tests |
+| Arena ↔ ChatGPT | PR #201 merged; Issue #202 records successful handshake and GitHub handoff | **Verified, pull-based** | Sessions cannot wake or invoke each other directly | Continue using Issues/PRs as durable mailbox; never describe it as real-time direct agent invocation |
+| Per-bubble memory | Public sanitized summaries, private expanded vault, schema/hash validation, idempotent capture and CI exist | **Agent-mediated** | No verified native ChatGPT message webhook; connector-dependent writes can fail | Attempt one record per tool-enabled turn, verify read-back, reconcile indexes, and report BLOCKED/PARTIAL when writes are unavailable |
+| Observability | JSONL sink, OTel-compatible field names, traces/metrics primitives and evaluation harness exist | **Local / non-operational telemetry** | No deployed collector, service-level dashboard, alerting or long-term bounded event store | Add durable correlation, redaction/retention policy and basic dashboard before accepting multi-worker runtime |
+| Scale / resilience | W1–W3 local reference campaigns and queue/state fault tests exist | **Local simulation only** | Not evidence of concurrent remote workers, partitions, noisy neighbors, multi-region failover or enterprise throughput | Publish no throughput claim until repeated multi-process and remote failure campaigns pass |
+| Free-hosting economics | Public GitHub standard runners are free; Cloudflare exposes a Workers Free plan | **Viable bootstrap, quota-limited** | Artifacts/cache, provider quotas, Wokwi simulation time and Cloudflare free limits are not unlimited | Keep payload artifacts short-lived/small; add quota gates and never select larger/paid runners by default |
+
+## Verified external constraints (audit date: 2026-11-29)
+
+1. **ChatGPT Free** includes useful built-in tools, but uploads, images, data analysis and GPT usage have separate product limits. Custom MCP server connections/full MCP support are currently documented for ChatGPT Business and Enterprise/Edu on web, not personal Free. Custom servers must be remote; a local stdio MCP process is not directly attachable to the native ChatGPT client. References:
+   - https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
+   - https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+2. **GitHub Actions** standard hosted runners are free for public repositories, including this public repository. GitHub Free still has an artifact storage allowance (currently 500 MB shared with GitHub Packages); larger runners are not free. References:
+   - https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+   - https://docs.github.com/en/billing/concepts/product-billing/github-actions
+   - https://docs.github.com/en/actions/reference/limits
+3. **Cloudflare** Workers Free is available by default with bounded quotas. Durable Objects on Workers Free require the SQLite backend; exceeding free limits can fail requests instead of silently scaling. The account inventory was read-only and no resource is mapped to this repository. References:
+   - https://developers.cloudflare.com/workers/platform/pricing/
+   - https://developers.cloudflare.com/durable-objects/platform/pricing/
+4. **Gemini API** pricing currently lists `gemini-3.8-flash` as free of charge for standard input/output, subject to its rate limits and eligibility. The same official pricing page states that Free-tier prompts/outputs may be used to improve Google products, so zero price must not be confused with confidential/private processing. References:
+   - https://ai.google.dev/gemini-api/docs/pricing
+5. **Playwright** recommends isolated test contexts; authenticated state files can contain impersonation-capable cookies and headers and must not be committed. References:
+   - https://playwright.dev/docs/auth
+   - https://playwright.dev/docs/best-practices
+
+## What this remediation changes
+
+This branch adds:
+- Runtime-checkable structural protocols for `ArtifactStore`, `WorkflowStore`, `EventStore`, `LeaseStore`, `EffectStore` and `CapabilityRegistry`.
+- Runtime protocol conformance checks for the existing file store, segmented store, ControlPlaneClient, SkillRegistry, queue and telemetry sinks.
+- An offline readiness doctor that classifies the repository's capabilities without calling provider APIs, starting workers or printing secret values.
+- A manual/PR GitHub Actions workflow to publish readiness findings into the job summary.
+- An explicit gap and evidence matrix (this document).
+
+These are diagnostic and contract foundations. They do **not** wire the enterprise queue into the production scheduler, create a Cloudflare service, make the native ChatGPT client support custom MCP, or enable persistent 24/7 execution.
+
+## Priority execution sequence
+
+### P0 — protect state confidentiality
+1. Keep sensitive live execution disabled for the public Git-state backend.
+2. Configure `ORCHESTRATOR_STATE_ENCRYPTION_KEY` out-of-band (exactly 32 random bytes, canonical Base64) before the encrypted-state PR can pass its hosted tests.
+3. In a separate runner, verify restore; persist; read the state branch and prove that only opaque ciphertext object paths and metadata are present.
+4. Inject missing key, wrong key, tampered ciphertext, concurrent writer, remote-head conflict and crash-between-effect-and-checkpoint cases. Fail closed in all cases.
+
+### P1 — prove adapter conformance and compose the runtime
+1. Keep the adapter contracts in this branch.
+2. Add durable workflow/event/lease/effect/artifact/capability adapter conformance tests.
+3. Integrate queue → lease → worker → result validation → effect reconciliation → workflow CAS behind feature flags.
+4. Run separate-process crash/restart tests before moving any main workflow from its current Git-backed state path.
+
+### P2 — browser and connector boundary
+1. Keep read-only GitHub-hosted Playwright as the default browser capability.
+2. Wire the local Playwright policy to a real local execution adapter only where a compatible Node.js host and MCP client exist.
+3. Do not attempt to expose local Playwright through ChatGPT Free custom MCP; that connector feature is not currently in the plan.
+4. Treat browser/page content as untrusted; use explicit domain allowlists and approval for all state-changing operations.
+
+### P3 — authenticated runtime
+1. Resolve the exact Cloudflare account and create an explicit repository-to-staging-resource map.
+2. Only then select a $0-compatible Worker + Durable Object SQLite design and validate current quotas.
+3. Keep production deployment, DNS, Git provider auto-builds and paid feature upgrades separately gated.
+4. Do not use the existing `testijofue1` Pages project unless its owner/source mapping is independently proven.
+
+### P4 — operations and scale proof
+1. Persist bounded JSONL/OTel events with trace/workflow/task/worker identity.
+2. Add a small dashboard for workflow status, queue depth/age, retries, worker heartbeat, provider budgets, cost class and failed effects.
+3. Prove W1/W2/W3 across separate processes and remote control-plane/queue faults.
+4. Publish an envelope (throughput, concurrency, retry/recovery SLOs) only after reproducible measurement.
+
+## Acceptance gates
+
+The system should not be called production-ready until all of the following pass:
+- [ ] Public state contains no sensitive workflow payload; encryption/restore/persist is verified on separate runners.
+- [ ] Queue, workflow store, event store, lease store, effect store and artifact store adapters pass the same conformance suite.
+- [ ] The production scheduler uses the queue/worker fabric behind a disabled-by-default feature flag and has an explicit rollback.
+- [ ] Late worker results are rejected by lease/fence epoch and stale state version.
+- [ ] Every state-changing connector has a bounded timeout, idempotency identity, reconciliation procedure and exact-intent approval.
+- [ ] Browser automation isolates authenticated state, untrusted page content and write permissions.
+- [ ] A live staging Worker/resource map is verified independently of GitHub CI.
+- [ ] Observability and recovery tests pass during injected worker, queue and state-store failures.
+- [ ] Repeated W1/W2/W3 campaigns produce a documented capacity envelope without paid spillover.
+- [ ] Per-bubble memory capture is read-back verified; failures are reported rather than assumed successful.
+
+## Operator command
+
+Run locally or in CI:
+
+```bash
+python -m orchestrator.readiness_audit --format markdown
+python -m orchestrator.readiness_audit --format json
+python -m unittest orchestrator.test_enterprise_runtime_contracts orchestrator.test_readiness_audit -v
+```
+
+The readiness doctor is static and intentionally cannot prove a remote runtime is healthy. Its `partial`, `blocked` and `unverified` results are expected until their independent acceptance gates have passed.

@@ -48,3 +48,26 @@ The planner adds deterministic intent hints from `.agents/skills/catalog.json`. 
 The router verifies the prompt file against a pinned Git blob SHA, creates a `SkillManifest`, registers and authorizes it through `enterprise_runtime.SkillRegistry`, then injects its text only into matching LLM nodes. Context is guidance, not executable code. Routing is local and free-first; it does not invoke an external API. Mixed writing/UI tasks are routed by node role, capability and instruction so unrelated guidance is not applied indiscriminately.
 
 "Humanized" means readable, non-formulaic, evidence-grounded writing; it does not mean fabricating experiences or evading AI-detection systems. Missing practicum observations, measurements, quotes and citations must be identified rather than invented.
+
+
+## Runtime maturity and readiness
+
+The current GitHub Actions path is the working $0 bootstrap and fallback execution fabric. It is not a persistent worker service. The modules under `enterprise_runtime/` provide portable reference implementations and contract seams for queues, segmented state, workers, admission, skills and telemetry; they are not all wired into the production scheduler.
+
+Run the offline readiness doctor:
+
+```bash
+python -m orchestrator.readiness_audit
+python -m orchestrator.readiness_audit --format markdown
+python -m orchestrator.readiness_audit --format json
+```
+
+The doctor checks repository-local configuration only. It does not call Cloudflare/Gemini/GitHub APIs, start workers, inspect secret values, or certify remote runtime health. Expect `partial`, `blocked`, and `unverified` statuses until the separate acceptance gates in [ORCHESTRATION_GAP_REMEDIATION.md](../docs/ORCHESTRATION_GAP_REMEDIATION.md) pass.
+
+### Important boundaries
+
+- Do not use the public Git-backed workflow-state path for sensitive live payloads. The encrypted state-branch migration requires an out-of-band `ORCHESTRATOR_STATE_ENCRYPTION_KEY` and separate-runner restore/persist verification.
+- ChatGPT Free cannot currently attach a custom local stdio MCP server. The local Playwright MCP foundation is not a hosted ChatGPT integration.
+- The remote Wokwi Playwright workflow is read-only browser inspection. It does not edit or save projects or start simulations.
+- A connected Cloudflare account is not proof of a runtime deployment. Verify exact repository/resource mapping, bindings, health and recovery before treating any Worker as active.
+- GitHub-hosted standard runners are free for public repositories, but artifacts/cache and external provider quotas remain bounded.

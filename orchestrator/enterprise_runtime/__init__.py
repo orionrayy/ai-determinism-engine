@@ -6,6 +6,7 @@ bootstrap until their contracts and acceptance tests are independently green.
 
 from .contracts import (
     ArtifactRef, EvidenceRef, PolicySnapshot, SkillManifest,
+    ArtifactStore, WorkflowStore, EventStore, LeaseStore, EffectStore, CapabilityRegistry,
     TaskEnvelope, TaskResultEnvelope, WorkerHeartbeat, WorkerRegistration,
     canonical_digest,
 )
@@ -19,6 +20,7 @@ from .scale import CampaignResult, run_w1, run_w2, run_w3
 
 __all__ = [
     "ArtifactRef", "EvidenceRef", "PolicySnapshot", "SkillManifest",
+    "ArtifactStore", "WorkflowStore", "EventStore", "LeaseStore", "EffectStore", "CapabilityRegistry",
     "TaskEnvelope", "TaskResultEnvelope", "WorkerHeartbeat", "WorkerRegistration",
     "canonical_digest", "QueueClaimRecord", "TaskQueue", "SQLiteTaskQueue",
     "PostgresTaskQueue", "NATSJetStreamAdapter", "EventRecord", "StateIntegrityError",
