@@ -2453,3 +2453,21 @@ Bid observations are highly skewed relative to median; do not size orders from t
 - Cloudflare current authenticated account inventory: Workers 0, D1 0, KV 0, Durable Object namespaces 0, Queues 0, Pages projects 1 (unmapped). No deployment/resource writes were performed.
 - Enterprise runtime queue/state/worker/admission/skills/telemetry components remain reference implementations. Main production scheduler is not yet queue/worker-backed. Issue #149 remains the controlled runtime migration plan.
 - Gemini Free API use must be treated as non-confidential because Google's pricing page states Free-tier prompts/outputs may be used to improve Google products. Never send secrets or sensitive user/client data through that path.
+
+
+## Focused orchestration remediation — final checkpoint 2026-11-30
+
+- PR #207 merged: `f2c7236fc96eb0377237642895674e454a68ae41`. Added portable adapter protocols, adapter conformance tests, offline readiness doctor and evidence-based gap matrix.
+- Post-merge Orchestrator Tests #46359310946 succeeded: 498 orchestrator tests, 90 auxiliary tests, and 9 evaluation cases.
+- Readiness Audit #46358953379 succeeded. Wokwi Firmware Validation #46358953274 succeeded for firmware build, pinned CLI verification and circuit lint; cloud simulation was not run on that pull-request event.
+- Worker safety commits `9fd959f32ddd56bd88ac9ffd25ee6ebb96c78af9` and `a1b7e496122622a002be0b4ada42f694d769c461` passed CI runs #46359114807 and #46359139042.
+- Memory capture index is reconciled to 13 bubbles. Private bubble-011 (previously missing from the private index), bubble-012 and bubble-013 records were read back. Public bubble-012/013 JSON/Markdown records were read back.
+- Bubble-011 had no `content_sha256`; canonical SHA-256 was added in commit `5c09bac9c19c345732ca41d93d82570fc5df2352`.
+- PR #210 added manual invocation for Memory Context Validation and merged at `ba9ffdf3498d43a89aae14dfb51cc3d6b8b9ac4b`. Memory Context Validation run #46360303045 succeeded: 9/9 tests, `{"valid": true, "records": 15}`. PR #209 was closed as superseded by #210.
+- Issue #149 now has a detailed phase-by-phase checkpoint comment (comment ID 7269744352).
+
+### Remaining high-priority boundary
+
+P0 public-state confidentiality remains open. The public Git-backed workflow state may retain free-text goals/instructions even after credential-pattern redaction. PR #198 remains a draft candidate requiring rebase on current main, the user-owned Actions secret `ORCHESTRATOR_STATE_ENCRYPTION_KEY` (canonical Base64 of exactly 32 random bytes) and hosted restore/persist/ciphertext-only verification. No key was generated or changed. Do not persist sensitive live workflow payloads on the public Git state path.
+
+P1 queue/worker production composition remains open under Issue #149; existing queue, state, worker, admission, skill and telemetry modules are reference implementations rather than the production scheduler's authority.
