@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "Current conversation records through bubble-014 are written and read-back verified on the private vault main branch."
+    "verification": "bubble-001 through bubble-014 records read-back verified; bubble-014 continuation addendum also read back."
   },
   "arena": {
     "handshake_issue": 202,
@@ -86,7 +86,7 @@
       "unmapped_pages_project": "testijofue1"
     },
     "memory_capture": {
-      "bubble_id": "bubble-013",
+      "bubble_id": "bubble-014",
       "public_paths": [
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-012/summary.json",
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-013/summary.json"
@@ -96,8 +96,8 @@
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-012/record.md",
         "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-013/record.md"
       ],
-      "public_index_count": 13,
-      "private_index_count": 13,
+      "public_index_count": 14,
+      "private_index_count": 14,
       "prior_private_index_drift": "bubble-011 private record existed but was absent from private index; index row restored",
       "memory_validation": {
         "pr": 210,
@@ -106,7 +106,10 @@
         "unit_tests": 9,
         "public_summary_records": 15
       },
-      "status": "VERIFIED_READBACK_AND_CI"
+      "status": "VERIFIED_READBACK",
+      "continuation_public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/continuation.md",
+      "continuation_private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/updates.md",
+      "continuation_readback": "verified"
     },
     "wokwi_cli_integration": {
       "status": "merged_and_ci_verified",
@@ -194,8 +197,8 @@
       "memory_validation_result": "success",
       "superseded_memory_validation_pr": 209,
       "remaining_gates": [
-        "P0 encrypted public workflow state: PR #198 needs rebase, owner-created repository Actions secret and hosted ciphertext-only acceptance",
-        "P1 production scheduler/queue/worker integration under Issue #149; local multiprocess acceptance and semantic idempotency checks are verified, but remote adapters and production composition remain open",
+        "P0 encrypted public workflow state: PR #217 is current-main and CI-green but remains draft until owner-created repository Actions secret and hosted ciphertext-only canary pass",
+        "P1 production scheduler/queue/worker integration under Issue #149; local SQLite multiprocess acceptance and semantic idempotency are verified, remote adapters and production composition remain open",
         "P2 hosted browser adapter and ChatGPT Free MCP boundary",
         "P3 Cloudflare runtime is unmapped and unprovisioned",
         "P4 deployed observability dashboard and remote scale proof"
@@ -239,22 +242,22 @@
         "auxiliary_tests": 90,
         "evaluation_cases": 9
       },
-      "encrypted_state_pr": 214,
-      "encrypted_state_pr_url": "https://github.com/orionrayy/ai-determinism-engine/pull/214",
-      "encrypted_state_pr_head": "7b9cf6f571fe5d1c5e9950bb52190c7d7f40398d",
-      "encrypted_state_pr_base": "d65895e73102aa5aa577ac17f75ad387701f2cdf",
+      "encrypted_state_pr": 217,
+      "encrypted_state_pr_url": "https://github.com/orionrayy/ai-determinism-engine/pull/217",
+      "encrypted_state_pr_head": "3ea9abf516d889f902a473b30282fb113f3ce5f4",
+      "encrypted_state_pr_base": "e6b723579e91162356f149e8d863c6cfa08f6b69",
       "encrypted_state_pr_status": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
       "encrypted_state_ci": {
-        "orchestrator_tests_run": 46371666123,
+        "orchestrator_tests_run": 46372833971,
         "result": "success",
         "node_state_tests": 7,
         "orchestrator_tests": 515,
         "auxiliary_tests": 90,
         "evaluation_cases": 9,
-        "repository_governance_run": 46371666021,
+        "repository_governance_run": 46372834005,
         "result_governance": "success",
-        "main_baseline_after_candidate_test_isolation_run": 46371101206,
-        "main_baseline": "success"
+        "python_governance_tests": 6,
+        "schema_validation": "success"
       },
       "encrypted_state_candidate_changes": [
         "AES-256-GCM state objects, repo-scoped HKDF, HMAC opaque path tokens, fail-closed restore/persist and conflict-aware no-force updates",
@@ -271,9 +274,42 @@
       "no_secret_changes": true,
       "no_hosted_state_branch_created": true,
       "p0_activated": false,
-      "main_current_state_path": "plaintext Git persistence and raw public goal summary remain on main until PR #214 is approved, merged and activated",
+      "main_current_state_path": "plaintext Git persistence and raw public goal summary remain on main until PR #217 is authorized, merged and activated",
       "operational_warning": "Do not send sensitive/private goal payloads through the current main orchestrator before encrypted state and hosted acceptance are enabled.",
-      "owner_gate": "Create ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Actions settings and authorize hosted canary; never share the value in chat."
+      "owner_gate": "Create ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Actions settings, then run the separate hosted acceptance canary; never share the key in chat.",
+      "encrypted_state_pr_branch": "feat/g0-encrypted-state-main-e6b723-rebase-20261130",
+      "encrypted_state_superseded_prs": [
+        {
+          "number": 198,
+          "state": "closed",
+          "merged": false,
+          "reason": "stale historical candidate"
+        },
+        {
+          "number": 213,
+          "state": "closed",
+          "merged": false,
+          "reason": "superseded branch based on older main"
+        },
+        {
+          "number": 214,
+          "state": "closed",
+          "merged": false,
+          "reason": "superseded by final current-main rebase"
+        },
+        {
+          "number": 215,
+          "state": "closed",
+          "merged": false,
+          "reason": "superseded by final current-main rebase"
+        },
+        {
+          "number": 216,
+          "state": "closed",
+          "merged": false,
+          "reason": "superseded by final current-main rebase"
+        }
+      ]
     }
   },
   "cloudflare": {
