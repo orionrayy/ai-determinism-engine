@@ -182,6 +182,60 @@ class WorkerTests(unittest.TestCase):
         finally:
             q.close()
 
+    def test_worker_rejects_result_from_another_worker(self):
+        q = SQLiteTaskQueue()
+        try:
+            q.enqueue("t", "tenant", {"workflow_id": "wf"}, dedupe_key="d", max_attempts=2)
+            def execute(payload, claim):
+                return TaskResultEnvelope(
+                    "1.0", claim.task_id, "wf", claim.tenant_id, claim.attempt,
+                    "completed", "none", {}, {"trace_id": "t", "span_id": "s"},
+                    worker_id="forged-worker",
+                )
+            LongLivedWorker("w", q, execute).run_once()
+            self.assertEqual(q.status("t"), "dead")
+        finally:
+            q.close()
+
+    def test_unknown_worker_exception_is_dead_lettered(self):
+        q = SQLiteTaskQueue()
+        try:
+            q.enqueue("t", "tenant", {"workflow_id": "wf"}, dedupe_key="d", max_attempts=3)
+            def execute(payload, claim):
+                raise RuntimeError("uncertain adapter failure")
+            LongLivedWorker("w", q, execute).run_once()
+            self.assertEqual(q.status("t"), "dead")
+        finally:
+            q.close()
+
+    def test_explicitly_safe_worker_exception_can_retry(self):
+        q = SQLiteTaskQueue()
+        try:
+            q.enqueue("t", "tenant", {"workflow_id": "wf"}, dedupe_key="d", max_attempts=2)
+            class SafeTransientError(RuntimeError):
+                retry_class = "safe"
+            def execute(payload, claim):
+                raise SafeTransientError("provider rate limit before effect admission")
+            LongLivedWorker("w", q, execute).run_once()
+            self.assertEqual(q.status("t"), "queued")
+        finally:
+            q.close()
+
+    def test_completed_result_with_retry_class_is_quarantined(self):
+        q = SQLiteTaskQueue()
+        try:
+            q.enqueue("t", "tenant", {"workflow_id": "wf"}, dedupe_key="d", max_attempts=2)
+            def execute(payload, claim):
+                return TaskResultEnvelope(
+                    "1.0", claim.task_id, "wf", claim.tenant_id, claim.attempt,
+                    "completed", "safe", {}, {"trace_id": "t", "span_id": "s"},
+                    worker_id="w",
+                )
+            LongLivedWorker("w", q, execute).run_once()
+            self.assertEqual(q.status("t"), "dead")
+        finally:
+            q.close()
+
     def test_stale_success_ack_is_not_requeued(self):
         q = SQLiteTaskQueue()
         try:
@@ -190,7 +244,7 @@ class WorkerTests(unittest.TestCase):
                 q.ack(claim)
                 return TaskResultEnvelope(
                     "1.0", claim.task_id, "wf", claim.tenant_id, claim.attempt,
-                    "completed", "none", {}, {"trace_id": "t", "span_id": "s"}
+                    "completed", "none", {}, {"trace_id": "t", "span_id": "s"}, worker_id="w"
                 )
             LongLivedWorker("w", q, execute).run_once()
             self.assertEqual(q.status("t"), "completed")
