@@ -2533,3 +2533,27 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 - Owner activation gate: generate canonical Base64 for exactly 32 random bytes locally and add directly in GitHub Settings → Secrets and variables → Actions. Never share the key in chat, issues, commits or workflow inputs. Then run a separate hosted canary proving restore on another runner, encrypted persist, remote-head verification, ciphertext-only paths/content, wrong/missing-key/tamper fail-closed behavior and no plaintext main writes.
 - Main remains on the prior plaintext .orchestrator Git persistence and raw-goal summary path until an authorized merge/activation. The current main state manifest was empty and no .orchestrator/workflows history was found in the inspected repository history; this is not a guarantee for future inputs. Keep private/sensitive goals off the main orchestrator path.
 - PR #217 was rebased after the bubble-014 memory updates so its parent includes the current P0-open checkpoint. The separate memory checkpoint PR records the exact test evidence and archive reconciliation.
+
+
+## P0/P1 orchestration continuation — 2026-11-30
+
+### P0 — encrypted public workflow state
+- Canonical candidate: draft PR #217 https://github.com/orionrayy/ai-determinism-engine/pull/217
+- Exact tested source head: `3ea9abf516d889f902a473b30282fb113f3ce5f4`; the PR is based on the latest main checkpoint before this memory update. Its base is retargeted to main after memory commits.
+- Exact-head CI: Orchestrator Tests #46372833971 SUCCESS (515 orchestrator tests, 90 auxiliary tests, 9/9 evaluation cases); Repository Governance #46372834005 SUCCESS (6 Python governance tests, 7 Node encrypted-state/Git tests, schema validation).
+- PR #217 remains **DRAFT / NOT MERGED / NOT ACTIVATED**. Main still has the plaintext `.orchestrator` Git persistence path and raw-goal summary.
+- No `ORCHESTRATOR_STATE_ENCRYPTION_KEY` was generated, viewed, added, rotated or changed. No hosted `orchestrator-state` branch or hosted canary exists. Keep sensitive/private goal payloads off the current main orchestrator.
+- Activation still requires owner-managed canonical Base64 for exactly 32 random bytes in GitHub Actions settings plus a separately authorized hosted canary proving independent-runner restore, encrypted persistence/remote-head verification, ciphertext-only content, missing/wrong-key/tamper fail-closed behavior and no plaintext writes to main.
+
+### P1 — worker visibility lease reference hardening
+- Draft PR #219 https://github.com/orionrayy/ai-determinism-engine/pull/219
+- Tested code head: `76fec6d6f7cda7698335e1b4a345d42db0e5c0cb`; later PR tip `2bf330aa08cb324333ce6f0ea99785b8d5a9d26b` adds only the documentation checkpoint.
+- The TaskQueue contract now exposes `renew(claim, lease_seconds)`; SQLite and injected PostgreSQL adapters renew only an active matching task/worker/claim. ACK/NACK require an unexpired lease. LongLivedWorker renews during execution and drops late results when lease ownership is uncertain. SQLite operations on its shared connection are serialized for in-process heartbeat/claim safety.
+- Orchestrator Tests #46378730560 SUCCESS: 504 orchestrator tests, 90 auxiliary tests, 9/9 evaluation cases. CI log explicitly shows active renewal/expired-owner fencing, long-running worker vs competing claim, renewal-loss result discard and existing separate-process lease recovery tests passing.
+- Orchestrator Readiness Audit #46378730736 SUCCESS: 10/10 readiness/adapter-contract tests.
+- P1 remains **reference-runtime only**. Production orchestrator/scheduler does not dispatch through this queue/worker fabric. PostgreSQL is structural-contract checked only; no live Postgres campaign. Remote brokers, hosted workers, distributed fencing and multi-region failures remain unverified. PR #219 stays draft; no scheduler cutover, Cloudflare, secrets or production external effects were performed.
+
+### Bubble memory checkpoint
+- bubble-015 public JSON/Markdown and private record are stored under the 2026-11-30 archive folder.
+- Public and private conversation indexes now report 15 bubbles; latest-context is updated to bubble-015.
+- Public JSON digest: `52b1c07e2112b271694d84b127eaa3c5d79447872da2d58ceaf87e3ab628b513`; public JSON, public Markdown, private record, public/private indexes and latest-context were read back.
