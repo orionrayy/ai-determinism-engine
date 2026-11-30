@@ -195,7 +195,7 @@
       "superseded_memory_validation_pr": 209,
       "remaining_gates": [
         "P0 encrypted public workflow state: PR #198 needs rebase, owner-created repository Actions secret and hosted ciphertext-only acceptance",
-        "P1 production scheduler/queue/worker integration under Issue #149; local multiprocess acceptance now verified but remote adapters and production composition remain open",
+        "P1 production scheduler/queue/worker integration under Issue #149; local multiprocess acceptance and semantic idempotency checks are verified, but remote adapters and production composition remain open",
         "P2 hosted browser adapter and ChatGPT Free MCP boundary",
         "P3 Cloudflare runtime is unmapped and unprovisioned",
         "P4 deployed observability dashboard and remote scale proof"
@@ -210,6 +210,24 @@
         "duplicate_claims": 0,
         "lease_recovery": "worker loss reclaimed by separate process at attempt 2",
         "scope": "local SQLite multiprocess reference test; not remote broker or production scheduler proof"
+      },
+      "sqlite_idempotency_pr": 212,
+      "sqlite_idempotency_merge": "c16f5fd364498a2fecd24ebba4c9f2a60254ccc8",
+      "sqlite_idempotency_ci": {
+        "orchestrator_tests_run": 46361095999,
+        "result": "success",
+        "orchestrator_tests": 501,
+        "auxiliary_tests": 90,
+        "evaluation_cases": 9,
+        "readiness_run": 46361095805,
+        "readiness": "success"
+      },
+      "sqlite_idempotency_contract": {
+        "identity": "tenant_id + canonical payload + dedupe_key",
+        "duplicate_semantics": "same semantic identity is idempotent no-op even when task_id is regenerated",
+        "conflict_semantics": "reused task_id or dedupe_key with different tenant/payload raises QueueIdentityConflict",
+        "scheduling_metadata": "first-writer-wins; retries do not mutate max_attempts, priority, partition or available_at",
+        "scope": "SQLite reference queue only"
       }
     }
   },
