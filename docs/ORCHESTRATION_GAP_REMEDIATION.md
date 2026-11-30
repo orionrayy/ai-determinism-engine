@@ -124,3 +124,33 @@ python -m unittest orchestrator.test_enterprise_runtime_contracts orchestrator.t
 ```
 
 The readiness doctor is static and intentionally cannot prove a remote runtime is healthy. Its `partial`, `blocked` and `unverified` results are expected until their independent acceptance gates have passed.
+
+
+
+## Verification checkpoint — 2026-11-30
+
+- PR #207 merged to main: https://github.com/orionrayy/ai-determinism-engine/pull/207
+- Merge commit: `f2c7236fc96eb0377237642895674e454a68ae41`
+- Post-merge Orchestrator Tests: run #46359310946 — success; 498 orchestrator tests, 90 auxiliary tests, and 9 evaluation cases passed.
+- Readiness Audit on the PR head: run #46358953379 — success.
+- Wokwi firmware validation on the PR head: run #46358953274 — success (build + pinned CLI verification + circuit lint; no cloud simulation was run on the pull-request event).
+- Two worker safety commits `9fd959f32ddd56bd88ac9ffd25ee6ebb96c78af9` and `a1b7e496122622a002be0b4ada42f694d769c461` landed on main while the adapter hardening was being written. Both received successful Orchestrator Tests runs #46359114807 and #46359139042. The commits add result-worker identity validation, default dead-lettering for unclassified exceptions, explicit retry-class admission, and regression tests.
+- The readiness doctor and test bootstrap are now on main. The doctor intentionally reports state security, runtime integration, browser and Cloudflare execution as partial/unverified rather than green based on source-file existence.
+
+### P0 public-state confidentiality — concrete finding
+
+The repository is public. The current default-branch workflow persists `.orchestrator` through Git. `persist_workflow()` writes workflow shards after `sanitize_for_durable()`, but this sanitizer does not remove arbitrary natural-language fields such as the workflow `goal`, node instructions, user-provided text or task context. The state branch is currently absent from main, so workflow content can be readable in public Git history after a workflow run. Current checked-in `.orchestrator/state.json` was observed with an empty workflow map during the audit; this does not remove the exposure risk on future runs.
+
+PR #198 (`feat/g0-encrypted-state-governance-20261111`) contains an AES-256-GCM/HKDF/HMAC opaque-path state branch with fail-closed restore, non-force push, three-way merge and ciphertext-only validation. It remains **draft** and is based on an older main commit. It is not enabled on main. It requires a GitHub Actions repository secret `ORCHESTRATOR_STATE_ENCRYPTION_KEY` containing canonical Base64 for exactly 32 random bytes. Secret endpoints are not available through the connected GitHub tool; do not put the key in chat, repository files, Issues or commits. The branch must be reconciled with current main and its hosted restore/persist path must pass before the encrypted state workflow can be enabled. No key was generated, viewed, stored or changed by this task.
+
+### Current P0–P4 state
+
+- **P0 — encrypted public state:** implementation candidate exists in PR #198; blocked on user-side repository secret creation and rebase/hosted acceptance. Do not run sensitive live workflows against the current public Git-state path.
+- **P1 — queue/worker runtime:** portable adapters and protocols are present and contract-tested; the core scheduler still uses GitHub Actions + Git state, not the queue/worker fabric as its execution authority. The migration remains a separate controlled program under Issue #149.
+- **P2 — browser/MCP:** PR #199 remains draft/local foundation. The GitHub-hosted Wokwi browser path is read-only. ChatGPT Free does not currently expose custom MCP server connections; use built-in app connectors and GitHub Actions adapters instead.
+- **P3 — hosted runtime:** the current authenticated Cloudflare account has no Workers, D1, KV, Durable Object namespaces or Queues. One Pages project exists but is not mapped to this repository. No infrastructure was provisioned.
+- **P4 — observability/scale:** JSONL/OTel-compatible telemetry and W1–W3 local reference campaigns exist; there is no deployed metrics collector/dashboard or remote multi-worker/partition capacity proof.
+
+### Additional hard-free privacy constraint
+
+Google's Gemini API pricing page lists a Free tier for eligible models, but also states that Free-tier prompts and outputs may be used to improve Google products. Zero API price is not equivalent to confidential processing. Keep personal, client, private repository and sensitive workflow payloads out of free-tier external model calls unless data-use terms and an appropriate approved path have been evaluated. See https://ai.google.dev/gemini-api/docs/pricing.
