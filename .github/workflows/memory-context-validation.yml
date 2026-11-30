@@ -1,5 +1,6 @@
 name: Memory Context Validation
 on:
+  # Manual rerun is useful after controlled memory capture on main.
   workflow_dispatch:
   pull_request:
     paths:
