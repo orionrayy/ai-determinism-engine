@@ -284,11 +284,16 @@ jobs:
         run: |
           # Workflow goals may contain private input. Never publish them in the
           # public repository's Actions summary; expose only execution metadata.
-          printf '%s\n' \
-            "## AI Orchestrator" \
-            "" \
-            "- Goal: [redacted]" \
+          printf '%s\\n' \\
+            "## AI Orchestrator" \\
+            "" \\
+            "- Goal: [redacted]" \\
             "- Repository: $GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restored workflow summary
+        if: always() && steps.state_restore.outcome == 'success'
+        shell: bash
+        run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           from orchestrator.orchestrator import load_state
           s = load_state()
