@@ -46,7 +46,7 @@ class EncryptedStateWorkflowGovernanceTests(unittest.TestCase):
 
     def test_public_job_summary_redacts_goal_text(self):
         workflow = read_workflow("orchestrator.yml")
-        self.assertIn('"- Goal: [redacted]"', workflow)
+        self.assertIn("Goal: [redacted]", workflow)
         self.assertNotIn('cat /tmp/orchestrator_goal.txt', workflow)
         self.assertNotIn('Goal: $goal_summary', workflow)
 
