@@ -1,5 +1,6 @@
 name: Memory Context Validation
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'memory&context/**'
