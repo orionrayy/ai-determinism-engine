@@ -184,3 +184,11 @@ Google's Gemini API pricing page lists a Free tier for eligible models, but also
 - Scheduling metadata is first-writer-wins. This protects the original task's execution policy during retries.
 - Scope is the SQLite reference queue. Production scheduler composition, remote Postgres/NATS/Cloudflare adapters, distributed admission and remote failure proof remain open.
 - Combined with PR #211's local multiprocess proof, P1 reference acceptance is stronger but P1 production runtime is still incomplete.
+
+
+## Final P1 checkpoint — 2026-11-30
+
+- SQLite semantic idempotency PR #212 is merged at `c16f5fd364498a2fecd24ebba4c9f2a60254ccc8`.
+- Post-merge CI #46361177963 passed; final checkpoint CI #46361235358 passed after canonical memory/docs updates (501 orchestrator tests, 90 auxiliary tests and 9 evaluation cases).
+- Local multiprocess acceptance from PR #211 remains: four processes, 48 tasks, no duplicate claims; lost-worker lease recovered at attempt 2.
+- These results establish a tested local SQLite reference queue, not production scheduler integration or remote broker guarantees.
