@@ -102,19 +102,35 @@ class LongLivedWorker:
                 or result.tenant_id != claim.tenant_id
                 or result.workflow_id != str(claim.payload.get("workflow_id", result.workflow_id))
                 or int(result.attempt) != int(claim.attempt)
+                or result.worker_id != claim.worker_id
             ):
                 self.queue.nack(claim, "result_identity_mismatch", dead_letter=True)
                 return True
-            if result.outcome == "completed":
+            if result.outcome == "completed" and result.retry_class == "none":
                 # A lost acknowledgement must not be turned into a blind retry:
                 # an external effect may already have committed.
                 self.queue.ack(claim)
-            elif result.retry_class in {"safe","reconcile"}:
+            elif result.outcome == "failed" and result.retry_class in {"safe","reconcile"}:
                 self.queue.nack(claim, result.error_code or "task_failed")
             else:
-                self.queue.nack(claim, result.error_code or "task_blocked", dead_letter=True)
+                # Unknown, cancelled, blocked, or semantically inconsistent
+                # results are quarantined instead of being replayed.
+                self.queue.nack(
+                    claim,
+                    result.error_code or "task_result_not_retryable",
+                    dead_letter=True,
+                )
         except Exception as exc:
-            self.queue.nack(claim, str(exc))
+            # An unclassified exception may have happened after an external
+            # effect started. Retry only when the adapter explicitly marks the
+            # exception safe or reconciliation-backed.
+            retry_class = str(getattr(exc, "retry_class", "blocked")).strip().lower()
+            retryable = retry_class in {"safe", "reconcile"}
+            self.queue.nack(
+                claim,
+                str(exc),
+                dead_letter=not retryable,
+            )
         return True
 
     def run(self, *, max_iterations: int | None = None,
