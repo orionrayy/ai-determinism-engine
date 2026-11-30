@@ -15,7 +15,7 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "bubble-001 through bubble-014 records are present; bubble-014 read-back verification pending"
+    "verification": "Current conversation records through bubble-014 are written and read-back verified on the private vault main branch."
   },
   "arena": {
     "handshake_issue": 202,
@@ -472,8 +472,14 @@
     "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/record.md",
     "public_index_count": 14,
     "private_index_count": 14,
-    "verification": "read-back verification pending",
-    "status": "WRITE_COMPLETE_READBACK_PENDING"
+    "public_json_readback_sha": "5167eb8184fc515bee298eae647d044dc7480d0c",
+    "public_markdown_readback_sha": "df2846825a417545bf087c685ecec6761d6f2d85",
+    "private_record_readback_sha": "0b7cdfd85956fdfa2b0fa46745af2d4d209d85b9",
+    "public_index_readback_sha": "2d79420dcb6d88b1e74941148d42f1a92865821d",
+    "private_index_readback_sha": "11b6059b1ab27f93569d1cfc5df22d129bbbf09f",
+    "summary_digest": "66e9a619251a4bd87e9b2f70323e23a6c865c1ad0d99e11c3e14c7fbc9e48d32",
+    "validation_workflow": "manual workflow_dispatch exists; not run in this session",
+    "status": "VERIFIED_READBACK"
   },
   "current_product": {
     "name": "SakuIoT Lab",
