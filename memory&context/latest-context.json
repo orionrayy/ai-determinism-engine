@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "conversation_id": "wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-011",
-  "bubble_count": 11,
+  "latest_bubble_id": "bubble-013",
+  "bubble_count": 13,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -14,8 +14,8 @@
   },
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
-    "path": "memory&context/chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/",
-    "verification": "bubble-001 and bubble-002 are being read back from their review branches; PR #11 pending"
+    "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
+    "verification": "bubble-001 through bubble-013 records reconciled; read-back verification pending"
   },
   "arena": {
     "handshake_issue": 202,
@@ -86,15 +86,17 @@
       "unmapped_pages_project": "testijofue1"
     },
     "memory_capture": {
-      "bubble_id": "bubble-010",
-      "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.json",
-      "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/summary.md",
-      "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-010/record.md",
-      "bubble009_public_markdown_repaired": true,
-      "bubble009_private_record_readback_verified": true,
-      "private_index_reconciled_through_bubble_010": true,
-      "public_index_reconciled_through_bubble_010": true,
-      "status": "VERIFIED_READBACK"
+      "bubble_id": "bubble-013",
+      "public_paths": [
+        "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-012/summary.json",
+        "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-013/summary.json"
+      ],
+      "private_paths": [
+        "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-012/record.md",
+        "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-013/record.md"
+      ],
+      "prior_private_index_drift": "bubble-011 record existed but was omitted from the private index; adding bubble-011, bubble-012 and bubble-013 rows",
+      "status": "records_written_index_reconciliation_in_progress"
     },
     "wokwi_cli_integration": {
       "status": "merged_and_ci_verified",
@@ -160,6 +162,29 @@
       "custom_instructions_file_characters": 1436,
       "product_settings_updated": false,
       "remaining_boundary": "ChatGPT native Memory and product Settings were not changed by GitHub writes; the updated custom-instruction text must be pasted by the user. Project-SKRIPSI PR #1 and #4 remain separate open QA-engine candidates."
+    },
+    "orchestration_gap_remediation": {
+      "pr": 207,
+      "status": "merged",
+      "merge_commit": "f2c7236fc96eb0377237642895674e454a68ae41",
+      "post_merge_orchestrator_tests_run": 46359310946,
+      "post_merge_tests": "success",
+      "readiness_run": 46358953379,
+      "readiness": "success",
+      "wokwi_build_lint_run": 46358953274,
+      "wokwi_build_lint": "success",
+      "cloud_simulation": "not_run",
+      "worker_hardening_commits": [
+        "9fd959f32ddd56bd88ac9ffd25ee6ebb96c78af9",
+        "a1b7e496122622a002be0b4ada42f694d769c461"
+      ],
+      "remaining_gates": [
+        "P0 encrypted public workflow state: PR #198 needs rebase, repository Actions secret and hosted ciphertext-only acceptance",
+        "P1 production scheduler queue/worker integration under Issue #149",
+        "P2 hosted browser adapter and ChatGPT Free MCP boundary",
+        "P3 Cloudflare runtime is unmapped and unprovisioned",
+        "P4 deployed observability dashboard and remote scale proof"
+      ]
     }
   },
   "cloudflare": {
