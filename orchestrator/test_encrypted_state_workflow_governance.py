@@ -44,6 +44,12 @@ class EncryptedStateWorkflowGovernanceTests(unittest.TestCase):
         self.assertLess(restore, reader)
         self.assertIn("ORCHESTRATOR_STATE_ENCRYPTION_KEY: ${{ secrets.ORCHESTRATOR_STATE_ENCRYPTION_KEY }}", workflow)
 
+    def test_public_job_summary_redacts_goal_text(self):
+        workflow = read_workflow("orchestrator.yml")
+        self.assertIn('"- Goal: [redacted]"', workflow)
+        self.assertNotIn('cat /tmp/orchestrator_goal.txt', workflow)
+        self.assertNotIn('Goal: $goal_summary', workflow)
+
     def test_scheduled_terminal_compaction_is_saved_before_encrypted_persist(self):
         runtime = (ROOT / "orchestrator" / "scheduled_recovery.py").read_text(encoding="utf-8")
         self.assertIn("save_state,", runtime)
