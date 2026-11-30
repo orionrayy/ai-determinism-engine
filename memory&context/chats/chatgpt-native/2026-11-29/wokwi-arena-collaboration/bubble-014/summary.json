@@ -1,0 +1,53 @@
+{
+  "assistant_digest": "Continued the orchestration remediation on orionrayy/ai-determinism-engine. Re-audited current main, stale encrypted-state PR #198, state readers/writers, Git history and workflow logs. Found plaintext .orchestrator writes on main through both the orchestrator and scheduled recovery, plus raw goal text in the public Actions job summary. The currently inspected main state tree contained only a 100-byte empty workflow manifest; two older path-specific commits contained small 66-byte and 100-byte manifests, with no workflow shards in those inspected trees. This is bounded evidence, not proof about every log/provider/store. Ported AES-256-GCM/HKDF/HMAC opaque-path state persistence onto current main in draft PR #214, including restore before main/scheduled/continuation readers, encrypted persistence after execution and recovery, terminal-compaction save, public goal-summary redaction, and recovery error-detail suppression in public logs. PR #214 exact head 7b9cf6f571fe5d1c5e9950bb52190c7d7f40398d passed Orchestrator Tests #46371666123 (7 Node encrypted-state tests, 515 orchestrator tests, 90 auxiliary tests, 9 evaluation cases) and Repository Governance #46371666021. The main baseline was restored to green by removing a premature candidate-only governance test from main; run #46371101206 passed. PR #214 remains draft and has not been merged or activated. No encryption key was generated, viewed, set or changed; no hosted orchestrator-state branch or hosted canary was created.",
+  "bubble_id": "bubble-014",
+  "constraints": [
+    "ORCHESTRATOR_STATE_ENCRYPTION_KEY must never be pasted into ChatGPT, issues, commits or workflow inputs.",
+    "No secret was generated, inspected, added, rotated or modified.",
+    "No hosted orchestrator-state branch was created and no hosted restore/persist canary was run.",
+    "No Cloudflare resource, DNS, paid service, production deployment or infrastructure was changed.",
+    "The PR remains a draft and is not enabled on main."
+  ],
+  "content_sha256": "66e9a619251a4bd87e9b2f70323e23a6c865c1ad0d99e11c3e14c7fbc9e48d32",
+  "conversation_id": "wokwi-arena-collaboration",
+  "date": "2026-11-30",
+  "decisions": [
+    "Do not rebase or merge the historical PR #198 blindly; port the design onto current main instead.",
+    "Keep PR #214 draft until the repository owner configures the encryption secret out-of-band and hosted canary acceptance passes.",
+    "Do not send raw workflow goals or recovery error details into public Actions summaries/logs.",
+    "Do not treat local bare-Git integration tests or GitHub CI as proof of hosted secret presence or hosted branch permissions.",
+    "Keep P1 queue/worker runtime classified as reference-layer until the production scheduler composes the adapters."
+  ],
+  "evidence": [
+    "PR #214: https://github.com/orionrayy/ai-determinism-engine/pull/214",
+    "Orchestrator Tests #46371666123: https://github.com/orionrayy/ai-determinism-engine/actions/runs/46371666123",
+    "Repository Governance #46371666021: https://github.com/orionrayy/ai-determinism-engine/actions/runs/46371666021",
+    "Main baseline #46371101206: https://github.com/orionrayy/ai-determinism-engine/actions/runs/46371101206",
+    "Issue #149 checkpoint: https://github.com/orionrayy/ai-determinism-engine/issues/149",
+    "Historical encrypted-state PR #198: https://github.com/orionrayy/ai-determinism-engine/pull/198"
+  ],
+  "intent_summary": "Continue the orchestration security remediation, report precise progress, and verify the current-main encrypted state candidate.",
+  "private_vault_ref": "https://github.com/orionrayy/project-memory-and-database/tree/main/memory%26context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/record.md",
+  "projects": [
+    "ai-determinism-engine",
+    "project-memory-and-database"
+  ],
+  "schema_version": "1.0",
+  "source": "chatgpt-native",
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine/pull/214",
+    "https://github.com/orionrayy/ai-determinism-engine/actions/runs/46371666123",
+    "https://github.com/orionrayy/ai-determinism-engine/actions/runs/46371666021",
+    "https://github.com/orionrayy/ai-determinism-engine/actions/runs/46371101206",
+    "https://github.com/orionrayy/ai-determinism-engine/issues/149",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/198"
+  ],
+  "status": "verified",
+  "tasks": [
+    "Repository owner generates canonical Base64 for exactly 32 random bytes locally and adds ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Settings → Secrets and variables → Actions.",
+    "After the owner secret is configured, run an authorized hosted canary that restores in a separate runner, persists encrypted state, verifies remote head, and inspects ciphertext-only paths/content.",
+    "Verify missing-key, wrong-key and tamper cases fail closed, and confirm no new plaintext workflow state reaches main.",
+    "Only after hosted acceptance, review and explicitly authorize merging PR #214; keep P1 production queue/worker integration separately staged under Issue #149."
+  ],
+  "user_message_summary": "The user asked how far the work had progressed and instructed the assistant to continue."
+}
