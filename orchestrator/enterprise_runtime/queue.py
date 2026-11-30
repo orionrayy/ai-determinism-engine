@@ -8,6 +8,10 @@ import uuid
 from typing import Any, Callable, Protocol, runtime_checkable
 
 
+class QueueIdentityConflict(ValueError):
+    """A task or idempotency key was reused for a different semantic request."""
+
+
 @dataclass(frozen=True, slots=True)
 class QueueClaimRecord:
     task_id: str
@@ -79,21 +83,48 @@ class SQLiteTaskQueue:
                 priority: int = 0, partition: str = "default",
                 max_attempts: int = 8) -> bool:
         now = int(time.time())
+        payload_json = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+        attempts_limit = max(1, int(max_attempts))
         try:
             self.db.execute(
                 """INSERT INTO tasks(task_id,tenant_id,payload_json,dedupe_key,status,
                    attempt,max_attempts,available_at,priority,partition,created_at,updated_at)
                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-                (task_id, tenant_id, json.dumps(payload, sort_keys=True, separators=(",", ":")),
-                 dedupe_key, "queued", 0, max(1, int(max_attempts)),
+                (task_id, tenant_id, payload_json, dedupe_key, "queued", 0, attempts_limit,
                  now if available_at is None else int(available_at), int(priority), partition,
                  now, now),
             )
             return True
         except sqlite3.IntegrityError as exc:
-            if "dedupe_key" in str(exc) or "tasks.task_id" in str(exc):
-                return False
-            raise
+            detail = str(exc)
+            if "dedupe_key" not in detail and "tasks.task_id" not in detail:
+                raise
+            rows = self.db.execute(
+                """SELECT task_id,tenant_id,payload_json,dedupe_key,max_attempts,
+                          priority,partition,available_at
+                   FROM tasks WHERE dedupe_key=? OR task_id=?""",
+                (dedupe_key, task_id),
+            ).fetchall()
+            if len(rows) == 1:
+                row = rows[0]
+                same_identity = (
+                    str(row["task_id"]) == str(task_id)
+                    and str(row["tenant_id"]) == str(tenant_id)
+                    and str(row["payload_json"]) == payload_json
+                    and str(row["dedupe_key"]) == str(dedupe_key)
+                    and int(row["max_attempts"]) == attempts_limit
+                    and int(row["priority"]) == int(priority)
+                    and str(row["partition"]) == str(partition)
+                    and (
+                        available_at is None
+                        or int(row["available_at"]) == int(available_at)
+                    )
+                )
+                if same_identity:
+                    return False
+            raise QueueIdentityConflict(
+                "task_id or dedupe_key is already bound to a different semantic request"
+            ) from exc
 
     def reclaim_expired(self, *, now: int | None = None) -> int:
         now = int(time.time() if now is None else now)
