@@ -15,6 +15,7 @@ Updated: 2026-11-30
 - bubble-013 — Remediation continuation and verified status.
 - bubble-014 — Current-main encrypted workflow-state remediation and P0 acceptance gate.
 - Latest bubble: bubble-014 — Current-main encrypted workflow-state remediation and P0 acceptance gate.
+- Final P0 candidate: PR #217 (draft, CI-green). Exact-head tests passed; activation remains blocked on owner-managed Actions secret and hosted canary.
 - Bubble-011: product intent, local artefacts, 17/17 tests and archive verification are recorded; commercial launch remains incomplete.
 
 - Setup checkpoint: [arena-chatgpt-memory-setup.md](checkpoints/2026-11-29/arena-chatgpt-memory-setup.md)
