@@ -29,12 +29,30 @@ class RepositoryGovernanceTests(unittest.TestCase):
         self.assertIn("node orchestrator/state_branch.mjs restore", orchestrator)
         self.assertIn("node orchestrator/state_branch.mjs persist", orchestrator)
 
+    def test_scheduled_recovery_restores_and_persists_encrypted_state(self):
+        orchestrator = self.read_workflow("orchestrator.yml")
+        recovery = orchestrator[orchestrator.index("  schedule-recovery:"):]
+        restore = recovery.index("node orchestrator/state_branch.mjs restore")
+        dispatch = recovery.index("python3 -m orchestrator.scheduled_recovery")
+        persist = recovery.index("node orchestrator/state_branch.mjs persist")
+        self.assertLess(restore, dispatch)
+        self.assertLess(dispatch, persist)
+        self.assertIn("id: dispatch_recovery", recovery)
+        self.assertIn("steps.dispatch_recovery.outcome", recovery)
+        self.assertNotIn("git push origin HEAD:main", recovery)
+
+    def test_public_workflow_summary_never_echoes_goal_text(self):
+        content = self.read_workflow("orchestrator.yml")
+        self.assertIn('"Goal: [redacted]"', content)
+        self.assertNotIn('cat /tmp/orchestrator_goal.txt', content)
+        self.assertNotIn('"Goal: $goal_summary"', content)
+
     def test_path_independent_governance_check_is_present(self):
         content = self.read_workflow("repository-governance.yml")
         self.assertIn("pull_request:", content)
         self.assertIn("name: Repository Governance", content)
         self.assertIn("policy-gate:", content)
-        self.assertNotRegex(content, r"pull_request:\\s*\\n\\s+paths:")
+        self.assertNotRegex(content, r"pull_request:\s*\n\s+paths:")
         self.assertIn("python -m unittest orchestrator.test_repository_governance", content)
         self.assertIn("node --test orchestrator/test_state_branch.mjs", content)
 
