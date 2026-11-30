@@ -2539,14 +2539,14 @@ P1 queue/worker production composition remains open under Issue #149; existing q
 
 ### P0 — encrypted public workflow state
 - Canonical candidate: draft PR #217 https://github.com/orionrayy/ai-determinism-engine/pull/217
-- Exact tested source head: `3ea9abf516d889f902a473b30282fb113f3ce5f4`; PR base retargeted to main at `0b8a9ff537527a91f8da0fa24211780fa72be0ca` after sanitized memory commits. Main Orchestrator Tests #46379398667 on that checkpoint: SUCCESS.
+- Exact tested source head: `3ea9abf516d889f902a473b30282fb113f3ce5f4`; PR base is `main` (read the current exact base SHA from PR metadata). Main Orchestrator Tests #46379580985 on the canonical-memory checkpoint: SUCCESS.
 - Exact-head CI: Orchestrator Tests #46372833971 SUCCESS (515 orchestrator tests, 90 auxiliary tests, 9/9 evaluation cases); Repository Governance #46372834005 SUCCESS (6 Python governance tests, 7 Node encrypted-state/Git tests, schema validation).
 - PR #217 remains **DRAFT / NOT MERGED / NOT ACTIVATED**. Main still has the plaintext `.orchestrator` Git persistence path and raw-goal summary.
 - No `ORCHESTRATOR_STATE_ENCRYPTION_KEY` was generated, viewed, added, rotated or changed. No hosted `orchestrator-state` branch or hosted canary exists. Keep sensitive/private goal payloads off the current main orchestrator.
 - Activation still requires owner-managed canonical Base64 for exactly 32 random bytes in GitHub Actions settings plus a separately authorized hosted canary proving independent-runner restore, encrypted persistence/remote-head verification, ciphertext-only content, missing/wrong-key/tamper fail-closed behavior and no plaintext writes to main.
 
 ### P1 — worker visibility lease reference hardening
-- Draft PR #219 https://github.com/orionrayy/ai-determinism-engine/pull/219
+- Draft PR #219 https://github.com/orionrayy/ai-determinism-engine/pull/219; base branch is `main`.
 - Tested code head: `76fec6d6f7cda7698335e1b4a345d42db0e5c0cb`; later PR tip `2bf330aa08cb324333ce6f0ea99785b8d5a9d26b` adds only the documentation checkpoint.
 - The TaskQueue contract now exposes `renew(claim, lease_seconds)`; SQLite and injected PostgreSQL adapters renew only an active matching task/worker/claim. ACK/NACK require an unexpired lease. LongLivedWorker renews during execution and drops late results when lease ownership is uncertain. SQLite operations on its shared connection are serialized for in-process heartbeat/claim safety.
 - Orchestrator Tests #46378957837 SUCCESS on exact PR tip `2bf330aa08cb324333ce6f0ea99785b8d5a9d26b`: 504 orchestrator tests, 90 auxiliary tests, 9/9 evaluation cases. CI log explicitly shows active renewal/expired-owner fencing, long-running worker vs competing claim, renewal-loss result discard and existing separate-process lease recovery tests passing.
