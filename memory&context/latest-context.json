@@ -228,6 +228,16 @@
         "conflict_semantics": "reused task_id or dedupe_key with different tenant/payload raises QueueIdentityConflict",
         "scheduling_metadata": "first-writer-wins; retries do not mutate max_attempts, priority, partition or available_at",
         "scope": "SQLite reference queue only"
+      },
+      "post_merge_pr212": {
+        "merge_commit": "c16f5fd364498a2fecd24ebba4c9f2a60254ccc8",
+        "post_merge_run": 46361177963,
+        "result": "success",
+        "final_checkpoint_run": 46361235358,
+        "final_checkpoint_result": "success",
+        "tests": 501,
+        "auxiliary_tests": 90,
+        "evaluation_cases": 9
       }
     }
   },
