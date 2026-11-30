@@ -207,3 +207,14 @@ Google's Gemini API pricing page lists a Free tier for eligible models, but also
 
 ### Current-main exposure remains until P0 activation
 PR #214 is a draft and does not change the default branch. The main workflow still has the plaintext `.orchestrator` Git commit/push path and raw-goal job summary. The currently inspected state manifest is empty, but future input could still be persisted or rendered publicly. Avoid sensitive/private goals on current main until the owner secret and hosted acceptance gate pass and the candidate is authorized, merged and verified.
+
+
+## P0 final current-main checkpoint — 2026-11-30
+
+- Final P0 candidate: PR #217 (DRAFT): https://github.com/orionrayy/ai-determinism-engine/pull/217
+- Base e6b723579e91162356f149e8d863c6cfa08f6b69; exact tested head 3ea9abf516d889f902a473b30282fb113f3ce5f4.
+- Orchestrator Tests #46372833971: SUCCESS (515 orchestrator tests, 90 auxiliary tests, 9/9 evaluation cases).
+- Repository Governance #46372834005: SUCCESS (6 Python governance tests, 7 Node state/Git integration tests, schema checks).
+- PR #217 is the only active P0 candidate. PRs #198, #213, #214, #215 and #216 are closed, unmerged, superseded.
+- P0 remains open until the repository owner sets ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Actions settings and hosted canary acceptance proves independent-runner restore, encrypted persistence/remote-head verification, ciphertext-only state branch, wrong/missing-key/tamper fail-closed behavior and no plaintext main writes.
+- No secret was generated/viewed/changed; no hosted state branch or canary exists. Main remains on plaintext Git state persistence and raw-goal summary until approved activation. Do not route sensitive/private goal payloads through the main workflow.
