@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+
+_ORCHESTRATOR_DIR = Path(__file__).resolve().parent
+if str(_ORCHESTRATOR_DIR) not in sys.path:
+    sys.path.insert(0, str(_ORCHESTRATOR_DIR))
 
 import wokwi
 import orchestrator as core
