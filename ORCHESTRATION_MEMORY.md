@@ -2471,3 +2471,13 @@ Bid observations are highly skewed relative to median; do not size orders from t
 P0 public-state confidentiality remains open. The public Git-backed workflow state may retain free-text goals/instructions even after credential-pattern redaction. PR #198 remains a draft candidate requiring rebase on current main, the user-owned Actions secret `ORCHESTRATOR_STATE_ENCRYPTION_KEY` (canonical Base64 of exactly 32 random bytes) and hosted restore/persist/ciphertext-only verification. No key was generated or changed. Do not persist sensitive live workflow payloads on the public Git state path.
 
 P1 queue/worker production composition remains open under Issue #149; existing queue, state, worker, admission, skill and telemetry modules are reference implementations rather than the production scheduler's authority.
+
+
+## P1 queue multiprocess acceptance — 2026-11-30
+
+- PR #211 merged to main at `a0a6159b4e1a5b00df87ab5369dfa4fd0a659f20`.
+- CI run #46360599336 succeeded: 500 orchestrator tests, 90 auxiliary tests and 9 evaluation cases.
+- Added a four-process SQLite queue campaign over 48 task messages. Each task was claimed and acknowledged exactly once; duplicate task/claim IDs were zero.
+- Added a separate-process recovery test that leaves a one-second lease unacknowledged, then verifies a new process reclaims the task at attempt 2 and completes it.
+- This is local SQLite multiprocess reference evidence only. It does not certify Postgres/NATS/Cloudflare remote brokers, production scheduler integration, distributed failure domains or enterprise throughput.
+- Issue #149 phase checkpoint comment #7269744352 was updated with the result. E2/E4 remain partial until remote adapter conformance and production composition are implemented.
