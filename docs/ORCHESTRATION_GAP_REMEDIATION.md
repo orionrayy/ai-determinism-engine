@@ -203,3 +203,7 @@ Google's Gemini API pricing page lists a Free tier for eligible models, but also
 - The old PR #198 branch was not rebased/merged blind. Its code is ported to a current-main branch with current workflow changes preserved.
 - **P0 is still open.** The owner must set `ORCHESTRATOR_STATE_ENCRYPTION_KEY` directly in GitHub Actions settings. The assistant did not generate, inspect or change the secret; no hosted state branch or canary exists. The PR remains draft.
 - Hosted acceptance required before merge: separate-runner restore, encrypted push + remote-head verification, ciphertext-only branch paths/content, wrong-key/tamper/missing-key fail-closed checks and no plaintext state writes to main.
+
+
+### Current-main exposure remains until P0 activation
+PR #214 is a draft and does not change the default branch. The main workflow still has the plaintext `.orchestrator` Git commit/push path and raw-goal job summary. The currently inspected state manifest is empty, but future input could still be persisted or rendered publicly. Avoid sensitive/private goals on current main until the owner secret and hosted acceptance gate pass and the candidate is authorized, merged and verified.
