@@ -85,6 +85,46 @@ class QueueTests(unittest.TestCase):
             finally:
                 q.close()
 
+    def test_duplicate_enqueue_requires_identical_semantic_identity(self):
+        from enterprise_runtime.queue import QueueIdentityConflict
+
+        with tempfile.TemporaryDirectory() as tmp:
+            q = SQLiteTaskQueue(str(Path(tmp) / "idempotency.sqlite"))
+            try:
+                self.assertTrue(q.enqueue(
+                    "task-identity", "tenant-identity", {"goal": "same"},
+                    dedupe_key="intent-identity", max_attempts=3, priority=2,
+                    partition="research",
+                ))
+                # A replay of the same request is a safe idempotent no-op.
+                self.assertFalse(q.enqueue(
+                    "task-identity", "tenant-identity", {"goal": "same"},
+                    dedupe_key="intent-identity", max_attempts=3, priority=2,
+                    partition="research",
+                ))
+                # Reusing the key for a different payload or tenant must fail closed.
+                with self.assertRaises(QueueIdentityConflict):
+                    q.enqueue(
+                        "task-identity", "tenant-identity", {"goal": "different"},
+                        dedupe_key="intent-identity", max_attempts=3, priority=2,
+                        partition="research",
+                    )
+                with self.assertRaises(QueueIdentityConflict):
+                    q.enqueue(
+                        "task-other", "tenant-other", {"goal": "other"},
+                        dedupe_key="intent-identity", max_attempts=3,
+                        partition="research",
+                    )
+                with self.assertRaises(QueueIdentityConflict):
+                    q.enqueue(
+                        "task-identity", "tenant-identity", {"goal": "same"},
+                        dedupe_key="different-key", max_attempts=3, priority=2,
+                        partition="research",
+                    )
+                self.assertEqual(q.depth(), 1)
+            finally:
+                q.close()
+
     def test_partition_filtering(self):
         q = SQLiteTaskQueue()
         try:

@@ -10,7 +10,7 @@ from .contracts import (
     TaskEnvelope, TaskResultEnvelope, WorkerHeartbeat, WorkerRegistration,
     canonical_digest,
 )
-from .queue import QueueClaimRecord, TaskQueue, SQLiteTaskQueue, PostgresTaskQueue, NATSJetStreamAdapter
+from .queue import QueueClaimRecord, QueueIdentityConflict, TaskQueue, SQLiteTaskQueue, PostgresTaskQueue, NATSJetStreamAdapter
 from .state import EventRecord, StateIntegrityError, StateManifest, FileObjectStore, SegmentedWorkflowStore
 from .workers import WorkerRecord, WorkerRegistry, LongLivedWorker
 from .admission import AdmissionDecision, FairAdmissionController
@@ -22,7 +22,7 @@ __all__ = [
     "ArtifactRef", "EvidenceRef", "PolicySnapshot", "SkillManifest",
     "ArtifactStore", "WorkflowStore", "EventStore", "LeaseStore", "EffectStore", "CapabilityRegistry",
     "TaskEnvelope", "TaskResultEnvelope", "WorkerHeartbeat", "WorkerRegistration",
-    "canonical_digest", "QueueClaimRecord", "TaskQueue", "SQLiteTaskQueue",
+    "canonical_digest", "QueueClaimRecord", "QueueIdentityConflict", "TaskQueue", "SQLiteTaskQueue",
     "PostgresTaskQueue", "NATSJetStreamAdapter", "EventRecord", "StateIntegrityError",
     "StateManifest", "FileObjectStore", "SegmentedWorkflowStore", "WorkerRecord",
     "WorkerRegistry", "LongLivedWorker", "AdmissionDecision", "FairAdmissionController",
