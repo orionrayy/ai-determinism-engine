@@ -280,6 +280,7 @@ def run() -> tuple[int, int, list[str]]:
             DEFAULT_TERMINAL_COMPACTION_DAYS,
             compact_terminal_workflows,
             load_state,
+            save_state,
             workflow_authority_mode,
         )
         from control_plane import ControlPlaneClient, ControlPlaneError
