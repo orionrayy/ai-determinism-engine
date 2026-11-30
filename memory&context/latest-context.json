@@ -270,7 +270,10 @@
       ],
       "no_secret_changes": true,
       "no_hosted_state_branch_created": true,
-      "p0_activated": false
+      "p0_activated": false,
+      "main_current_state_path": "plaintext Git persistence and raw public goal summary remain on main until PR #214 is approved, merged and activated",
+      "operational_warning": "Do not send sensitive/private goal payloads through the current main orchestrator before encrypted state and hosted acceptance are enabled.",
+      "owner_gate": "Create ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Actions settings and authorize hosted canary; never share the value in chat."
     }
   },
   "cloudflare": {
