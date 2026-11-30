@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "updated_at": "2026-11-30",
   "conversation_id": "wokwi-arena-collaboration",
-  "latest_bubble_id": "bubble-014",
-  "bubble_count": 14,
+  "latest_bubble_id": "bubble-015",
+  "bubble_count": 15,
   "control_plane": {
     "repository": "orionrayy/ai-determinism-engine",
     "branch": "main",
@@ -15,7 +15,8 @@
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/",
-    "verification": "bubble-001 through bubble-014 records read-back verified; bubble-014 continuation addendum also read back."
+    "verification": "bubble-001 through bubble-015 records read-back verified; bubble-014 continuation addendum also read back.",
+    "latest_record": "memory&context/chats/chatgpt-native/2026-11-30/wokwi-arena-collaboration/bubble-015/record.md"
   },
   "arena": {
     "handshake_issue": 202,
@@ -310,7 +311,41 @@
           "reason": "superseded by final current-main rebase"
         }
       ]
-    }
+    },
+    "encrypted_state_pr": 217,
+    "encrypted_state_pr_url": "https://github.com/orionrayy/ai-determinism-engine/pull/217",
+    "encrypted_state_pr_status": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
+    "encrypted_state_pr_base": "dfba43abb81f027984c4310a6224422faf027b9e",
+    "encrypted_state_pr_head": "3ea9abf516d889f902a473b30282fb113f3ce5f4",
+    "p0_activated": false,
+    "no_secret_changes": true,
+    "no_hosted_state_branch_created": true,
+    "main_current_state_path": "plaintext Git persistence and raw public goal summary remain on main until PR #217 is authorized, merged and activated",
+    "worker_lease_pr": 219,
+    "worker_lease_pr_url": "https://github.com/orionrayy/ai-determinism-engine/pull/219",
+    "worker_lease_pr_status": "DRAFT_CI_GREEN_REFERENCE_RUNTIME_ONLY",
+    "worker_lease_code_tested_head": "76fec6d6f7cda7698335e1b4a345d42db0e5c0cb",
+    "worker_lease_pr_tip": "2bf330aa08cb324333ce6f0ea99785b8d5a9d26b",
+    "worker_lease_ci": {
+      "orchestrator_tests_run": 46378730560,
+      "orchestrator_tests": "success",
+      "orchestrator_tests_count": 504,
+      "auxiliary_tests_count": 90,
+      "evaluation_cases": 9,
+      "readiness_run": 46378730736,
+      "readiness": "success",
+      "readiness_contract_tests": 10
+    },
+    "worker_lease_changes": [
+      "TaskQueue protocol now exposes lease renewal; SQLite and injected PostgreSQL adapters enforce active claim ownership",
+      "ACK/NACK reject expired claims; LongLivedWorker renews during execution and discards late results when renewal fails",
+      "SQLite shared-connection operations are serialized for in-process heartbeat/claim concurrency"
+    ],
+    "worker_lease_limitations": [
+      "production scheduler does not use the queue/worker fabric",
+      "PostgreSQL is structurally checked only; live PostgreSQL conformance remains open",
+      "remote worker, broker and distributed failure-domain campaigns remain unverified"
+    ]
   },
   "cloudflare": {
     "audit_date": "2026-11-29",
@@ -505,19 +540,16 @@
     ]
   },
   "memory_capture": {
-    "bubble_id": "bubble-014",
-    "public_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/summary.json",
-    "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/summary.md",
-    "private_path": "memory&context/chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/bubble-014/record.md",
-    "public_index_count": 14,
-    "private_index_count": 14,
-    "public_json_readback_sha": "5167eb8184fc515bee298eae647d044dc7480d0c",
-    "public_markdown_readback_sha": "df2846825a417545bf087c685ecec6761d6f2d85",
-    "private_record_readback_sha": "0b7cdfd85956fdfa2b0fa46745af2d4d209d85b9",
-    "public_index_readback_sha": "2d79420dcb6d88b1e74941148d42f1a92865821d",
-    "private_index_readback_sha": "11b6059b1ab27f93569d1cfc5df22d129bbbf09f",
-    "summary_digest": "66e9a619251a4bd87e9b2f70323e23a6c865c1ad0d99e11c3e14c7fbc9e48d32",
-    "validation_workflow": "manual workflow_dispatch exists; not run in this session",
+    "bubble_id": "bubble-015",
+    "public_path": "memory&context/chats/chatgpt-native/2026-11-30/wokwi-arena-collaboration/bubble-015/summary.json",
+    "public_markdown_path": "memory&context/chats/chatgpt-native/2026-11-30/wokwi-arena-collaboration/bubble-015/summary.md",
+    "private_path": "memory&context/chats/chatgpt-native/2026-11-30/wokwi-arena-collaboration/bubble-015/record.md",
+    "public_index_count": 15,
+    "private_index_count": 15,
+    "public_json_readback_sha": "f4f80b94ed55f82e56844a088c03171dd0bdfc66",
+    "public_markdown_readback_sha": "468993a544e6ff54687da934fabd3e68a6aa6b3e",
+    "private_record_readback_sha": "eeb585f68ae1aeed188ed5fdc501c68434600dad",
+    "summary_digest": "52b1c07e2112b271694d84b127eaa3c5d79447872da2d58ceaf87e3ab628b513",
     "status": "VERIFIED_READBACK"
   },
   "current_product": {
