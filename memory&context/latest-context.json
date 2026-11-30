@@ -238,7 +238,39 @@
         "tests": 501,
         "auxiliary_tests": 90,
         "evaluation_cases": 9
-      }
+      },
+      "encrypted_state_pr": 214,
+      "encrypted_state_pr_url": "https://github.com/orionrayy/ai-determinism-engine/pull/214",
+      "encrypted_state_pr_head": "7b9cf6f571fe5d1c5e9950bb52190c7d7f40398d",
+      "encrypted_state_pr_base": "d65895e73102aa5aa577ac17f75ad387701f2cdf",
+      "encrypted_state_pr_status": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
+      "encrypted_state_ci": {
+        "orchestrator_tests_run": 46371666123,
+        "result": "success",
+        "node_state_tests": 7,
+        "orchestrator_tests": 515,
+        "auxiliary_tests": 90,
+        "evaluation_cases": 9,
+        "repository_governance_run": 46371666021,
+        "result_governance": "success",
+        "main_baseline_after_candidate_test_isolation_run": 46371101206,
+        "main_baseline": "success"
+      },
+      "encrypted_state_candidate_changes": [
+        "AES-256-GCM state objects, repo-scoped HKDF, HMAC opaque path tokens, fail-closed restore/persist and conflict-aware no-force updates",
+        "restore before orchestrator, scheduled recovery and continuation state readers",
+        "persist scheduler compaction to state shards before encrypted persistence",
+        "remove direct .orchestrator commit/push to main",
+        "redact raw workflow goal from public Actions summary",
+        "keep detailed recovery errors out of public Actions log"
+      ],
+      "encrypted_state_activation_blockers": [
+        "repository owner must create ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Actions settings (canonical Base64 32 random bytes)",
+        "hosted canary must prove restore on separate runner, encrypted push, remote-head verification, ciphertext-only branch, wrong-key/tamper/missing-key fail-closed behavior and no plaintext main writes"
+      ],
+      "no_secret_changes": true,
+      "no_hosted_state_branch_created": true,
+      "p0_activated": false
     }
   },
   "cloudflare": {
