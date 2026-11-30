@@ -154,3 +154,14 @@ PR #198 (`feat/g0-encrypted-state-governance-20261111`) contains an AES-256-GCM/
 ### Additional hard-free privacy constraint
 
 Google's Gemini API pricing page lists a Free tier for eligible models, but also states that Free-tier prompts and outputs may be used to improve Google products. Zero API price is not equivalent to confidential processing. Keep personal, client, private repository and sensitive workflow payloads out of free-tier external model calls unless data-use terms and an appropriate approved path have been evaluated. See https://ai.google.dev/gemini-api/docs/pricing.
+
+
+## Final memory-validation checkpoint — 2026-11-30
+
+- Conversation archive indexes are reconciled through bubble-013 (13 current-conversation bubbles).
+- Private bubble-011 record was confirmed to exist and re-added to the private index; private bubble-012 and bubble-013 were written and read back.
+- Public bubble-012 and bubble-013 JSON/Markdown summaries were written and read back.
+- The pre-existing bubble-011 public summary lacked `content_sha256`. Added canonical SHA-256 in commit `5c09bac9c19c345732ca41d93d82570fc5df2352`.
+- PR #210 added a manual `workflow_dispatch` trigger for Memory Context Validation and merged at `ba9ffdf3498d43a89aae14dfb51cc3d6b8b9ac4b`.
+- Memory validation run #46360303045 succeeded: 9/9 unit tests and all 15 public `summary.json` records validated (`{"valid": true, "records": 15}`).
+- PR #209 was superseded and closed after its older-base validation run exposed the missing bubble-011 checksum.
