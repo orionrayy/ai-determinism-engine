@@ -165,3 +165,12 @@ Google's Gemini API pricing page lists a Free tier for eligible models, but also
 - PR #210 added a manual `workflow_dispatch` trigger for Memory Context Validation and merged at `ba9ffdf3498d43a89aae14dfb51cc3d6b8b9ac4b`.
 - Memory validation run #46360303045 succeeded: 9/9 unit tests and all 15 public `summary.json` records validated (`{"valid": true, "records": 15}`).
 - PR #209 was superseded and closed after its older-base validation run exposed the missing bubble-011 checksum.
+
+
+## P1 queue multi-process acceptance — 2026-11-30
+
+- PR #211 merged at `a0a6159b4e1a5b00df87ab5369dfa4fd0a659f20`.
+- CI #46360599336 passed: 500 orchestrator tests, 90 auxiliary tests and 9 evaluation cases.
+- Four independent processes shared one SQLite queue and completed 48 tasks with no duplicate claims. A separate worker-loss case proved a second process could reclaim an expired lease at attempt 2 and acknowledge it.
+- Scope is local SQLite multiprocess reference acceptance only; remote Postgres/NATS/Cloudflare broker behavior, production scheduler integration and enterprise throughput remain unverified.
+- Issue #149 status checkpoint was updated in comment #7269744352.
