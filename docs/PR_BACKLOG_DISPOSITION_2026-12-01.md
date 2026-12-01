@@ -2,7 +2,7 @@
 
 Repository: `orionrayy/ai-determinism-engine`
 Snapshot main: `da4c976267e6bd20764e22f6848f70435f90b913`
-Initial open PR count: 30. As of this update, 22 superseded/deferred PRs are closed with disposition comments and their source branches remain intact. Nine PRs are open (including new memory-v2 PR #220). No historical PR was merged by this cleanup.
+Initial open PR count: 30. As of this update, 22 superseded/deferred PRs are closed with disposition comments and their source branches remain intact. PR #219 was separately merged as reference-only queue/worker hardening; production dispatch remains blocked under Issue #149. Eight PRs remain open. No superseded PR was merged by the cleanup.
 
 ## Active candidates / keep open with explicit gates
 
@@ -33,7 +33,7 @@ The following 22 PRs were closed unmerged. No source branch was deleted:
 | PR | Status | Next gate |
 |---:|---|---|
 | #220 | Draft; exact-head Memory Context Validation + Orchestrator Tests passed at head 57ecd3d | Re-run after latest hardening commits, verify all read-backs, then merge |
-| #219 | Draft; CI-green reference worker | Production scheduler/queue integration and remote PostgreSQL/broker acceptance |
+| #219 | MERGED reference-only lease hardening | Production scheduler/queue integration and remote PostgreSQL/broker acceptance remain under Issue #149 |
 | #217 | Draft; CI-green encrypted-state candidate | Owner-managed Actions secret + hosted ciphertext-only canary |
 | #200 | Draft; high-risk optional OSINT | Security review, rebase/conflict resolution and exact-head checks |
 | #197 | Draft; read-only financial research | Rebase and validate current exchange metadata; keep NO_TRADE |
@@ -41,6 +41,12 @@ The following 22 PRs were closed unmerged. No source branch was deleted:
 | #179 | Open; Hallmark corpus | Increase eligible corpus and add blind human/output benchmark evidence |
 | #169 | Draft opportunity radar | Hosted tests and ranking review |
 | #151 | Draft architecture/runtime contracts | Compare with current enterprise runtime and load/failure acceptance |
+
+## Merged reference-only work — production gate remains open
+
+| PR | Merge commit | Scope | Remaining gate |
+|---:|---|---|---|
+| #219 | `4fbb0c2b28a721154d162efac55fbf8d261264e9` | Lease renewal, stale-claim fencing and late-result discard in the reusable reference queue/worker | Issue #149: production scheduler, live PostgreSQL and remote broker acceptance |
 
 ## Close as superseded / preserve branch
 

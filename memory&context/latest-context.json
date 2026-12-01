@@ -73,7 +73,9 @@
         "symlink parent rejection before directory creation",
         "test for symlink capture escape",
         "require Markdown companion for each bubble record"
-      ]
+      ],
+      "latest_head_after_main_sync": "7390e1277adbab87bd058e46d646e80fe700a718",
+      "latest_exact_head_ci_status": "queued"
     }
   },
   "current_focus": {
@@ -95,8 +97,7 @@
     "197": "READ_ONLY_RESEARCH_DRAFT_LIVE_DATA_VALIDATION_AND_REBASE_OPEN",
     "200": "DRAFT_HIGH_RISK_OSINT_SECURITY_REVIEW_AND_CONFLICT",
     "217": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
-    "219": "DRAFT_CI_GREEN_REFERENCE_RUNTIME_ONLY_PRODUCTION_INTEGRATION_OPEN",
-    "220": "DRAFT_EXACT_HEAD_CI_GREEN_MEMORY_V2_REVIEW_AND_MERGE_READY"
+    "220": "DRAFT_MEMORY_V2_EXACT_HEAD_CI_PENDING_AFTER_MERGE_SYNC"
   },
   "verified_recent_execution": {
     "ai_orchestrator": {
@@ -148,7 +149,7 @@
     "snapshot_at": "2026-12-01",
     "initial_open_count": 30,
     "closed_unmerged_preserving_branches": 22,
-    "currently_open_count": 9,
+    "currently_open_count": 8,
     "merged_by_this_cleanup": 0,
     "closed_prs": [
       199,
@@ -185,6 +186,11 @@
       169,
       151
     ],
-    "closure_policy": "Each superseded closure includes a PR comment; no head branch was deleted and no PR was force-merged."
+    "closure_policy": "Each superseded closure includes a PR comment; no head branch was deleted and no PR was force-merged.",
+    "merged_since_cleanup": [
+      219
+    ],
+    "merge_commit_219": "4fbb0c2b28a721154d162efac55fbf8d261264e9",
+    "production_queue_worker_status": "reference lease hardening merged; production scheduler integration remains blocked under Issue #149"
   }
 }
