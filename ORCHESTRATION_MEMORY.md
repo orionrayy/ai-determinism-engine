@@ -1,4 +1,4 @@
-# ORCHESTRATION MEMORY — Compact Canonical Control Plane
+# ORCHESTRATION MEMORY — Canonical Control-Plane Context
 
 Updated: 2026-12-01
 Repository: `orionrayy/ai-determinism-engine`
@@ -18,7 +18,18 @@ Audited main at memory-v2 branch creation: `da4c976267e6bd20764e22f6848f70435f90
 
 Do not load the historical archive during routine startup. It is preserved privately at `orionrayy/project-memory-and-database/archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`. It is an exact copy of the pre-compaction 406,742-character file, read-back verified before this compact replacement. No Git history rewrite is attempted.
 
-## 2. Active system baseline
+## 2. Security and cost lineage retained from historical implementation
+
+The historical v41–v65 controls remain part of the active code baseline; full implementation notes are in the private history archive:
+- v41 private structured input boundary.
+- v42 free Gemini model gate.
+- v43 connector upstream cost gate.
+- v44 — reconciliation cost closure.
+- v65 deterministic integrity/liveness hardening.
+
+These labels are retained as compact regression anchors because repository governance tests verify that the canonical memory continues to identify these invariants. They do not replace source-code or CI verification.
+
+## 3. Active system baseline
 
 The engine is a GitHub-centered, free-first orchestration control plane using Python standard library, GitHub Actions, deterministic DAG execution, bounded parallelism, durable workflow state/recovery, idempotency, resource locks, effect contracts/fencing, evidence/epistemic gates, bounded context, workload compilation, and supervised agent roles.
 
@@ -31,7 +42,7 @@ The latest audited code head before this memory-only checkpoint was `2a94afa2ece
 - SOL Sentinel Schedule Canary runs #46541175851 and #46404855229: failed at a GitHub Actions workflow-metadata lookup (HTTP 404); the scheduled event itself fired.
 A fresh test run is required for every code-changing head. A prior green run is not proof for a later SHA.
 
-## 3. Active security and runtime gates
+## 4. Active security and runtime gates
 
 ### P0 — encrypted workflow state
 PR #217 is the active encrypted-state candidate. It adds AES-256-GCM objects, repository-scoped HKDF derivation, opaque HMAC paths, fail-closed restore/persist, conflict-aware no-force updates, and public-goal redaction. Candidate CI passed on its tested head, but it is draft and not activated.
@@ -47,13 +58,13 @@ PR #219 adds lease renewal, owner/claim fencing, live-lease ACK/NACK validation,
 - Enable branch protection and required status checks only after the intended check names and bypass policy are verified.
 - Triage stale PRs by disposition; preserve branch history when closing superseded work.
 
-## 4. Free-first and effect safety
+## 5. Free-first and effect safety
 
 Default to $0-compatible execution and standard-library implementations when practical. Treat upstream API quotas/costs separately from hosting cost. Never assume that a free host makes an upstream service free.
 
 Before external effects, identify risk, side effects, idempotency, reconciliation and approval requirements. High-risk or non-idempotent actions fail closed. Never blindly replay an uncertain effect after timeout/crash. Use bounded retries, stable idempotency keys, compare-and-swap or lease fencing where available. Keep live trading disabled unless a separate, explicit safety programme authorizes it; SOL Sentinel and Aurum/Serevex research remain research/paper-only unless current source evidence proves otherwise.
 
-## 5. Memory and context architecture
+## 6. Memory and context architecture
 
 Public repository:
 - Stores compact, sanitized summaries, schemas, indexes, public source refs and operational contracts only.
@@ -82,7 +93,7 @@ Memory v2 budgets:
 - Each public bubble JSON/Markdown: 16 KiB maximum.
 - Full history and bulky details: private vault, never L0 bootstrap.
 
-## 6. Portfolio and project ownership
+## 7. Portfolio and project ownership
 
 Refresh the repositories actually visible to the current GitHub connection when portfolio scope changes. The current catalog snapshot is `memory&context/REPOSITORY_CATALOG.json`; it is a snapshot, not proof of every account repository.
 
@@ -95,11 +106,11 @@ Do not copy project source into memory just to centralize it.
 
 Arena collaboration uses GitHub Issues/PRs as a pull-based handoff. Arena branches are platform-generated and must not be renamed. Read the current Arena bridge contract before using it.
 
-## 7. Cloudflare boundary
+## 8. Cloudflare boundary
 
 The current authenticated Cloudflare view audited on 2026-12-01 showed no Workers, D1, KV, Durable Objects or Queues, and one Pages project `testijofue1` without a verified repository mapping. This is not an active orchestration runtime. The old account/resource inventory in older documents is historical and must not be treated as current. Do not provision, deploy, alter DNS or configure production builds until exact account and repository-resource mapping, cost and authorization are verified.
 
-## 8. Evidence vocabulary
+## 9. Evidence vocabulary
 
 - VERIFIED: source/operation was checked and exact evidence is available.
 - REPORTED: supplied or documented by an operator but not independently checked.
@@ -109,7 +120,7 @@ The current authenticated Cloudflare view audited on 2026-12-01 showed no Worker
 
 Every final completion claim must name the tested SHA, CI run, artifact or read-back evidence when applicable.
 
-## 9. Memory-v2 and PR continuation
+## 10. Memory-v2 and PR continuation
 
 Memory-v2 implementation is being developed in branch `feat/github-memory-v2-20261201`. The intended changes are:
 - preserve the exact old canonical memory in the private vault;
