@@ -218,3 +218,15 @@ PR #214 is a draft and does not change the default branch. The main workflow sti
 - PR #217 is the only active P0 candidate. PRs #198, #213, #214, #215 and #216 are closed, unmerged, superseded.
 - P0 remains open until the repository owner sets ORCHESTRATOR_STATE_ENCRYPTION_KEY directly in GitHub Actions settings and hosted canary acceptance proves independent-runner restore, encrypted persistence/remote-head verification, ciphertext-only state branch, wrong/missing-key/tamper fail-closed behavior and no plaintext main writes.
 - No secret was generated/viewed/changed; no hosted state branch or canary exists. Main remains on plaintext Git state persistence and raw-goal summary until approved activation. Do not route sensitive/private goal payloads through the main workflow.
+
+
+## P1 worker visibility-lease hardening — 2026-11-30
+
+- Draft PR #219: https://github.com/orionrayy/ai-determinism-engine/pull/219
+- Adds lease renewal to the structural TaskQueue contract and the SQLite/PostgreSQL adapters. Renewal is bound to task/worker/claim identity and fails when the lease is already expired.
+- ACK/NACK now require a live lease. A stale worker cannot finalize or retry a claim after expiry.
+- LongLivedWorker renews its queue lease while execution runs. If renewal fails or the renewal operation remains uncertain, the worker discards its late result and leaves recovery to the queue lease-expiry path.
+- SQLite reference operations are serialized around its shared connection to avoid heartbeat/claim races within one process.
+- Exact-head Orchestrator Tests #46378730560: SUCCESS — 504 orchestrator tests, 90 auxiliary tests, 9/9 evaluation cases. New renewal/expiry/competing-worker tests are visible in the CI log and passed.
+- Exact-head Orchestrator Readiness Audit #46378730736: SUCCESS — 10/10 readiness and adapter-contract unit tests.
+- Scope remains reference-runtime hardening. The production orchestrator scheduler still does not use this queue/worker fabric. PostgreSQL SQL behavior has not been exercised against a live Postgres server; its CI evidence is structural contract validation only. No Cloudflare runtime, production scheduler, credentials, or external effects were changed.

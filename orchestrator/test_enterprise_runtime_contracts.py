@@ -22,6 +22,7 @@ from enterprise_runtime import (
     FileObjectStore,
     JsonlTelemetrySink,
     MemoryTelemetrySink,
+    PostgresTaskQueue,
     SQLiteTaskQueue,
     TaskQueue,
 )
@@ -54,6 +55,8 @@ class EnterpriseAdapterContractTests(unittest.TestCase):
             self.assertIsInstance(queue, TaskQueue)
         finally:
             queue.close()
+        # Structural contract check only; constructing this adapter opens no connection.
+        self.assertIsInstance(PostgresTaskQueue(lambda: None), TaskQueue)
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsInstance(JsonlTelemetrySink(Path(tmp) / "events.jsonl"), TelemetrySink)
         self.assertIsInstance(MemoryTelemetrySink(), TelemetrySink)
