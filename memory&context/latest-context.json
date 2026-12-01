@@ -45,7 +45,36 @@
     },
     "capture_contract": "one-folder-per-bubble; sanitized; idempotent; JSON+Markdown; read-back verification",
     "native_chat_event_hook": "not_available_verified",
-    "capture_mode": "turn-triggered_when_write_tools_available"
+    "capture_mode": "turn-triggered_when_write_tools_available",
+    "memory_v2": {
+      "branch": "feat/github-memory-v2-20261201",
+      "pull_request": 220,
+      "head_sha": "57ecd3d5fb0d4481d0704ca365549e4486802291",
+      "current_status": "latest hardening commits after this checkpoint are pending their own exact-head CI",
+      "archive_path": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md",
+      "size_results_at_initial_head": {
+        "canonical_memory_chars_before": 406742,
+        "canonical_memory_bytes_after": 10174,
+        "latest_context_bytes_before": 29768,
+        "latest_context_bytes_after": 4704
+      },
+      "prior_exact_head_ci": {
+        "memory_context_validation_run": 46661652023,
+        "result": "success",
+        "tests": 14,
+        "records_validated": 19,
+        "orchestrator_tests_run": 46661652343,
+        "result_orchestrator": "success",
+        "orchestrator_tests": 501,
+        "auxiliary_tests": 90,
+        "evaluations": "passed"
+      },
+      "latest_changes": [
+        "symlink parent rejection before directory creation",
+        "test for symlink capture escape",
+        "require Markdown companion for each bubble record"
+      ]
+    }
   },
   "current_focus": {
     "goal": "resolve stale PR backlog safely; implement compact and verifiable GitHub-based memory",
@@ -60,15 +89,14 @@
   },
   "active_pull_requests": {
     "151": "ENTERPRISE_RUNTIME_CONTRACTS_DRAFT_REVIEW",
-    "163": "CLOUDFLARE_WATCHDOG_RESOURCE_MAPPING_BLOCKED",
     "169": "OPPORTUNITY_RADAR_TESTS_NOT_HOSTED_VALIDATED",
     "179": "HALLMARK_CORPUS_INCOMPLETE_11_OF_500_NO_HUMAN_BENCHMARK",
-    "195": "HISTORICAL_ECONOMIC_AUDIT_REBASE_REVIEW",
-    "197": "READ_ONLY_RESEARCH_DRAFT_LIVE_DATA_NOT_VERIFIED",
-    "199": "LOCAL_PLAYWRIGHT_FOUNDATION_REQUIRES_ANDROID_REMOTE_REASSESSMENT",
-    "200": "DRAFT_HIGH_RISK_OSINT_SECURITY_AND_CONFLICT_REVIEW",
+    "195": "HISTORICAL_ECONOMIC_AUDIT_REBASE_AND_DOC_REVIEW",
+    "197": "READ_ONLY_RESEARCH_DRAFT_LIVE_DATA_VALIDATION_AND_REBASE_OPEN",
+    "200": "DRAFT_HIGH_RISK_OSINT_SECURITY_REVIEW_AND_CONFLICT",
     "217": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
-    "219": "DRAFT_CI_GREEN_REFERENCE_RUNTIME_ONLY_PRODUCTION_INTEGRATION_OPEN"
+    "219": "DRAFT_CI_GREEN_REFERENCE_RUNTIME_ONLY_PRODUCTION_INTEGRATION_OPEN",
+    "220": "DRAFT_EXACT_HEAD_CI_GREEN_MEMORY_V2_REVIEW_AND_MERGE_READY"
   },
   "verified_recent_execution": {
     "ai_orchestrator": {
@@ -115,5 +143,48 @@
     "https://github.com/orionrayy/ai-determinism-engine/pull/217",
     "https://github.com/orionrayy/ai-determinism-engine/pull/219",
     "https://github.com/orionrayy/ai-determinism-engine/issues/149"
-  ]
+  ],
+  "pr_backlog": {
+    "snapshot_at": "2026-12-01",
+    "initial_open_count": 30,
+    "closed_unmerged_preserving_branches": 22,
+    "currently_open_count": 9,
+    "merged_by_this_cleanup": 0,
+    "closed_prs": [
+      199,
+      176,
+      174,
+      173,
+      172,
+      171,
+      170,
+      168,
+      167,
+      166,
+      165,
+      164,
+      150,
+      148,
+      141,
+      138,
+      136,
+      135,
+      134,
+      127,
+      126,
+      163
+    ],
+    "active_prs": [
+      220,
+      219,
+      217,
+      200,
+      197,
+      195,
+      179,
+      169,
+      151
+    ],
+    "closure_policy": "Each superseded closure includes a PR comment; no head branch was deleted and no PR was force-merged."
+  }
 }
