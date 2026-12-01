@@ -170,6 +170,16 @@ def render_markdown(record: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _assert_no_symlink_components(root: Path, destination: Path) -> None:
+    """Reject pre-existing symlink parents before mkdir can traverse them."""
+    relative = destination.relative_to(root)
+    current = root
+    for component in relative.parts:
+        current = current / component
+        if current.is_symlink():
+            raise ValueError("symlink directory component is forbidden: " + str(current))
+
+
 def _write_exclusive(path: Path, payload: bytes) -> None:
     fd, temp_name = tempfile.mkstemp(prefix=".memory-", suffix=".tmp", dir=path.parent)
     temp_path = Path(temp_name)
@@ -203,6 +213,7 @@ def capture_record(record: dict[str, Any], root: Path) -> tuple[Path, str]:
 
     root_resolved = root.resolve()
     output_dir = root_resolved / "chats" / slug(clean["source"]) / clean["date"] / slug(clean["conversation_id"]) / slug(clean["bubble_id"])
+    _assert_no_symlink_components(root_resolved, output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     if not output_dir.resolve().is_relative_to(root_resolved):
         raise ValueError("output path escaped the configured root")
