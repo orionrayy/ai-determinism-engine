@@ -149,8 +149,8 @@ def render_markdown(record: dict[str, Any]) -> str:
         "# Bubble memory summary", "",
         f"- Date: {record['date']}",
         f"- Source: {record['source']}",
-        f"- Conversation: §{record['conversation_id']}§",
-        f"- Bubble: §{record['bubble_id']}§",
+        f"- Conversation: `{record['conversation_id']}`",
+        f"- Bubble: `{record['bubble_id']}`",
         f"- Status: **{record['status'].upper()}**", "",
         "## Intent", "", record["intent_summary"], "",
         "## User request summary", "", record["user_message_summary"], "",
@@ -166,7 +166,7 @@ def render_markdown(record: dict[str, Any]) -> str:
         if values:
             lines.extend(["", f"## {heading}", ""])
             lines.extend(f"- {item}" for item in values)
-    lines.extend(["", "## Private expansion", "", f"§{record.get('private_vault_ref', '')}§", ""])
+    lines.extend(["", "## Private expansion", "", f"`{record.get('private_vault_ref', '')}`", ""])
     return "\n".join(lines)
 
 
@@ -258,7 +258,9 @@ def command_validate(args: argparse.Namespace) -> int:
         digest = record.get("content_sha256")
         without_digest = {key: value for key, value in record.items() if key != "content_sha256"}
         validate_record(without_digest)
-        if digest != record_digest(record):
+        # Legacy v1.0 records created before content hashing remain readable.
+        # New writes always include the digest; if present it must verify.
+        if digest is not None and digest != record_digest(record):
             raise ValueError("JSON digest mismatch: " + str(path))
         markdown_path = path.with_suffix(".md")
         if markdown_path.exists():
