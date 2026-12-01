@@ -118,6 +118,15 @@ class CaptureBubbleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Markdown digest mismatch"):
                 capture_bubble.command_validate(type("Args", (), {"root": Path(tmp) / "chats"})())
 
+    def test_legacy_record_without_digest_remains_readable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, _ = capture_bubble.capture_record(sample(), Path(tmp))
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            saved.pop("content_sha256", None)
+            saved.pop("summary_md_sha256", None)
+            path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            capture_bubble.command_validate(type("Args", (), {"root": Path(tmp) / "chats"})())
+
     def test_validation_accepts_captured_record(self):
         with tempfile.TemporaryDirectory() as tmp:
             path, _ = capture_bubble.capture_record(sample(), Path(tmp))
