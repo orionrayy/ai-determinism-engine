@@ -38,3 +38,11 @@ Older bubble folders remain the historical record. Use file search/path lookup i
 - PARTIAL / BLOCKED / UNKNOWN: incomplete states.
 
 The public index is navigation, not a transcript. Detailed content belongs in the private vault. No native-chat auto-capture guarantee is implied.
+
+## Current conversation — GitHub PR backlog and memory v2
+- Conversation: `github-pr-backlog-memory-v2-2026-12-01`
+- Date: 2026-12-01; 2 user bubbles captured.
+- Public summaries: `memory&context/chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/`.
+- Private expanded records: `orionrayy/project-memory-and-database/memory&context/chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/`.
+- Status: VERIFIED after write/read-back.
+- Outcome: 22 stale PRs closed with branches preserved; #219 and #220 merged; seven PRs remain gated.

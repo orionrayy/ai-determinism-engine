@@ -204,5 +204,14 @@
     "merge_commit_219": "4fbb0c2b28a721154d162efac55fbf8d261264e9",
     "production_queue_worker_status": "reference lease hardening merged; production scheduler integration remains blocked under Issue #149",
     "merge_commit_220": "a8debe537969e4f3424a116a233911b4aa237d3d"
+  },
+  "last_memory_capture": {
+    "conversation_id": "github-pr-backlog-memory-v2-2026-12-01",
+    "date": "2026-12-01",
+    "bubble_count": 2,
+    "latest_bubble_id": "bubble-002",
+    "status": "verified_after_public_private_readback",
+    "public_path": "memory&context/chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/",
+    "private_repository": "orionrayy/project-memory-and-database"
   }
 }
