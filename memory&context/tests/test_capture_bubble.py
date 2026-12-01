@@ -1,4 +1,5 @@
 import hashlib
+import os
 import json
 import sys
 import tempfile
@@ -89,6 +90,18 @@ class CaptureBubbleTests(unittest.TestCase):
         record["raw_transcript"] = "do not store"
         with self.assertRaises(ValueError):
             capture_bubble.capture_record(record, Path(tempfile.gettempdir()))
+
+    def test_rejects_symlink_directory_before_writing_outside_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            outside = Path(tmp) / "outside"
+            root.mkdir()
+            outside.mkdir()
+            (root / "chats").mkdir()
+            os.symlink(outside, root / "chats" / "chatgpt-native")
+            with self.assertRaisesRegex(ValueError, "symlink directory component"):
+                capture_bubble.capture_record(sample(), root)
+            self.assertEqual(list(outside.iterdir()), [])
 
     def test_path_traversal_is_rejected(self):
         for value in ("../outside", "..\\\\outside", "folder/child", "folder\\\\child"):
