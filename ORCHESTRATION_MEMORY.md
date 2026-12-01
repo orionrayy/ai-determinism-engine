@@ -130,4 +130,6 @@ Memory-v2 implementation is being developed in branch `feat/github-memory-v2-202
 - add a CI budget gate;
 - maintain an explicit PR disposition register and avoid blind merges.
 
+Backlog cleanup on 2026-12-01 closed 22 superseded/deferred PRs with comments, preserved every head branch, and left nine explicitly gated candidates open: #220, #219, #217, #200, #197, #195, #179, #169, #151. No historical PR was merged by the cleanup.
+
 Before merging memory-v2, require the memory validation workflow and orchestrator tests on the exact PR head, inspect the diff, and verify all changed files by read-back. Do not remove historical PR branches. Closing a superseded PR is a disposition, not deletion of its branch.
