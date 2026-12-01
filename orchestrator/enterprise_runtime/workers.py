@@ -76,10 +76,12 @@ class WorkerRegistry:
 
 
 class LongLivedWorker:
-    """Replaceable stateless worker loop.
+    """Replaceable stateless worker loop with renewable visibility leases.
 
     Workflow truth remains in the queue/control-plane; this class owns only
-    process-local execution counters and task handling.
+    process-local execution counters and task handling. If lease ownership can
+    no longer be proved, the worker discards its late result instead of acking
+    or retrying from a stale claim.
     """
 
     def __init__(self, worker_id: str, queue: TaskQueue,
@@ -88,48 +90,112 @@ class LongLivedWorker:
         self.worker_id = worker_id
         self.queue = queue
         self.execute = execute
-        self.lease_seconds = max(1, min(int(lease_seconds), 3600))
+        # Queue backends currently encode lease expiry as integer epoch seconds.
+        # A 3-second floor leaves room for heartbeat renewal across second boundaries.
+        self.lease_seconds = max(3, min(int(lease_seconds), 3600))
         self.running = False
 
     def run_once(self) -> bool:
         claim = self.queue.claim(self.worker_id, lease_seconds=self.lease_seconds)
         if claim is None:
             return False
+
+        stop_renewal = threading.Event()
+        lease_lost = threading.Event()
+        interval = max(0.25, min(self.lease_seconds / 3.0, 30.0))
+
+        def renew_until_stopped() -> None:
+            while not stop_renewal.wait(interval):
+                try:
+                    renewed = self.queue.renew(
+                        claim,
+                        lease_seconds=self.lease_seconds,
+                    )
+                except Exception:
+                    # A renewal transport error makes ownership uncertain.
+                    # Do not accept a late result or replay from this worker.
+                    renewed = False
+                if not renewed:
+                    lease_lost.set()
+                    return
+
+        renewal_thread = threading.Thread(
+            target=renew_until_stopped,
+            name=f"lease-renewal-{self.worker_id}",
+            daemon=True,
+        )
+        try:
+            renewal_thread.start()
+        except RuntimeError:
+            self.queue.nack(
+                claim,
+                "lease_renewal_thread_unavailable",
+                dead_letter=True,
+            )
+            return True
+
+        result: TaskResultEnvelope | None = None
+        failure: Exception | None = None
         try:
             result = self.execute(claim.payload, claim)
-            if (
-                result.task_id != claim.task_id
-                or result.tenant_id != claim.tenant_id
-                or result.workflow_id != str(claim.payload.get("workflow_id", result.workflow_id))
-                or int(result.attempt) != int(claim.attempt)
-                or result.worker_id != claim.worker_id
-            ):
-                self.queue.nack(claim, "result_identity_mismatch", dead_letter=True)
-                return True
-            if result.outcome == "completed" and result.retry_class == "none":
-                # A lost acknowledgement must not be turned into a blind retry:
-                # an external effect may already have committed.
-                self.queue.ack(claim)
-            elif result.outcome == "failed" and result.retry_class in {"safe","reconcile"}:
-                self.queue.nack(claim, result.error_code or "task_failed")
-            else:
-                # Unknown, cancelled, blocked, or semantically inconsistent
-                # results are quarantined instead of being replayed.
-                self.queue.nack(
-                    claim,
-                    result.error_code or "task_result_not_retryable",
-                    dead_letter=True,
-                )
         except Exception as exc:
+            failure = exc
+        finally:
+            stop_renewal.set()
+            renewal_thread.join(timeout=max(1.0, interval + 0.25))
+            if renewal_thread.is_alive():
+                # The in-flight renewal did not settle before acknowledgement.
+                # Fail closed rather than risk committing a stale claim.
+                lease_lost.set()
+
+        if lease_lost.is_set():
+            return True
+
+        if failure is not None:
             # An unclassified exception may have happened after an external
             # effect started. Retry only when the adapter explicitly marks the
             # exception safe or reconciliation-backed.
-            retry_class = str(getattr(exc, "retry_class", "blocked")).strip().lower()
+            retry_class = str(getattr(failure, "retry_class", "blocked")).strip().lower()
             retryable = retry_class in {"safe", "reconcile"}
             self.queue.nack(
                 claim,
-                str(exc),
+                str(failure),
                 dead_letter=not retryable,
+            )
+            return True
+
+        if result is None:
+            self.queue.nack(
+                claim,
+                "worker_returned_no_result",
+                dead_letter=True,
+            )
+            return True
+
+        if (
+            result.task_id != claim.task_id
+            or result.tenant_id != claim.tenant_id
+            or result.workflow_id != str(claim.payload.get("workflow_id", result.workflow_id))
+            or int(result.attempt) != int(claim.attempt)
+            or result.worker_id != claim.worker_id
+        ):
+            self.queue.nack(claim, "result_identity_mismatch", dead_letter=True)
+            return True
+
+        if result.outcome == "completed" and result.retry_class == "none":
+            # A lost acknowledgement must not be turned into a blind retry:
+            # an external effect may already have committed. The queue also
+            # rejects this acknowledgement when the visibility lease expired.
+            self.queue.ack(claim)
+        elif result.outcome == "failed" and result.retry_class in {"safe", "reconcile"}:
+            self.queue.nack(claim, result.error_code or "task_failed")
+        else:
+            # Unknown, cancelled, blocked, or semantically inconsistent results
+            # are quarantined instead of being replayed.
+            self.queue.nack(
+                claim,
+                result.error_code or "task_result_not_retryable",
+                dead_letter=True,
             )
         return True
 

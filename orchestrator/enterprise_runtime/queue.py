@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import json
 import sqlite3
 import time
+import threading
 import uuid
 from typing import Any, Callable, Protocol, runtime_checkable
 
@@ -33,6 +34,7 @@ class TaskQueue(Protocol):
                 max_attempts: int = 8) -> bool: ...
     def claim(self, worker_id: str, *, lease_seconds: int = 120,
               partition: str | None = None) -> QueueClaimRecord | None: ...
+    def renew(self, claim: QueueClaimRecord, *, lease_seconds: int = 120) -> bool: ...
     def ack(self, claim: QueueClaimRecord) -> bool: ...
     def nack(self, claim: QueueClaimRecord, error: str, *,
              retry_at: int | None = None, dead_letter: bool = False) -> str: ...
@@ -45,6 +47,7 @@ class SQLiteTaskQueue:
         self.db = sqlite3.connect(database, timeout=30, isolation_level=None,
                                   check_same_thread=False)
         self.db.row_factory = sqlite3.Row
+        self._lock = threading.RLock()
         self._init()
 
     def _init(self) -> None:
@@ -76,7 +79,8 @@ class SQLiteTaskQueue:
         """)
 
     def close(self) -> None:
-        self.db.close()
+        with self._lock:
+            self.db.close()
 
     def enqueue(self, task_id: str, tenant_id: str, payload: dict[str, Any], *,
                 dedupe_key: str, available_at: int | None = None,
@@ -85,135 +89,156 @@ class SQLiteTaskQueue:
         now = int(time.time())
         payload_json = json.dumps(payload, sort_keys=True, separators=(",", ":"))
         attempts_limit = max(1, int(max_attempts))
-        try:
-            self.db.execute(
-                """INSERT INTO tasks(task_id,tenant_id,payload_json,dedupe_key,status,
-                   attempt,max_attempts,available_at,priority,partition,created_at,updated_at)
-                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-                (task_id, tenant_id, payload_json, dedupe_key, "queued", 0, attempts_limit,
-                 now if available_at is None else int(available_at), int(priority), partition,
-                 now, now),
-            )
-            return True
-        except sqlite3.IntegrityError as exc:
-            detail = str(exc)
-            if "dedupe_key" not in detail and "tasks.task_id" not in detail:
-                raise
-            rows = self.db.execute(
-                """SELECT task_id,tenant_id,payload_json,dedupe_key,max_attempts,
-                          priority,partition,available_at
-                   FROM tasks WHERE dedupe_key=? OR task_id=?""",
-                (dedupe_key, task_id),
-            ).fetchall()
-            if len(rows) == 1:
-                row = rows[0]
-                same_semantics = (
-                    str(row["tenant_id"]) == str(tenant_id)
-                    and str(row["payload_json"]) == payload_json
-                    and str(row["dedupe_key"]) == str(dedupe_key)
+        with self._lock:
+            try:
+                self.db.execute(
+                    """INSERT INTO tasks(task_id,tenant_id,payload_json,dedupe_key,status,
+                       attempt,max_attempts,available_at,priority,partition,created_at,updated_at)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (task_id, tenant_id, payload_json, dedupe_key, "queued", 0, attempts_limit,
+                     now if available_at is None else int(available_at), int(priority), partition,
+                     now, now),
                 )
-                # The semantic identity is tenant + canonical payload + dedupe
-                # key. task_id may be regenerated for an identical retry.
-                # Scheduling metadata (attempt budget, priority, partition and
-                # availability) is first-writer-wins and is never mutated by a
-                # duplicate enqueue, preserving the existing queue contract.
-                if same_semantics:
-                    return False
-            raise QueueIdentityConflict(
-                "task_id or dedupe_key is already bound to a different semantic request"
-            ) from exc
+                return True
+            except sqlite3.IntegrityError as exc:
+                detail = str(exc)
+                if "dedupe_key" not in detail and "tasks.task_id" not in detail:
+                    raise
+                rows = self.db.execute(
+                    """SELECT task_id,tenant_id,payload_json,dedupe_key,max_attempts,
+                              priority,partition,available_at
+                       FROM tasks WHERE dedupe_key=? OR task_id=?""",
+                    (dedupe_key, task_id),
+                ).fetchall()
+                if len(rows) == 1:
+                    row = rows[0]
+                    same_semantics = (
+                        str(row["tenant_id"]) == str(tenant_id)
+                        and str(row["payload_json"]) == payload_json
+                        and str(row["dedupe_key"]) == str(dedupe_key)
+                    )
+                    # Semantic identity is tenant + canonical payload + dedupe key.
+                    # Scheduling metadata remains first-writer-wins on replay.
+                    if same_semantics:
+                        return False
+                raise QueueIdentityConflict(
+                    "task_id or dedupe_key is already bound to a different semantic request"
+                ) from exc
 
     def reclaim_expired(self, *, now: int | None = None) -> int:
         now = int(time.time() if now is None else now)
-        cur = self.db.execute(
-            """UPDATE tasks SET
-                   status=CASE WHEN attempt >= max_attempts THEN 'dead' ELSE 'queued' END,
-                   worker_id=NULL,claim_id=NULL,lease_expires_at=NULL,
-                   available_at=?,last_error=CASE
-                     WHEN attempt >= max_attempts THEN 'lease_expired_max_attempts'
-                     ELSE last_error END,
-                   updated_at=?
-               WHERE status='processing' AND lease_expires_at IS NOT NULL
-                 AND lease_expires_at <= ?""",
-            (now, now, now),
-        )
-        return cur.rowcount
+        with self._lock:
+            cur = self.db.execute(
+                """UPDATE tasks SET
+                       status=CASE WHEN attempt >= max_attempts THEN 'dead' ELSE 'queued' END,
+                       worker_id=NULL,claim_id=NULL,lease_expires_at=NULL,
+                       available_at=?,last_error=CASE
+                         WHEN attempt >= max_attempts THEN 'lease_expired_max_attempts'
+                         ELSE last_error END,
+                       updated_at=?
+                   WHERE status='processing' AND lease_expires_at IS NOT NULL
+                     AND lease_expires_at <= ?""",
+                (now, now, now),
+            )
+            return cur.rowcount
 
     def claim(self, worker_id: str, *, lease_seconds: int = 120,
               partition: str | None = None) -> QueueClaimRecord | None:
         now = int(time.time())
         lease_seconds = max(1, min(int(lease_seconds), 3600))
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            self.reclaim_expired(now=now)
-            where = ["status='queued'", "available_at<=?"]
-            args: list[Any] = [now]
-            if partition is not None:
-                where.append("partition=?")
-                args.append(partition)
-            row = self.db.execute(
-                f"""SELECT * FROM tasks WHERE {' AND '.join(where)}
-                    ORDER BY priority DESC, created_at ASC LIMIT 1""", args
-            ).fetchone()
-            if row is None:
+        with self._lock:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                self.reclaim_expired(now=now)
+                where = ["status='queued'", "available_at<=?"]
+                args: list[Any] = [now]
+                if partition is not None:
+                    where.append("partition=?")
+                    args.append(partition)
+                row = self.db.execute(
+                    f"""SELECT * FROM tasks WHERE {' AND '.join(where)}
+                        ORDER BY priority DESC, created_at ASC LIMIT 1""", args
+                ).fetchone()
+                if row is None:
+                    self.db.execute("COMMIT")
+                    return None
+                claim_id = str(uuid.uuid4())
+                attempt = int(row["attempt"]) + 1
+                expires = now + lease_seconds
+                cur = self.db.execute(
+                    """UPDATE tasks SET status='processing',attempt=?,worker_id=?,
+                       claim_id=?,lease_expires_at=?,updated_at=?
+                       WHERE task_id=? AND status='queued'""",
+                    (attempt, worker_id, claim_id, expires, now, row["task_id"]),
+                )
+                if cur.rowcount != 1:
+                    self.db.execute("ROLLBACK")
+                    return None
                 self.db.execute("COMMIT")
-                return None
-            claim_id = str(uuid.uuid4())
-            attempt = int(row["attempt"]) + 1
-            expires = now + lease_seconds
-            cur = self.db.execute(
-                """UPDATE tasks SET status='processing',attempt=?,worker_id=?,
-                   claim_id=?,lease_expires_at=?,updated_at=?
-                   WHERE task_id=? AND status='queued'""",
-                (attempt, worker_id, claim_id, expires, now, row["task_id"]),
-            )
-            if cur.rowcount != 1:
+                return QueueClaimRecord(
+                    task_id=str(row["task_id"]), tenant_id=str(row["tenant_id"]),
+                    payload=json.loads(row["payload_json"]), worker_id=worker_id,
+                    claim_id=claim_id, attempt=attempt, lease_expires_at=expires,
+                    priority=int(row["priority"]), partition=str(row["partition"]),
+                )
+            except Exception:
                 self.db.execute("ROLLBACK")
-                return None
-            self.db.execute("COMMIT")
-            return QueueClaimRecord(
-                task_id=str(row["task_id"]), tenant_id=str(row["tenant_id"]),
-                payload=json.loads(row["payload_json"]), worker_id=worker_id,
-                claim_id=claim_id, attempt=attempt, lease_expires_at=expires,
-                priority=int(row["priority"]), partition=str(row["partition"]),
+                raise
+
+    def renew(self, claim: QueueClaimRecord, *, lease_seconds: int = 120) -> bool:
+        """Extend an active claim; an expired or replaced owner cannot revive it."""
+        now = int(time.time())
+        lease_seconds = max(1, min(int(lease_seconds), 3600))
+        expires = now + lease_seconds
+        with self._lock:
+            cur = self.db.execute(
+                """UPDATE tasks SET lease_expires_at=MAX(lease_expires_at, ?), updated_at=?
+                   WHERE task_id=? AND status='processing' AND worker_id=? AND claim_id=?
+                     AND lease_expires_at IS NOT NULL AND lease_expires_at > ?""",
+                (expires, now, claim.task_id, claim.worker_id, claim.claim_id, now),
             )
-        except Exception:
-            self.db.execute("ROLLBACK")
-            raise
+            return cur.rowcount == 1
 
     def ack(self, claim: QueueClaimRecord) -> bool:
         now = int(time.time())
-        cur = self.db.execute(
-            """UPDATE tasks SET status='completed',worker_id=NULL,claim_id=NULL,
-                   updated_at=?,lease_expires_at=NULL
-               WHERE task_id=? AND status='processing' AND worker_id=? AND claim_id=?""",
-            (now, claim.task_id, claim.worker_id, claim.claim_id),
-        )
-        return cur.rowcount == 1
+        with self._lock:
+            cur = self.db.execute(
+                """UPDATE tasks SET status='completed',worker_id=NULL,claim_id=NULL,
+                       updated_at=?,lease_expires_at=NULL
+                   WHERE task_id=? AND status='processing' AND worker_id=? AND claim_id=?
+                     AND lease_expires_at IS NOT NULL AND lease_expires_at > ?""",
+                (now, claim.task_id, claim.worker_id, claim.claim_id, now),
+            )
+            return cur.rowcount == 1
 
     def nack(self, claim: QueueClaimRecord, error: str, *,
              retry_at: int | None = None, dead_letter: bool = False) -> str:
         now = int(time.time())
-        row = self.db.execute(
-            "SELECT attempt,max_attempts FROM tasks WHERE task_id=? AND status='processing' "
-            "AND worker_id=? AND claim_id=?",
-            (claim.task_id, claim.worker_id, claim.claim_id),
-        ).fetchone()
-        if row is None:
-            return "stale"
-        status = "dead" if dead_letter or int(row["attempt"]) >= int(row["max_attempts"]) else "queued"
-        available = now if retry_at is None else int(retry_at)
-        cur = self.db.execute(
-            """UPDATE tasks SET status=?,worker_id=NULL,claim_id=NULL,lease_expires_at=NULL,
-               available_at=?,last_error=?,updated_at=?
-               WHERE task_id=? AND status='processing' AND worker_id=? AND claim_id=?""",
-            (status, available, str(error)[:2048], now, claim.task_id, claim.worker_id, claim.claim_id),
-        )
-        return status if cur.rowcount == 1 else "stale"
+        with self._lock:
+            row = self.db.execute(
+                "SELECT attempt,max_attempts FROM tasks WHERE task_id=? AND status='processing' "
+                "AND worker_id=? AND claim_id=? AND lease_expires_at IS NOT NULL "
+                "AND lease_expires_at > ?",
+                (claim.task_id, claim.worker_id, claim.claim_id, now),
+            ).fetchone()
+            if row is None:
+                return "stale"
+            status = "dead" if dead_letter or int(row["attempt"]) >= int(row["max_attempts"]) else "queued"
+            committed_at = int(time.time())
+            cur = self.db.execute(
+                """UPDATE tasks SET status=?,worker_id=NULL,claim_id=NULL,lease_expires_at=NULL,
+                   available_at=?,last_error=?,updated_at=?
+                   WHERE task_id=? AND status='processing' AND worker_id=? AND claim_id=?
+                     AND lease_expires_at IS NOT NULL AND lease_expires_at > ?""",
+                (status, committed_at if retry_at is None else int(retry_at), str(error)[:2048],
+                 committed_at, claim.task_id, claim.worker_id, claim.claim_id, committed_at),
+            )
+            return status if cur.rowcount == 1 else "stale"
 
     def status(self, task_id: str) -> str | None:
-        row = self.db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
-        return None if row is None else str(row["status"])
+        with self._lock:
+            row = self.db.execute("SELECT status FROM tasks WHERE task_id=?", (task_id,)).fetchone()
+            return None if row is None else str(row["status"])
 
     def depth(self, tenant_id: str | None = None) -> int:
         query = "SELECT COUNT(*) AS n FROM tasks WHERE status='queued'"
@@ -221,8 +246,9 @@ class SQLiteTaskQueue:
         if tenant_id is not None:
             query += " AND tenant_id=?"
             args = (tenant_id,)
-        row = self.db.execute(query, args).fetchone()
-        return int(row["n"])
+        with self._lock:
+            row = self.db.execute(query, args).fetchone()
+            return int(row["n"])
 
 
 class PostgresTaskQueue:
@@ -308,7 +334,27 @@ class PostgresTaskQueue:
         finally:
             conn.close()
 
+    def renew(self, claim: QueueClaimRecord, *, lease_seconds: int = 120) -> bool:
+        """Extend an active PostgreSQL claim; expired owners cannot revive it."""
+        now = int(time.time())
+        lease_seconds = max(1, min(int(lease_seconds), 3600))
+        conn = self.connection_factory()
+        try:
+            cur = conn.cursor()
+            cur.execute(
+                """UPDATE orchestrator_tasks
+                   SET lease_expires_at=GREATEST(lease_expires_at,%s),updated_at=%s
+                   WHERE task_id=%s AND status='processing'
+                     AND worker_id=%s AND claim_id=%s AND lease_expires_at>%s""",
+                (now + lease_seconds, now, claim.task_id, claim.worker_id, claim.claim_id, now),
+            )
+            conn.commit()
+            return cur.rowcount == 1
+        finally:
+            conn.close()
+
     def ack(self, claim: QueueClaimRecord) -> bool:
+        now = int(time.time())
         conn = self.connection_factory()
         try:
             cur = conn.cursor()
@@ -316,8 +362,8 @@ class PostgresTaskQueue:
                 """UPDATE orchestrator_tasks SET status='completed',worker_id=NULL,
                    claim_id=NULL,lease_expires_at=NULL,updated_at=%s
                    WHERE task_id=%s AND status='processing'
-                   AND worker_id=%s AND claim_id=%s""",
-                (int(time.time()),claim.task_id,claim.worker_id,claim.claim_id))
+                     AND worker_id=%s AND claim_id=%s AND lease_expires_at>%s""",
+                (now, claim.task_id, claim.worker_id, claim.claim_id, now))
             conn.commit()
             return cur.rowcount == 1
         finally:
@@ -332,22 +378,24 @@ class PostgresTaskQueue:
             cur.execute(
                 """SELECT attempt,max_attempts FROM orchestrator_tasks
                    WHERE task_id=%s AND status='processing' AND worker_id=%s AND claim_id=%s
-                   FOR UPDATE""", (claim.task_id,claim.worker_id,claim.claim_id))
+                     AND lease_expires_at>%s
+                   FOR UPDATE""", (claim.task_id, claim.worker_id, claim.claim_id, now))
             row = cur.fetchone()
             if row is None:
                 conn.commit()
                 return "stale"
             status = "dead" if dead_letter or int(row[0]) >= int(row[1]) else "queued"
+            committed_at = int(time.time())
             cur.execute(
                 """UPDATE orchestrator_tasks SET status=%s,worker_id=NULL,claim_id=NULL,
                    lease_expires_at=NULL,available_at=%s,last_error=%s,updated_at=%s
                    WHERE task_id=%s AND status='processing'
-                     AND worker_id=%s AND claim_id=%s""",
-                (status, now if retry_at is None else int(retry_at), str(error)[:2048],
-                 now, claim.task_id, claim.worker_id, claim.claim_id),
+                     AND worker_id=%s AND claim_id=%s AND lease_expires_at>%s""",
+                (status, committed_at if retry_at is None else int(retry_at), str(error)[:2048],
+                 committed_at, claim.task_id, claim.worker_id, claim.claim_id, committed_at),
             )
             conn.commit()
-            return status
+            return status if cur.rowcount == 1 else "stale"
         finally:
             conn.close()
 

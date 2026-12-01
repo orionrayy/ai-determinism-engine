@@ -1,6 +1,7 @@
 import hashlib
 import json
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -125,6 +126,32 @@ class QueueTests(unittest.TestCase):
             finally:
                 q.close()
 
+    def test_renewal_extends_active_lease_and_expired_owner_is_stale(self):
+        q = SQLiteTaskQueue()
+        try:
+            q.enqueue("renew-me", "tenant", {"workflow_id": "wf"}, dedupe_key="renew-me")
+            claim = q.claim("worker-a", lease_seconds=3)
+            self.assertIsNotNone(claim)
+            time.sleep(1.1)
+            self.assertTrue(q.renew(claim, lease_seconds=3))
+            # The original expiry watermark must no longer reclaim this claim.
+            self.assertEqual(q.reclaim_expired(now=claim.lease_expires_at), 0)
+            self.assertTrue(q.ack(claim))
+
+            q.enqueue("expired", "tenant", {"workflow_id": "wf"}, dedupe_key="expired", max_attempts=3)
+            expired = q.claim("worker-a", lease_seconds=1)
+            self.assertIsNotNone(expired)
+            time.sleep(1.1)
+            self.assertFalse(q.renew(expired, lease_seconds=3))
+            self.assertFalse(q.ack(expired))
+            self.assertEqual(q.nack(expired, "late failure"), "stale")
+            replacement = q.claim("worker-b", lease_seconds=3)
+            self.assertIsNotNone(replacement)
+            self.assertEqual(replacement.task_id, "expired")
+            self.assertEqual(replacement.attempt, 2)
+        finally:
+            q.close()
+
     def test_partition_filtering(self):
         q = SQLiteTaskQueue()
         try:
@@ -206,6 +233,76 @@ class WorkerTests(unittest.TestCase):
             registry.heartbeat(
                 WorkerHeartbeat("w1", "pool", ("analyze",), 0, 2, 50), now=100
             )
+
+    def test_long_running_worker_renews_lease_before_another_worker_can_claim(self):
+        q = SQLiteTaskQueue()
+        started = threading.Event()
+        release = threading.Event()
+        try:
+            q.enqueue("long-task", "tenant", {"workflow_id": "wf"}, dedupe_key="long-task")
+            def execute(payload, claim):
+                started.set()
+                release.wait(timeout=8)
+                return TaskResultEnvelope(
+                    "1.0", claim.task_id, "wf", claim.tenant_id, claim.attempt,
+                    "completed", "none", {}, {"trace_id": "t", "span_id": "s"},
+                    worker_id=claim.worker_id,
+                )
+
+            worker = LongLivedWorker("long-worker", q, execute, lease_seconds=3)
+            running = threading.Thread(target=worker.run_once, daemon=True)
+            running.start()
+            self.assertTrue(started.wait(timeout=3))
+            # The task runs beyond its original three-second lease.
+            time.sleep(3.2)
+            competing_claim = q.claim("competing-worker", lease_seconds=3)
+            self.assertIsNone(competing_claim)
+            release.set()
+            running.join(timeout=5)
+            self.assertFalse(running.is_alive())
+            self.assertEqual(q.status("long-task"), "completed")
+        finally:
+            release.set()
+            if "running" in locals() and running.is_alive():
+                running.join(timeout=5)
+            q.close()
+
+    def test_worker_discards_result_when_lease_renewal_fails(self):
+        class RenewalUnavailableQueue(SQLiteTaskQueue):
+            def renew(self, claim, *, lease_seconds=120):
+                return False
+
+        q = RenewalUnavailableQueue()
+        started = threading.Event()
+        release = threading.Event()
+        try:
+            q.enqueue("uncertain-task", "tenant", {"workflow_id": "wf"},
+                      dedupe_key="uncertain-task", max_attempts=2)
+            def execute(payload, claim):
+                started.set()
+                release.wait(timeout=5)
+                return TaskResultEnvelope(
+                    "1.0", claim.task_id, "wf", claim.tenant_id, claim.attempt,
+                    "completed", "none", {}, {"trace_id": "t", "span_id": "s"},
+                    worker_id=claim.worker_id,
+                )
+
+            worker = LongLivedWorker("uncertain-worker", q, execute, lease_seconds=3)
+            running = threading.Thread(target=worker.run_once, daemon=True)
+            running.start()
+            self.assertTrue(started.wait(timeout=3))
+            time.sleep(1.2)
+            release.set()
+            running.join(timeout=5)
+            self.assertFalse(running.is_alive())
+            # A late success is ignored; the task stays owned by the lease
+            # recovery path instead of being acked or blindly retried.
+            self.assertEqual(q.status("uncertain-task"), "processing")
+            self.assertEqual(q.reclaim_expired(now=int(time.time()) + 5), 1)
+            self.assertEqual(q.status("uncertain-task"), "queued")
+        finally:
+            release.set()
+            q.close()
 
     def test_worker_rejects_result_attempt_mismatch(self):
         q = SQLiteTaskQueue()
