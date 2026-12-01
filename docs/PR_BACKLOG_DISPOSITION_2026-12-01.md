@@ -2,7 +2,7 @@
 
 Repository: `orionrayy/ai-determinism-engine`
 Snapshot main: `da4c976267e6bd20764e22f6848f70435f90b913`
-Initial open PR count: 30. As of this update, 22 superseded/deferred PRs are closed with disposition comments and their source branches remain intact. PR #219 was separately merged as reference-only queue/worker hardening; production dispatch remains blocked under Issue #149. Eight PRs remain open. No superseded PR was merged by the cleanup.
+Initial open PR count: 30. As of this update, 22 superseded/deferred PRs are closed with disposition comments and their source branches remain intact. PR #219 was separately merged as reference-only queue/worker hardening; production dispatch remains blocked under Issue #149. Seven PRs remain open. No superseded PR was merged by the cleanup.
 
 ## Active candidates / keep open with explicit gates
 
@@ -42,11 +42,12 @@ The following 22 PRs were closed unmerged. No source branch was deleted:
 | #169 | Draft opportunity radar | Hosted tests and ranking review |
 | #151 | Draft architecture/runtime contracts | Compare with current enterprise runtime and load/failure acceptance |
 
-## Merged reference-only work — production gate remains open
+## Merged work — post-merge gates
 
 | PR | Merge commit | Scope | Remaining gate |
 |---:|---|---|---|
 | #219 | `4fbb0c2b28a721154d162efac55fbf8d261264e9` | Lease renewal, stale-claim fencing and late-result discard in the reusable reference queue/worker | Issue #149: production scheduler, live PostgreSQL and remote broker acceptance |
+| #220 | `a8debe537969e4f3424a116a233911b4aa237d3d` | Memory v2 compaction, deterministic JSON/Markdown pairing, legacy compatibility, symlink protection and size-budget CI | Keep current L0 budgets and compatibility tests green on future changes |
 
 ## Close as superseded / preserve branch
 

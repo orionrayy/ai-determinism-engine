@@ -74,8 +74,19 @@
         "test for symlink capture escape",
         "require Markdown companion for each bubble record"
       ],
-      "latest_head_after_main_sync": "7390e1277adbab87bd058e46d646e80fe700a718",
-      "latest_exact_head_ci_status": "queued"
+      "latest_head_after_main_sync": "a8debe537969e4f3424a116a233911b4aa237d3d",
+      "latest_exact_head_ci_status": "queued",
+      "status": "MERGED_MAIN",
+      "post_merge_verified_files": [
+        "ORCHESTRATION_MEMORY.md",
+        "memory&context/latest-context.json",
+        "memory&context/INDEX.md",
+        "memory&context/README.md",
+        "memory&context/tools/capture_bubble.py",
+        "memory&context/tools/check_memory_budgets.py",
+        "memory&context/tests/test_capture_bubble.py",
+        "docs/PR_BACKLOG_DISPOSITION_2026-12-01.md"
+      ]
     }
   },
   "current_focus": {
@@ -87,7 +98,9 @@
       "Issue #149: enterprise runtime acceptance",
       "Schedule canary: repair workflow metadata HTTP 404 and verify fresh schedule event",
       "Memory v2: exact-head CI and read-back before merge"
-    ]
+    ],
+    "memory_v2_status": "MERGED_MAIN",
+    "memory_v2_merge_commit": "a8debe537969e4f3424a116a233911b4aa237d3d"
   },
   "active_pull_requests": {
     "151": "ENTERPRISE_RUNTIME_CONTRACTS_DRAFT_REVIEW",
@@ -96,8 +109,7 @@
     "195": "HISTORICAL_ECONOMIC_AUDIT_REBASE_AND_DOC_REVIEW",
     "197": "READ_ONLY_RESEARCH_DRAFT_LIVE_DATA_VALIDATION_AND_REBASE_OPEN",
     "200": "DRAFT_HIGH_RISK_OSINT_SECURITY_REVIEW_AND_CONFLICT",
-    "217": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY",
-    "220": "DRAFT_MEMORY_V2_EXACT_HEAD_CI_PENDING_AFTER_MERGE_SYNC"
+    "217": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY"
   },
   "verified_recent_execution": {
     "ai_orchestrator": {
@@ -149,8 +161,8 @@
     "snapshot_at": "2026-12-01",
     "initial_open_count": 30,
     "closed_unmerged_preserving_branches": 22,
-    "currently_open_count": 8,
-    "merged_by_this_cleanup": 0,
+    "currently_open_count": 7,
+    "merged_by_this_cleanup": 2,
     "closed_prs": [
       199,
       176,
@@ -176,8 +188,6 @@
       163
     ],
     "active_prs": [
-      220,
-      219,
       217,
       200,
       197,
@@ -188,9 +198,11 @@
     ],
     "closure_policy": "Each superseded closure includes a PR comment; no head branch was deleted and no PR was force-merged.",
     "merged_since_cleanup": [
-      219
+      219,
+      220
     ],
     "merge_commit_219": "4fbb0c2b28a721154d162efac55fbf8d261264e9",
-    "production_queue_worker_status": "reference lease hardening merged; production scheduler integration remains blocked under Issue #149"
+    "production_queue_worker_status": "reference lease hardening merged; production scheduler integration remains blocked under Issue #149",
+    "merge_commit_220": "a8debe537969e4f3424a116a233911b4aa237d3d"
   }
 }
