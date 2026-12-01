@@ -39,7 +39,9 @@ def main() -> int:
             count += 1
             check(record, RECORD_JSON_LIMIT)
             markdown = record.with_suffix(".md")
-            if markdown.exists():
+            if not markdown.is_file():
+                failures.append({"path": str(markdown.relative_to(ROOT)), "reason": "missing_markdown_companion"})
+            else:
                 check(markdown, RECORD_MD_LIMIT)
 
     result = {"valid": not failures, "bubble_records": count, "measurements": measurements, "failures": failures}
