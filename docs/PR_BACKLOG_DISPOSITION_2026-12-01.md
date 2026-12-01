@@ -2,7 +2,7 @@
 
 Repository: `orionrayy/ai-determinism-engine`
 Snapshot main: `da4c976267e6bd20764e22f6848f70435f90b913`
-Initial open PR count: 30. No PR is merged solely because its checks once passed; exact-head and current-base evidence are required.
+Initial open PR count: 30. As of this update, 22 superseded/deferred PRs are closed with disposition comments and their source branches remain intact. Nine PRs are open (including new memory-v2 PR #220). No historical PR was merged by this cleanup.
 
 ## Active candidates / keep open with explicit gates
 
@@ -17,6 +17,30 @@ Initial open PR count: 30. No PR is merged solely because its checks once passed
 | #169 | KEEP DRAFT — test gate | Free-first opportunity radar tests have not been hosted-validated; issue relevance and result ranking still require review. |
 | #151 | KEEP DRAFT — architecture review | Portable runtime contracts/capacity model are not in main; compare with current enterprise_runtime before any transplant. |
 | #163 | DEFER / CLOSE after documentation | Cloudflare watchdog has no verified repository/resource mapping. The observed canary defect is a GitHub Actions metadata HTTP 404, not proof of a missing Cloudflare worker. |
+
+## Closed with disposition comments — branch history preserved
+
+The following 22 PRs were closed unmerged. No source branch was deleted:
+- Android/local-only Playwright foundation: #199.
+- Initial SOL Sentinel scaffold: #176.
+- Stacked Aurum/Serevex research experiments: #174, #173, #172, #171, #170, #168, #167, #166, #165, #164.
+- Duplicate enterprise architecture RFCs: #150, #148.
+- Superseded core orchestration stacks: #141, #138, #136, #135, #134, #127, #126.
+- Cloudflare schedule watchdog: #163 (resource mapping is not verified; the current observed canary failure is in GitHub Actions metadata lookup).
+
+## Remaining open candidates — nine total
+
+| PR | Status | Next gate |
+|---:|---|---|
+| #220 | Draft; exact-head Memory Context Validation + Orchestrator Tests passed at head 57ecd3d | Re-run after latest hardening commits, verify all read-backs, then merge |
+| #219 | Draft; CI-green reference worker | Production scheduler/queue integration and remote PostgreSQL/broker acceptance |
+| #217 | Draft; CI-green encrypted-state candidate | Owner-managed Actions secret + hosted ciphertext-only canary |
+| #200 | Draft; high-risk optional OSINT | Security review, rebase/conflict resolution and exact-head checks |
+| #197 | Draft; read-only financial research | Rebase and validate current exchange metadata; keep NO_TRADE |
+| #195 | Draft historical economic audit | Rebase/doc-only review; do not treat old snapshot as current state |
+| #179 | Open; Hallmark corpus | Increase eligible corpus and add blind human/output benchmark evidence |
+| #169 | Draft opportunity radar | Hosted tests and ranking review |
+| #151 | Draft architecture/runtime contracts | Compare with current enterprise runtime and load/failure acceptance |
 
 ## Close as superseded / preserve branch
 
