@@ -26,11 +26,13 @@
     },
     "conversation_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "maxLength": 100
     },
     "bubble_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "maxLength": 100
     },
     "date": {
       "type": "string",
@@ -55,53 +57,73 @@
     },
     "intent_summary": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "maxLength": 8000
     },
     "user_message_summary": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "maxLength": 8000
     },
     "assistant_digest": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 8000
     },
     "decisions": {
       "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "string"
+        "type": "string",
+        "maxLength": 8000
       }
     },
     "constraints": {
       "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "string"
+        "type": "string",
+        "maxLength": 8000
       }
     },
     "tasks": {
       "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "string"
+        "type": "string",
+        "maxLength": 8000
       }
     },
     "evidence": {
       "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "string"
+        "type": "string",
+        "maxLength": 8000
       }
     },
     "projects": {
       "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "string"
+        "type": "string",
+        "maxLength": 8000
       }
     },
     "private_vault_ref": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 8000
     },
     "source_refs": {
       "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "string"
+        "type": "string",
+        "maxLength": 8000
       }
+    },
+    "summary_md_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     },
     "content_sha256": {
       "type": "string",
