@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 import tempfile
@@ -26,27 +27,29 @@ def sample():
         "evidence": [],
         "projects": ["ai-determinism-engine"],
         "private_vault_ref": "private-vault://test/bubble-001",
-        "source_refs": []
+        "source_refs": [],
     }
 
 
 class CaptureBubbleTests(unittest.TestCase):
-    def test_creates_one_folder_and_redacts_secret(self):
+    def test_creates_json_and_markdown_and_redacts_secret(self):
         with tempfile.TemporaryDirectory() as tmp:
             record = sample()
-            record["user_message_summary"] = "sample token=ghp_abcdefghijklmnopqrstuvwxyz1234567890"
+            record["user_message_summary"] = "token=ghp_abcdefghijklmnopqrstuvwxyz1234567890"
             path, status = capture_bubble.capture_record(record, Path(tmp))
             self.assertEqual(status, "created")
             saved = json.loads(path.read_text(encoding="utf-8"))
+            markdown_path = path.with_suffix(".md")
+            self.assertTrue(markdown_path.is_file())
             self.assertIn("[REDACTED_GITHUB_TOKEN]", saved["user_message_summary"])
+            self.assertEqual(saved["summary_md_sha256"], hashlib.sha256(markdown_path.read_bytes()).hexdigest())
             self.assertEqual(path.name, "summary.json")
-            self.assertTrue(path.parent.name == "bubble-001")
+            self.assertEqual(path.parent.name, "bubble-001")
 
     def test_identical_retry_is_noop(self):
         with tempfile.TemporaryDirectory() as tmp:
-            record = sample()
-            path1, status1 = capture_bubble.capture_record(record, Path(tmp))
-            path2, status2 = capture_bubble.capture_record(record, Path(tmp))
+            path1, status1 = capture_bubble.capture_record(sample(), Path(tmp))
+            path2, status2 = capture_bubble.capture_record(sample(), Path(tmp))
             self.assertEqual(path1, path2)
             self.assertEqual(status1, "created")
             self.assertEqual(status2, "idempotent-noop")
@@ -60,12 +63,32 @@ class CaptureBubbleTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 capture_bubble.capture_record(changed, root)
 
-    def test_raw_transcript_fields_are_rejected(self):
+    def test_missing_markdown_is_repaired_deterministically(self):
         with tempfile.TemporaryDirectory() as tmp:
-            record = sample()
-            record["raw_transcript"] = "do not store"
-            with self.assertRaises(ValueError):
-                capture_bubble.capture_record(record, Path(tmp))
+            path, _ = capture_bubble.capture_record(sample(), Path(tmp))
+            path.with_suffix(".md").unlink()
+            _, status = capture_bubble.capture_record(sample(), Path(tmp))
+            self.assertEqual(status, "repaired-markdown")
+            self.assertTrue(path.with_suffix(".md").is_file())
+
+    def test_conflicting_markdown_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, _ = capture_bubble.capture_record(sample(), Path(tmp))
+            path.with_suffix(".md").write_text("tampered", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                capture_bubble.capture_record(sample(), Path(tmp))
+
+    def test_nested_raw_transcript_fields_are_rejected(self):
+        record = sample()
+        record["evidence"] = [{"raw_transcript": "do not store"}]
+        with self.assertRaises(ValueError):
+            capture_bubble.capture_record(record, Path(tempfile.gettempdir()))
+
+    def test_raw_transcript_fields_are_rejected(self):
+        record = sample()
+        record["raw_transcript"] = "do not store"
+        with self.assertRaises(ValueError):
+            capture_bubble.capture_record(record, Path(tempfile.gettempdir()))
 
     def test_path_traversal_is_rejected(self):
         for value in ("../outside", "..\\\\outside", "folder/child", "folder\\\\child"):
@@ -73,29 +96,33 @@ class CaptureBubbleTests(unittest.TestCase):
                 capture_bubble.slug(value)
 
     def test_schema_version_is_required(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            record = sample()
-            del record["schema_version"]
-            with self.assertRaises(ValueError):
-                capture_bubble.capture_record(record, Path(tmp))
+        record = sample()
+        del record["schema_version"]
+        with self.assertRaises(ValueError):
+            capture_bubble.capture_record(record, Path(tempfile.gettempdir()))
 
     def test_unknown_status_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            record = sample()
-            record["status"] = "PASS"
-            with self.assertRaises(ValueError):
-                capture_bubble.capture_record(record, Path(tmp))
+        record = sample()
+        record["status"] = "PASS"
+        with self.assertRaises(ValueError):
+            capture_bubble.capture_record(record, Path(tempfile.gettempdir()))
 
     def test_record_digest_is_stable(self):
         record = sample()
         self.assertEqual(capture_bubble.record_digest(record), capture_bubble.record_digest(dict(record)))
 
+    def test_validation_detects_tampered_markdown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, _ = capture_bubble.capture_record(sample(), Path(tmp))
+            path.with_suffix(".md").write_text("# changed", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Markdown digest mismatch"):
+                capture_bubble.command_validate(type("Args", (), {"root": Path(tmp) / "chats"})())
+
     def test_validation_accepts_captured_record(self):
         with tempfile.TemporaryDirectory() as tmp:
             path, _ = capture_bubble.capture_record(sample(), Path(tmp))
             saved = json.loads(path.read_text(encoding="utf-8"))
-            without_digest = {key:value for key,value in saved.items() if key != "content_sha256"}
-            capture_bubble.validate_record(without_digest)
+            capture_bubble.command_validate(type("Args", (), {"root": Path(tmp) / "chats"})())
             self.assertEqual(saved["content_sha256"], capture_bubble.record_digest(saved))
 
 

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Create, validate, and expand sanitized per-bubble memory records.
-
-The agent supplies semantic summaries. This tool validates, redacts, hashes,
-and stores them; it does not infer or invent missing conversation content.
-"""
+"""Create, validate and expand sanitized per-bubble memory records."""
 from __future__ import annotations
 
 import argparse
@@ -18,32 +14,41 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA_VERSION = "1.0"
+MAX_FIELD_CHARS = 8_000
+MAX_ARRAY_ITEMS = 100
+MAX_RECORD_BYTES = 16 * 1024
+MAX_MARKDOWN_BYTES = 16 * 1024
+
 ALLOWED_TOP_LEVEL = {
     "schema_version", "conversation_id", "bubble_id", "date", "source",
     "status", "intent_summary", "user_message_summary", "assistant_digest",
     "decisions", "constraints", "tasks", "evidence", "projects",
-    "private_vault_ref", "source_refs"
+    "private_vault_ref", "source_refs", "summary_md_sha256", "content_sha256",
 }
 REQUIRED = {
     "schema_version", "conversation_id", "bubble_id", "date", "source", "status",
     "intent_summary", "user_message_summary", "assistant_digest", "decisions",
-    "constraints", "tasks", "evidence", "private_vault_ref"
+    "constraints", "tasks", "evidence", "private_vault_ref",
 }
 RAW_FIELD_NAMES = {
     "raw_message", "raw_transcript", "full_prompt", "transcript",
-    "conversation_dump", "entire_chat"
+    "conversation_dump", "entire_chat", "raw_content", "transcript_text",
+    "full_chat", "messages", "chat_export", "conversation_export",
 }
 SECRET_PATTERNS = [
     (re.compile(r"(?i)(api[_ -]?key|access[_ -]?token|refresh[_ -]?token|password|passwd|client[_ -]?secret)\s*[:=]\s*[\"']?[^\s\"',;]+"), r"\1=[REDACTED]"),
     (re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"), "[REDACTED_GITHUB_TOKEN]"),
-    (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"), "[REDACTED_API_KEY]"),
-    (re.compile(r"(?i)\bBearer\s+[^\s,;]+"), "Bearer [REDACTED]"),
+    (re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b"), "[REDACTED_API_KEY]"),
+    (re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b"), "[REDACTED_GOOGLE_KEY]"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[REDACTED_AWS_KEY]"),
-    (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"), "[REDACTED_SLACK_TOKEN]")
+    (re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"), "[REDACTED_SLACK_TOKEN]"),
+    (re.compile(r"\b\d{8,10}:[A-Za-z0-9_-]{35}\b"), "[REDACTED_BOT_TOKEN]"),
+    (re.compile(r"(?i)\bBearer\s+[^\s,;]+"), "Bearer [REDACTED]"),
+    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----.*?-----END [A-Z0-9 ]*PRIVATE KEY-----", re.S), "[REDACTED_PRIVATE_KEY]"),
 ]
 
+
 def slug(value: str) -> str:
-    """Normalize a path component while rejecting traversal syntax."""
     if not isinstance(value, str):
         raise ValueError("path component must be a string")
     raw = value.strip()
@@ -56,11 +61,24 @@ def slug(value: str) -> str:
         raise ValueError("invalid normalized path component")
     return normalized.lower()[:100]
 
+
 def redact_text(value: str) -> str:
     result = value
     for pattern, replacement in SECRET_PATTERNS:
         result = pattern.sub(replacement, result)
     return result
+
+
+def _reject_raw_keys(value: Any) -> None:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if str(key).strip().lower() in RAW_FIELD_NAMES:
+                raise ValueError("raw transcript fields are forbidden")
+            _reject_raw_keys(child)
+    elif isinstance(value, list):
+        for child in value:
+            _reject_raw_keys(child)
+
 
 def sanitize(value: Any) -> Any:
     if isinstance(value, str):
@@ -71,17 +89,17 @@ def sanitize(value: Any) -> Any:
         return {str(key): sanitize(item) for key, item in value.items()}
     return value
 
+
 def validate_record(record: dict[str, Any]) -> None:
     if not isinstance(record, dict):
         raise ValueError("record must be a JSON object")
+    _reject_raw_keys(record)
     unknown = set(record) - ALLOWED_TOP_LEVEL
     missing = REQUIRED - set(record)
     if unknown:
-        raise ValueError("unsupported fields (raw transcript fields are forbidden): " + ", ".join(sorted(unknown)))
+        raise ValueError("unsupported fields: " + ", ".join(sorted(unknown)))
     if missing:
         raise ValueError("missing required fields: " + ", ".join(sorted(missing)))
-    if RAW_FIELD_NAMES.intersection(record):
-        raise ValueError("raw transcript fields are forbidden")
     if record["schema_version"] != SCHEMA_VERSION:
         raise ValueError("unsupported schema_version")
     try:
@@ -93,44 +111,67 @@ def validate_record(record: dict[str, Any]) -> None:
     if record["status"] not in {"verified", "partial", "blocked", "unknown"}:
         raise ValueError("invalid status")
     for field in ("decisions", "constraints", "tasks", "evidence", "projects", "source_refs"):
-        if field in record and not isinstance(record[field], list):
-            raise ValueError(field + " must be an array")
-    for field in ("conversation_id", "bubble_id", "intent_summary", "user_message_summary", "assistant_digest", "private_vault_ref"):
-        if not isinstance(record[field], str):
+        value = record.get(field, [])
+        if not isinstance(value, list) or len(value) > MAX_ARRAY_ITEMS:
+            raise ValueError(field + " must be a bounded array")
+        if any(not isinstance(item, str) for item in value):
+            raise ValueError(field + " entries must be strings")
+        if any(len(item) > MAX_FIELD_CHARS for item in value):
+            raise ValueError(field + " entry exceeds the field-size limit")
+    text_fields = ("conversation_id", "bubble_id", "intent_summary", "user_message_summary", "assistant_digest", "private_vault_ref")
+    for field in text_fields:
+        value = record[field]
+        if not isinstance(value, str):
             raise ValueError(field + " must be a string")
-        if field in {"conversation_id", "bubble_id", "intent_summary", "user_message_summary"} and not record[field].strip():
+        if field != "assistant_digest" and not value.strip():
             raise ValueError(field + " must be non-empty")
+        if len(value) > MAX_FIELD_CHARS:
+            raise ValueError(field + " exceeds the field-size limit")
+    for digest_field in ("summary_md_sha256", "content_sha256"):
+        if digest_field in record and not re.fullmatch(r"[a-f0-9]{64}", str(record[digest_field])):
+            raise ValueError("invalid " + digest_field)
     slug(record["source"])
     slug(record["conversation_id"])
     slug(record["bubble_id"])
 
+
 def canonical_bytes(record: dict[str, Any]) -> bytes:
     return (json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
 
 def record_digest(record: dict[str, Any]) -> str:
     payload = {key: value for key, value in record.items() if key != "content_sha256"}
     return hashlib.sha256(canonical_bytes(payload)).hexdigest()
 
-def capture_record(record: dict[str, Any], root: Path) -> tuple[Path, str]:
-    validate_record(record)
-    clean = sanitize(record)
-    clean["schema_version"] = SCHEMA_VERSION
-    clean["content_sha256"] = record_digest(clean)
-    root_resolved = root.resolve()
-    output = (
-        root_resolved / "chats" / slug(clean["source"]) / clean["date"]
-        / slug(clean["conversation_id"]) / slug(clean["bubble_id"]) / "summary.json"
-    )
-    output.parent.mkdir(parents=True, exist_ok=True)
-    if not output.resolve().is_relative_to(root_resolved):
-        raise ValueError("output path escaped the configured root")
-    payload = canonical_bytes(clean)
-    if output.exists():
-        existing = output.read_bytes()
-        if existing == payload:
-            return output, "idempotent-noop"
-        raise FileExistsError("bubble ID already exists with different content; refusing overwrite")
-    fd, temp_name = tempfile.mkstemp(prefix=".bubble-", suffix=".tmp", dir=output.parent)
+
+def render_markdown(record: dict[str, Any]) -> str:
+    lines = [
+        "# Bubble memory summary", "",
+        f"- Date: {record['date']}",
+        f"- Source: {record['source']}",
+        f"- Conversation: §{record['conversation_id']}§",
+        f"- Bubble: §{record['bubble_id']}§",
+        f"- Status: **{record['status'].upper()}**", "",
+        "## Intent", "", record["intent_summary"], "",
+        "## User request summary", "", record["user_message_summary"], "",
+        "## Assistant result digest", "",
+        record.get("assistant_digest", "") or "_No assistant digest supplied._",
+    ]
+    for field, heading in (
+        ("decisions", "Decisions"), ("constraints", "Constraints"),
+        ("tasks", "Tasks / next steps"), ("evidence", "Evidence"),
+        ("projects", "Projects"), ("source_refs", "Sources"),
+    ):
+        values = record.get(field, [])
+        if values:
+            lines.extend(["", f"## {heading}", ""])
+            lines.extend(f"- {item}" for item in values)
+    lines.extend(["", "## Private expansion", "", f"§{record.get('private_vault_ref', '')}§", ""])
+    return "\n".join(lines)
+
+
+def _write_exclusive(path: Path, payload: bytes) -> None:
+    fd, temp_name = tempfile.mkstemp(prefix=".memory-", suffix=".tmp", dir=path.parent)
     temp_path = Path(temp_name)
     try:
         with os.fdopen(fd, "wb") as handle:
@@ -138,33 +179,102 @@ def capture_record(record: dict[str, Any], root: Path) -> tuple[Path, str]:
             handle.flush()
             os.fsync(handle.fileno())
         try:
-            os.link(temp_path, output)
+            os.link(temp_path, path)
         except FileExistsError:
-            if output.read_bytes() == payload:
-                return output, "idempotent-noop"
-            raise FileExistsError("concurrent writer created a different record; refusing overwrite")
+            if path.read_bytes() != payload:
+                raise FileExistsError("concurrent writer created conflicting content")
     finally:
         temp_path.unlink(missing_ok=True)
-    return output, "created"
+
+
+def capture_record(record: dict[str, Any], root: Path) -> tuple[Path, str]:
+    validate_record(record)
+    clean = sanitize(record)
+    clean.pop("content_sha256", None)
+    clean.pop("summary_md_sha256", None)
+    markdown = render_markdown(clean).encode("utf-8")
+    if len(markdown) > MAX_MARKDOWN_BYTES:
+        raise ValueError("rendered Markdown exceeds the record-size limit")
+    clean["summary_md_sha256"] = hashlib.sha256(markdown).hexdigest()
+    clean["content_sha256"] = record_digest(clean)
+    payload = canonical_bytes(clean)
+    if len(payload) > MAX_RECORD_BYTES:
+        raise ValueError("canonical JSON exceeds the record-size limit")
+
+    root_resolved = root.resolve()
+    output_dir = root_resolved / "chats" / slug(clean["source"]) / clean["date"] / slug(clean["conversation_id"]) / slug(clean["bubble_id"])
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if not output_dir.resolve().is_relative_to(root_resolved):
+        raise ValueError("output path escaped the configured root")
+    json_path = output_dir / "summary.json"
+    markdown_path = output_dir / "summary.md"
+
+    if json_path.exists():
+        if json_path.is_symlink() or not json_path.is_file():
+            raise ValueError("existing JSON path is not a regular file")
+        if json_path.read_bytes() != payload:
+            raise FileExistsError("bubble ID exists with different JSON; refusing overwrite")
+        if markdown_path.exists():
+            if markdown_path.is_symlink() or not markdown_path.is_file():
+                raise ValueError("existing Markdown path is not a regular file")
+            if markdown_path.read_bytes() != markdown:
+                raise FileExistsError("bubble ID exists with different Markdown; refusing overwrite")
+            return json_path, "idempotent-noop"
+        _write_exclusive(markdown_path, markdown)
+        return json_path, "repaired-markdown"
+
+    if markdown_path.exists():
+        if markdown_path.is_symlink() or not markdown_path.is_file() or markdown_path.read_bytes() != markdown:
+            raise FileExistsError("orphan Markdown conflicts with the new record")
+    _write_exclusive(json_path, payload)
+    if not markdown_path.exists():
+        _write_exclusive(markdown_path, markdown)
+    elif markdown_path.read_bytes() != markdown:
+        raise FileExistsError("Markdown changed during capture; validation required")
+    return json_path, "created"
+
 
 def command_capture(args: argparse.Namespace) -> int:
     data = json.loads(Path(args.input).read_text(encoding="utf-8"))
     path, status = capture_record(data, Path(args.root))
-    print(json.dumps({"path": str(path), "status": status}, ensure_ascii=False))
+    print(json.dumps({"json_path": str(path), "markdown_path": str(path.with_suffix(".md")), "status": status}, ensure_ascii=False))
     return 0
+
 
 def command_validate(args: argparse.Namespace) -> int:
     root = Path(args.root)
+    if not root.exists():
+        print(json.dumps({"valid": True, "records": 0}))
+        return 0
+    root_resolved = root.resolve()
     count = 0
     for path in root.rglob("summary.json"):
-        record = json.loads(path.read_text(encoding="utf-8"))
-        validate_record({key: value for key, value in record.items() if key != "content_sha256"})
-        expected = record_digest(record)
-        if record.get("content_sha256") != expected:
-            raise ValueError("digest mismatch: " + str(path))
+        if path.is_symlink() or not path.resolve().is_relative_to(root_resolved):
+            raise ValueError("memory record path escapes root or is a symlink: " + str(path))
+        raw = path.read_bytes()
+        if len(raw) > MAX_RECORD_BYTES:
+            raise ValueError("record exceeds size limit: " + str(path))
+        record = json.loads(raw.decode("utf-8"))
+        digest = record.get("content_sha256")
+        without_digest = {key: value for key, value in record.items() if key != "content_sha256"}
+        validate_record(without_digest)
+        if digest != record_digest(record):
+            raise ValueError("JSON digest mismatch: " + str(path))
+        markdown_path = path.with_suffix(".md")
+        if markdown_path.exists():
+            if markdown_path.is_symlink() or not markdown_path.resolve().is_relative_to(root_resolved):
+                raise ValueError("Markdown path escapes root or is a symlink: " + str(markdown_path))
+            markdown = markdown_path.read_bytes()
+            if len(markdown) > MAX_MARKDOWN_BYTES:
+                raise ValueError("Markdown exceeds size limit: " + str(markdown_path))
+            if "summary_md_sha256" in record and record["summary_md_sha256"] != hashlib.sha256(markdown).hexdigest():
+                raise ValueError("Markdown digest mismatch: " + str(markdown_path))
+        elif "summary_md_sha256" in record:
+            raise ValueError("Markdown companion is missing: " + str(markdown_path))
         count += 1
     print(json.dumps({"valid": True, "records": count}))
     return 0
+
 
 def command_expand(args: argparse.Namespace) -> int:
     record_path = Path(args.file)
@@ -179,19 +289,20 @@ def command_expand(args: argparse.Namespace) -> int:
         print("Fetch the referenced private vault file through the authorized GitHub connector, then pass it with --vault-file.", file=sys.stderr)
     return 0
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     capture = sub.add_parser("capture", help="write one sanitized bubble record")
-    capture.add_argument("--input", required=True, help="JSON file containing a structured summary (no raw transcript)")
+    capture.add_argument("--input", required=True, help="JSON summary, not a raw transcript")
     capture.add_argument("--root", default="memory&context", help="public memory&context root")
     capture.set_defaults(func=command_capture)
-    validate = sub.add_parser("validate", help="validate all captured summary records")
+    validate = sub.add_parser("validate", help="validate summaries and JSON/Markdown integrity")
     validate.add_argument("--root", default="memory&context/chats")
     validate.set_defaults(func=command_validate)
-    expand = sub.add_parser("expand", help="read a summary and optionally append an expanded private vault record")
-    expand.add_argument("--file", required=True, help="sanitized summary JSON")
-    expand.add_argument("--vault-file", help="private expanded record retrieved through an authorized connector")
+    expand = sub.add_parser("expand", help="read a summary and optional private vault record")
+    expand.add_argument("--file", required=True)
+    expand.add_argument("--vault-file")
     expand.set_defaults(func=command_expand)
     args = parser.parse_args()
     try:
@@ -199,6 +310,7 @@ def main() -> int:
     except Exception as exc:
         print("memory-context error: " + str(exc), file=sys.stderr)
         return 2
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
