@@ -124,7 +124,7 @@ class CaptureBubbleTests(unittest.TestCase):
             saved = json.loads(path.read_text(encoding="utf-8"))
             saved.pop("content_sha256", None)
             saved.pop("summary_md_sha256", None)
-            path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             capture_bubble.command_validate(type("Args", (), {"root": Path(tmp) / "chats"})())
 
     def test_validation_accepts_captured_record(self):
