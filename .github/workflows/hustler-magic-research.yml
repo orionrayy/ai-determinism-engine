@@ -1,0 +1,33 @@
+name: Hustler MAGIC Read-only Research
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hustler-magic-public-research
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Public read-only scan
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/magic-output"
+          python projects/hustler-capital-engine/magic_engine.py scan --config projects/hustler-capital-engine/config.example.json --db "$RUNNER_TEMP/magic-output/magic.sqlite3" --json > "$RUNNER_TEMP/magic-output/report.json"
+      - name: Upload research evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hustler-magic-research-${{ github.run_id }}
+          path: ${{ runner.temp }}/magic-output/
+          if-no-files-found: warn
+          retention-days: 1
