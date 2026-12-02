@@ -69,6 +69,10 @@
   },
   "open_prs": [
     {
+      "number": 226,
+      "status": "memory_v2_1_exact_head_ci_green_pending_merge"
+    },
+    {
       "number": 217,
       "status": "draft_P0_owner_secret_and_hosted_canary_blocked"
     },
@@ -132,5 +136,8 @@
     "https://github.com/orionrayy/ai-determinism-engine/pull/197",
     "https://github.com/orionrayy/ai-determinism-engine/pull/169",
     "https://github.com/orionrayy/ai-determinism-engine/issues/149"
-  ]
+  ],
+  "current_focus": {
+    "memory_v2_1_pr": 226
+  }
 }
