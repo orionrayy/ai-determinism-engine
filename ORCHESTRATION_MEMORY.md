@@ -67,7 +67,7 @@ Compression is semantic, not deletion:
 
 No verified always-on native ChatGPT message event hook exists in this deployment. Capture is turn-triggered when write-capable tools are exposed. Claim VERIFIED only after write/read-back; otherwise PARTIAL/BLOCKED.
 
-Memory v2 is merged at `a8debe537969e4f3424a116a233911b4aa237d3d`. The prior 406,742-character canonical memory is preserved byte-for-byte in the private vault. The memory-bootstrap efficiency refinement is proposed on `feat/memory-bootstrap-efficiency-20261202-r1`; it reduces latest-context budget from 8 KiB to 6 KiB and uses bounded startup retrieval.
+Memory v2 is merged at `a8debe537969e4f3424a116a233911b4aa237d3d`. The prior 406,742-character canonical memory is preserved byte-for-byte in the private vault. The memory-bootstrap efficiency refinement is PR #226 on `feat/memory-bootstrap-efficiency-20261202-r1`; exact-head Memory Context Validation run #46820147176 and Orchestrator Tests run #46820146544 passed on head `1f6bb316d1f3c395f6b30e1a2288455e956675b8`. It reduces latest-context budget from 8 KiB to 6 KiB and uses bounded startup retrieval.
 
 ## 7. Portfolio and project ownership
 
@@ -99,7 +99,8 @@ Every completion claim must name the tested SHA, CI run, artifact or read-back e
 
 The 2026-12-01 cleanup reduced a 30-PR backlog by closing superseded work without deleting its branches. PR #219 merged reference worker lease hardening; #220 merged memory v2; #224 merged the historical SOL Sentinel economic audit; #225 merged the date-agnostic SOL Sentinel daily-risk test fixture. PR #195 was closed as superseded by #224.
 
-Four PRs remain open:
+Five PRs remain open, including this memory refinement:
+- #226: memory v2.1 bootstrap-efficiency refinement; exact-head Memory Context Validation and Orchestrator Tests passed. Merge after final read-back.
 - #217: encrypted state. Older CI green, but branch is stale. Activation remains blocked on owner-created Actions secret and hosted ciphertext-only canary.
 - #200: Robin OSINT. Old head has 35 commits ahead/95 behind and conflicts; keep draft pending careful rebase and renewed security review.
 - #197: MAGICUSDT research. Old head has 21 ahead/104 behind; current live market data/device behavior unverified.
