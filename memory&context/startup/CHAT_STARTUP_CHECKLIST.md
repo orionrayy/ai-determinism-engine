@@ -1,37 +1,32 @@
-# New-Chat Startup Checklist — Memory v2
+# New-Chat Startup Checklist — Bounded Memory v2.1
 
-## Phase 0 — execution surface
-- [ ] Identify ChatGPT native, Work/Codex, or Arena.
-- [ ] Enumerate connectors actually available this turn; distinguish read and write access.
-- [ ] Record exact repository, branch and commit before source changes.
+## Required L0/L1 bootstrap
+- [ ] Identify execution surface and actual read/write connectors.
+- [ ] Verify repository, main SHA and branch before editing.
+- [ ] Read `AGENTS.md`, `ORCHESTRATION_MEMORY.md`, `CHATGPT_AGENT_PROFILE.md` and `memory&context/latest-context.json`.
+- [ ] Inspect relevant source repository, PRs/Issues, review state and exact-head CI.
 
-## Phase 1 — bounded bootstrap
-- [ ] Read latest `main` HEAD.
-- [ ] Read `AGENTS.md`, compact `ORCHESTRATION_MEMORY.md`, `CHATGPT_AGENT_PROFILE.md`, and `MEMORY_CONTEXT_ARCHITECTURE.md`.
-- [ ] Read `memory&context/latest-context.json`, `INDEX.md`, `README.md`, `REPOSITORY_CATALOG.json`, and this checklist.
-- [ ] Read private-vault `README.md`, `INDEX.md` and `POLICIES/DATA_HANDLING.md`.
-- [ ] Retrieve only relevant bubble/project records. Do not load the full historical archive during routine bootstrap.
+## Conditional retrieval
+- [ ] Read `memory&context/INDEX.md` when locating prior records.
+- [ ] Read `REPOSITORY_CATALOG.json` when connector visibility or project scope changes.
+- [ ] Read memory architecture/design/README docs only for memory-related work.
+- [ ] Read private-vault policy and selected records only when expanded context is needed.
+- [ ] Never load the complete historical archive during routine bootstrap.
 
-## Phase 2 — repository truth
-- [ ] Refresh repositories visible to the current GitHub connection when project scope changes.
-- [ ] Inspect current PRs, Issues, branch heads, review state and exact-head CI.
-- [ ] Compare the current source tree to the last checkpoint; never treat memory as a substitute for source.
-- [ ] For Cloudflare-dependent work, verify account and exact resource mapping independently.
+## Execution and safety
+- [ ] Define goal, dependencies, risk, evidence and success conditions.
+- [ ] Prefer free-first tools and bounded parallelism.
+- [ ] Use stable IDs, idempotency, checkpoints, CAS/leases and effect fencing where applicable.
+- [ ] Never blindly replay uncertain side effects.
+- [ ] Keep private payloads and secrets out of public Git state.
 
-## Phase 3 — execution
-- [ ] Define goal, DAG, dependencies, risk and success evidence.
-- [ ] Prefer free-first paths and bounded parallelism.
-- [ ] Use stable idempotency keys, leases/CAS and effect fencing where relevant.
-- [ ] Do not blindly replay uncertain external side effects.
-- [ ] Attempt one-folder-per-bubble memory capture when write tools are available.
+## Validation and memory capture
+- [ ] Test the exact branch head; record run IDs and outcomes.
+- [ ] Read back changed files and verify commits/PR/Issue state.
+- [ ] Capture one sanitized public JSON + Markdown bubble and one appropriate private record when write tools are available.
+- [ ] Validate integrity and memory budgets.
+- [ ] Report VERIFIED, PARTIAL, BLOCKED or UNKNOWN accurately.
 
-## Phase 4 — validation and checkpoint
-- [ ] Validate code/tests against the exact branch head.
-- [ ] Read back every changed file and verify commit/PR/Issue/CI evidence.
-- [ ] Capture JSON + Markdown; run memory integrity and budget checks.
-- [ ] Update compact L0/L1 only for durable current state; archive detail privately.
-- [ ] Label status VERIFIED, PARTIAL, BLOCKED or UNKNOWN.
+## Native-chat limitation
 
-## No-false-automation rule
-
-No verified always-on native ChatGPT message webhook is available in this setup. The capture instruction is a per-turn agent behavior, not a guarantee that every native message will automatically trigger a GitHub write.
+No verified always-on native ChatGPT per-message webhook exists in this deployment. Capture is turn-triggered agent behavior, not guaranteed automatic synchronization.

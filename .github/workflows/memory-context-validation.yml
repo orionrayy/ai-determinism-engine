@@ -3,8 +3,11 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'memory&context/**'
+      - 'AGENTS.md'
       - 'ORCHESTRATION_MEMORY.md'
+      - 'CHATGPT_AGENT_PROFILE.md'
+      - 'MEMORY_CONTEXT_ARCHITECTURE.md'
+      - 'memory&context/**'
       - '.github/workflows/memory-context-validation.yml'
 permissions:
   contents: read
@@ -26,7 +29,7 @@ jobs:
         run: python -m unittest discover -s 'memory&context/tests' -p 'test_*.py' -v
       - name: Validate captured records
         run: python 'memory&context/tools/capture_bubble.py' validate --root 'memory&context/chats'
-      - name: Enforce L0 and per-bubble budgets
+      - name: Enforce L0, L1 and archive budgets
         run: python 'memory&context/tools/check_memory_budgets.py'
-      - name: Validate JSON schemas
+      - name: Validate JSON syntax
         run: python -m json.tool 'memory&context/schema/bubble_record.schema.json' >/dev/null && python -m json.tool 'memory&context/latest-context.json' >/dev/null

@@ -1,49 +1,31 @@
 # Agent Instructions
 
-## GitHub + Cloudflare operating rule
+## Repository and provider contract
+Repository: `orionrayy/ai-determinism-engine`. Canonical technical memory: `ORCHESTRATION_MEMORY.md`. Agent profile: `CHATGPT_AGENT_PROFILE.md`. L0 checkpoint: `memory&context/latest-context.json`. Private expanded memory: `orionrayy/project-memory-and-database`.
 
-This repository participates in a cross-provider development environment. For every task that reads, searches, edits, tests, reviews, merges, or deploys this repository through GitHub:
+Verify exact branch/commit, source, PRs, Issues, reviews and exact-head CI before repository changes. GitHub is canonical for source, review, CI and audit. Use only repositories visible to the connected integration. A catalog is a permission snapshot, not account-wide access proof.
 
-1. Read the platform contract before substantive changes: [GitHub–Cloudflare Integration Contract](https://github.com/orionrayy/ai-determinism-engine/blob/main/CLOUDFLARE_GITHUB_INTEGRATION.md).
-2. Use the connected GitHub account (`orionrayy`) for source, history, issues, PRs, and CI evidence.
-3. Also inspect the connected Cloudflare account when the task can affect an app, API, deployment, database, storage, schedule, domain, or runtime. Verify current state; do not rely on stale chat context.
-4. Map the repository to exact Cloudflare resources before deploying or changing them. Similar names are not proof of ownership.
-5. Treat GitHub CI and Cloudflare runtime verification as separate acceptance gates.
-6. Prefer free-first Cloudflare capabilities; check current limits and potential billing before provisioning.
-7. Never put secrets in source, PRs, logs, or chat. Use provider-managed secrets and do not echo secret values.
-8. Do not trigger production deployment, change DNS/routing, delete resources, revoke/rotate credentials, enable paid features, or run destructive migrations without explicit authorization for that operation.
-9. Use preview/staging first. Keep production deployment gated until its own validation and authorization.
-10. If no relevant Cloudflare resource exists, document that result rather than inventing a mapping or provisioning blindly.
+Cloudflare is optional. Before deployment, provisioning, DNS, secrets or runtime mutation, verify the authenticated account, exact resource/repository mapping, permissions, cost and environment. Never put secrets in source, PRs, logs or chat. Production deployment, destructive changes, credentials/secrets, paid provisioning, DNS/routing and irreversible migrations require their specific authorization gates. GitHub CI is not runtime proof.
 
-## Repository context
+## Bounded memory bootstrap
+At each ChatGPT or Arena task:
+1. Verify repository, branch, main SHA and actual read/write connectors.
+2. Read `AGENTS.md`, `ORCHESTRATION_MEMORY.md`, `CHATGPT_AGENT_PROFILE.md` and `memory&context/latest-context.json`.
+3. Read `memory&context/INDEX.md` only when locating prior records. Read `REPOSITORY_CATALOG.json` only when project scope or connector visibility changes.
+4. Inspect only relevant project instructions, source, PRs/Issues, reviews/comments and exact-head CI.
+5. Read memory architecture, README, design and startup checklist only for memory-related work.
+6. Read private-vault policy and only relevant expanded records when needed. Never bulk-load the vault.
+7. Load the full historical archive only for a question requiring historical detail.
 
-- Repository: `orionrayy/ai-determinism-engine`.
-- For `orionrayy/ai-determinism-engine`, `ORCHESTRATION_MEMORY.md` remains the canonical technical/project memory.
-- GitHub remains the canonical source-control system. Cloudflare complements it as the runtime and infrastructure plane; do not replace Git history or PR review with Cloudflare Artifacts.
+Each captured user bubble gets one stable folder under `memory&context/chats/<source>/<date>/<conversation-id>/<bubble-id>/`. Public records are sanitized JSON and deterministic Markdown; expanded/private details belong in the private vault. Read back writes before reporting VERIFIED. Identical retries are no-ops; conflicting retries never overwrite. Missing/read-only connectors mean PARTIAL/BLOCKED, never inferred success.
 
+This deployment has no verified always-on native ChatGPT message-event hook. Capture is turn-triggered when this agent has write-capable tools; do not claim every bubble is automatically ingested.
 
-## Mandatory conversation memory bootstrap
+## Public/private boundary
+This repository is public. Never store raw transcripts, private client documents, secrets, API tokens, cookies, passwords, private keys, unnecessary sensitive personal data or private vault content. Store sanitized summaries, public evidence refs and minimal project metadata only.
 
-For every new ChatGPT or Arena task, attempt to retrieve the latest control-plane context before substantive work:
-1. Read ORCHESTRATION_MEMORY.md, CHATGPT_AGENT_PROFILE.md, MEMORY_CONTEXT_ARCHITECTURE.md, and memory&context/README.md.
-2. Read memory&context/INDEX.md, latest-context.json, and the current repository catalog.
-3. Retrieve relevant records from the private repository orionrayy/project-memory-and-database. Follow POLICIES/DATA_HANDLING.md.
-4. Inspect relevant GitHub handoff Issues, PRs, comments, CI runs, and exact base commit.
-5. Refresh the list of repositories actually visible to the connected GitHub integration when scope changes.
+## Arena boundary
+Arena uses platform-generated `arena/<session-id>-<repo>` branches; never rename/switch them. Use GitHub Issues as pull-based handoff and PRs/CI as evidence. Do not assume Arena has Cloudflare access.
 
-For each captured user bubble, attempt to create a unique folder under memory&context/chats/<source>/<date>/<conversation-id>/<bubble-id>/. Store only sanitized summary metadata in this public repository. Detailed conversation records belong in the private memory vault. Verify each write by reading the record back. A failed or unavailable connector must be reported as PARTIAL/BLOCKED; never claim automatic capture or persistence without evidence.
-
-The current ChatGPT product does not expose a verified always-on event hook for every native user message in this deployment. These instructions define the required agent behavior when a tool-enabled turn begins; they do not guarantee that the platform triggers a tool call for every bubble.
-
-## Arena Agent Mode branch and provider boundaries
-
-Arena coding sessions use a platform-generated branch such as arena/<session-id>-<repo>. Do not instruct the Arena agent to rename or switch away from that branch. Arena's audited coding sandbox supports native git/gh and GitHub issue/PR workflows but did not have Cloudflare access. Cloudflare live inspection must use an authorized ChatGPT Cloudflare connection or the user.
-
-## Public/private memory boundary
-
-This repository is public. Never store raw native chat transcripts, secrets, API tokens, cookies, passwords, private keys, or unnecessary personal/sensitive data here. Store sanitized summaries and opaque private-vault references only. Use orionrayy/project-memory-and-database for expanded conversation records, subject to its data policy.
-
-
-## Mandatory document-quality workflow
-
-For every DOCX/PDF/report or other paginated deliverable, read `.agents/skills/document-craft/SKILL.md` before substantive drafting or editing. Preserve the user's actual template and source structure. Treat all-page rendering, contact sheets, full-resolution inspection of changed and neighboring pages, before/after comparisons, TOC/page-map reconciliation and exact-build validation as required QA when rendering tools are available. Any meaningful content/style/section/image/table change invalidates previous visual QA. Keep private client artifacts out of this public repository.
+## Document-quality workflow
+For DOCX/PDF/reports or paginated deliverables, read `.agents/skills/document-craft/SKILL.md` before editing. Preserve the exact source/template. Require structural checks, full-document rendering, contact sheets, full-resolution review of changed and neighboring pages, before/after comparison, TOC/page-map reconciliation and exact-build validation when tools are available. Keep client artifacts private.
