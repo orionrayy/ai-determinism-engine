@@ -179,9 +179,9 @@ class ForwardPaperIntegrationTests(unittest.TestCase):
     def test_daily_loss_breaker_persists_across_state_reopen(self):
         ledger = SQLitePaperExecutionLedger(self.db_path, initial_cash_idr=Decimal("300000"))
         state = ForwardState(self.db_path, self.config)
-        state.daily_risk("2026-10-30", Decimal("350000"))
-        risk = RiskSupervisor(state, self.config)
         now = utc_now()
+        state.daily_risk(now.date().isoformat(), Decimal("350000"))
+        risk = RiskSupervisor(state, self.config)
         raw = FakeDepthClient().snapshot()
         snapshot = DepthSnapshot.from_indodax(raw)
 
