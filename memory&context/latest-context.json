@@ -1,217 +1,136 @@
 {
-  "schema_version": "2.0",
-  "updated_at": "2026-12-01",
+  "schema_version": "2.1",
+  "updated_at": "2026-12-02",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "audited_main_sha": "da4c976267e6bd20764e22f6848f70435f90b913",
+  "main_sha": "fdd3fc5cfa73d7162d8f29aac2710f912d81a965",
   "bootstrap": {
-    "canonical_memory": "ORCHESTRATION_MEMORY.md",
-    "agent_instructions": "AGENTS.md",
-    "agent_profile": "CHATGPT_AGENT_PROFILE.md",
-    "architecture": "MEMORY_CONTEXT_ARCHITECTURE.md",
-    "memory_readme": "memory&context/README.md",
-    "index": "memory&context/INDEX.md",
-    "project_catalog": "memory&context/REPOSITORY_CATALOG.json",
-    "startup_checklist": "memory&context/startup/CHAT_STARTUP_CHECKLIST.md",
-    "private_vault": "orionrayy/project-memory-and-database"
+    "required": [
+      "AGENTS.md",
+      "ORCHESTRATION_MEMORY.md",
+      "CHATGPT_AGENT_PROFILE.md",
+      "memory&context/latest-context.json"
+    ],
+    "conditional": [
+      "memory&context/INDEX.md",
+      "memory&context/REPOSITORY_CATALOG.json",
+      "MEMORY_CONTEXT_ARCHITECTURE.md",
+      "memory&context/README.md",
+      "memory&context/startup/CHAT_STARTUP_CHECKLIST.md",
+      "private vault selected records"
+    ]
   },
   "memory": {
     "public_root": "memory&context/",
-    "private_root": "orionrayy/project-memory-and-database/memory&context/",
+    "private_repository": "orionrayy/project-memory-and-database",
     "private_history_archive": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md",
-    "archive_verification": "exact byte-for-byte read-back confirmed",
-    "compression_levels": {
+    "archive_integrity": "byte-for-byte read-back verified",
+    "levels": {
       "L0": [
-        "memory&context/latest-context.json",
-        "memory&context/INDEX.md"
+        "latest-context.json",
+        "INDEX.md"
       ],
       "L1": [
         "ORCHESTRATION_MEMORY.md",
         "CHATGPT_AGENT_PROFILE.md"
       ],
       "L2": [
-        "per-bubble sanitized JSON + Markdown"
+        "one bubble folder with summary.json and summary.md"
       ],
       "L3": [
-        "private expanded records and source-owned artifacts"
+        "private vault and source-owned project files"
       ]
     },
-    "size_budgets_bytes": {
-      "canonical_memory": 24576,
-      "latest_context": 8192,
+    "capture": {
+      "contract": "sanitized stable identity, JSON+Markdown, idempotent atomic writes and read-back",
+      "native_event_hook": "not available/verified",
+      "mode": "turn-triggered when write-capable tools are available"
+    },
+    "budgets_bytes": {
+      "canonical": 24576,
+      "latest": 6144,
       "index": 12288,
+      "profile": 8192,
+      "architecture": 6144,
       "bubble_json": 16384,
-      "bubble_markdown": 16384
-    },
-    "capture_contract": "one-folder-per-bubble; sanitized; idempotent; JSON+Markdown; read-back verification",
-    "native_chat_event_hook": "not_available_verified",
-    "capture_mode": "turn-triggered_when_write_tools_available",
-    "memory_v2": {
-      "branch": "feat/github-memory-v2-20261201",
-      "pull_request": 220,
-      "head_sha": "57ecd3d5fb0d4481d0704ca365549e4486802291",
-      "current_status": "latest hardening commits after this checkpoint are pending their own exact-head CI",
-      "archive_path": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md",
-      "size_results_at_initial_head": {
-        "canonical_memory_chars_before": 406742,
-        "canonical_memory_bytes_after": 10174,
-        "latest_context_bytes_before": 29768,
-        "latest_context_bytes_after": 4704
-      },
-      "prior_exact_head_ci": {
-        "memory_context_validation_run": 46661652023,
-        "result": "success",
-        "tests": 14,
-        "records_validated": 19,
-        "orchestrator_tests_run": 46661652343,
-        "result_orchestrator": "success",
-        "orchestrator_tests": 501,
-        "auxiliary_tests": 90,
-        "evaluations": "passed"
-      },
-      "latest_changes": [
-        "symlink parent rejection before directory creation",
-        "test for symlink capture escape",
-        "require Markdown companion for each bubble record"
-      ],
-      "latest_head_after_main_sync": "a8debe537969e4f3424a116a233911b4aa237d3d",
-      "latest_exact_head_ci_status": "queued",
-      "status": "MERGED_MAIN",
-      "post_merge_verified_files": [
-        "ORCHESTRATION_MEMORY.md",
-        "memory&context/latest-context.json",
-        "memory&context/INDEX.md",
-        "memory&context/README.md",
-        "memory&context/tools/capture_bubble.py",
-        "memory&context/tools/check_memory_budgets.py",
-        "memory&context/tests/test_capture_bubble.py",
-        "docs/PR_BACKLOG_DISPOSITION_2026-12-01.md"
-      ]
+      "bubble_markdown": 16384,
+      "public_archive": 4194304
     }
   },
-  "current_focus": {
-    "goal": "resolve stale PR backlog safely; implement compact and verifiable GitHub-based memory",
-    "branch": "feat/github-memory-v2-20261201",
-    "gates": [
-      "PR #217 encrypted state: owner-created Actions secret and hosted ciphertext-only canary",
-      "PR #219: production scheduler to queue/worker integration and live PostgreSQL/broker validation",
-      "Issue #149: enterprise runtime acceptance",
-      "Schedule canary: repair workflow metadata HTTP 404 and verify fresh schedule event",
-      "Memory v2: exact-head CI and read-back before merge"
-    ],
-    "memory_v2_status": "MERGED_MAIN",
-    "memory_v2_merge_commit": "a8debe537969e4f3424a116a233911b4aa237d3d"
+  "focus": {
+    "goal": "resolve remaining PRs and reduce GitHub memory bootstrap overhead",
+    "next": [
+      "#217 current-main rebase and encrypted-state owner gate",
+      "#200 #197 #169 rebase/security/data checks or disposition",
+      "Repair schedule-canary HTTP 404",
+      "Production queue/worker integration under #149",
+      "Memory v2.1 exact-head CI"
+    ]
   },
-  "active_pull_requests": {
-    "151": "ENTERPRISE_RUNTIME_CONTRACTS_DRAFT_REVIEW",
-    "169": "OPPORTUNITY_RADAR_TESTS_NOT_HOSTED_VALIDATED",
-    "179": "HALLMARK_CORPUS_INCOMPLETE_11_OF_500_NO_HUMAN_BENCHMARK",
-    "195": "HISTORICAL_ECONOMIC_AUDIT_REBASE_AND_DOC_REVIEW",
-    "197": "READ_ONLY_RESEARCH_DRAFT_LIVE_DATA_VALIDATION_AND_REBASE_OPEN",
-    "200": "DRAFT_HIGH_RISK_OSINT_SECURITY_REVIEW_AND_CONFLICT",
-    "217": "DRAFT_CI_GREEN_BLOCKED_ON_OWNER_SECRET_AND_HOSTED_CANARY"
-  },
-  "verified_recent_execution": {
-    "ai_orchestrator": {
-      "run_id": 46514405675,
-      "result": "success",
-      "tested_sha": "2a94afa2ece6a55ac96b58a2585ed46c6c1a7bd0"
+  "open_prs": [
+    {
+      "number": 217,
+      "status": "draft_P0_owner_secret_and_hosted_canary_blocked"
     },
-    "continuation": {
-      "run_id": 46514444452,
-      "result": "success",
-      "tested_sha": "2a94afa2ece6a55ac96b58a2585ed46c6c1a7bd0"
+    {
+      "number": 200,
+      "status": "draft_conflicting_rebase_and_security_review"
     },
-    "sol_sentinel_forward_paper": {
-      "run_id": 46562133451,
-      "result": "success",
-      "tested_sha": "2a94afa2ece6a55ac96b58a2585ed46c6c1a7bd0"
+    {
+      "number": 197,
+      "status": "draft_stale_research_rebase_and_live_data_checks"
     },
-    "schedule_canary_failures": [
-      46541175851,
-      46404855229
-    ],
-    "schedule_canary_reason": "GitHub Actions workflow metadata lookup returned HTTP 404 after schedule event fired"
-  },
-  "runtime_boundaries": {
-    "cloudflare": {
-      "workers": 0,
-      "d1": 0,
-      "kv": 0,
-      "durable_objects": 0,
-      "queues": 0,
-      "pages_projects": 1,
-      "unmapped_pages_project": "testijofue1"
+    {
+      "number": 169,
+      "status": "draft_stale_CI_unverified"
+    }
+  ],
+  "merged_prs": [
+    {
+      "number": 219,
+      "sha": "4fbb0c2b28a721154d162efac55fbf8d261264e9",
+      "scope": "worker lease reference hardening"
     },
-    "queue_worker": "reference runtime; production scheduler not integrated",
-    "sensitive_goal_payloads": "do not route through main plaintext state path until PR #217 activation gate passes"
+    {
+      "number": 220,
+      "sha": "a8debe537969e4f3424a116a233911b4aa237d3d",
+      "scope": "memory v2"
+    },
+    {
+      "number": 224,
+      "sha": "fdd3fc5cfa73d7162d8f29aac2710f912d81a965",
+      "tested_head": "fdc8070e618a9186738cd2bece17edb17ce1f1f3",
+      "run": 46818729881,
+      "scope": "historical SOL audit archive"
+    },
+    {
+      "number": 225,
+      "sha": "1687ef42ffd925f49ff19d7a4430cd69e7754870",
+      "tested_head": "c580f9035b5b23bb0dd0bd98d8caed0edaa4bcae",
+      "run": 46818649685,
+      "scope": "date-agnostic SOL Sentinel test fixture"
+    }
+  ],
+  "closed_superseded": [
+    195
+  ],
+  "runtime_gates": {
+    "encrypted_state": "not active; do not use plaintext state for private goals",
+    "production_workers": "reference only; scheduler/PG/remote broker unverified",
+    "cloudflare": "orchestration resource mapping absent",
+    "schedule_canary": "workflow metadata HTTP 404",
+    "main_branch_protection": false
   },
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
     "policy": "POLICIES/DATA_HANDLING.md",
-    "history_archive": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md"
+    "history": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md"
   },
-  "source_refs": [
-    "https://github.com/orionrayy/ai-determinism-engine",
+  "refs": [
     "https://github.com/orionrayy/ai-determinism-engine/pull/217",
-    "https://github.com/orionrayy/ai-determinism-engine/pull/219",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/200",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/197",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/169",
     "https://github.com/orionrayy/ai-determinism-engine/issues/149"
-  ],
-  "pr_backlog": {
-    "snapshot_at": "2026-12-01",
-    "initial_open_count": 30,
-    "closed_unmerged_preserving_branches": 22,
-    "currently_open_count": 7,
-    "merged_by_this_cleanup": 2,
-    "closed_prs": [
-      199,
-      176,
-      174,
-      173,
-      172,
-      171,
-      170,
-      168,
-      167,
-      166,
-      165,
-      164,
-      150,
-      148,
-      141,
-      138,
-      136,
-      135,
-      134,
-      127,
-      126,
-      163
-    ],
-    "active_prs": [
-      217,
-      200,
-      197,
-      195,
-      179,
-      169,
-      151
-    ],
-    "closure_policy": "Each superseded closure includes a PR comment; no head branch was deleted and no PR was force-merged.",
-    "merged_since_cleanup": [
-      219,
-      220
-    ],
-    "merge_commit_219": "4fbb0c2b28a721154d162efac55fbf8d261264e9",
-    "production_queue_worker_status": "reference lease hardening merged; production scheduler integration remains blocked under Issue #149",
-    "merge_commit_220": "a8debe537969e4f3424a116a233911b4aa237d3d"
-  },
-  "last_memory_capture": {
-    "conversation_id": "github-pr-backlog-memory-v2-2026-12-01",
-    "date": "2026-12-01",
-    "bubble_count": 2,
-    "latest_bubble_id": "bubble-002",
-    "status": "verified_after_public_private_readback",
-    "public_path": "memory&context/chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/",
-    "private_repository": "orionrayy/project-memory-and-database"
-  }
+  ]
 }

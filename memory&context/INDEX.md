@@ -1,48 +1,29 @@
-# Memory & Context Index — v2
+# Memory & Context Index
 
-Updated: 2026-12-01
+Updated: 2026-12-02
 
-## L0 quick entry
-- [Latest compact checkpoint](latest-context.json)
-- [Compact canonical orchestration memory](../ORCHESTRATION_MEMORY.md)
-- [Memory v2 design](MEMORY_V2_DESIGN.md)
-- [Capture/validate CLI](tools/capture_bubble.py)
-- [Budget validator](tools/check_memory_budgets.py)
+## Current conversation and active work
+- Memory v2 is implemented on `main`; v2.1 bootstrap-efficiency refinement is under review.
+- Current main SHA: `fdd3fc5cfa73d7162d8f29aac2710f912d81a965`.
+- Current open PRs: #217 encrypted state, #200 Robin OSINT, #197 MAGICUSDT research, #169 opportunity radar.
+- Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture.
+- Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
+- Full pre-v2 memory archive: private vault at `archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`.
+
+## Prior conversation archives
+- [Wokwi / Arena collaboration — 2026-11-29](chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/)
+- [Document quality standard refresh — 2026-11-29](chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/)
+- [Claude GitHub MCP connector — 2026-11-30](chats/chatgpt-native/2026-11-30/claude-github-mcp-connector/)
+- [Orchestration quality assessment — 2026-12-01](chats/chatgpt-native/2026-12-01/orchestration-quality-assessment/)
+- [GitHub PR backlog and memory v2 — 2026-12-01](chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/)
+
+## Quick pointers
+- [Memory architecture](../MEMORY_CONTEXT_ARCHITECTURE.md)
+- [Memory v2.1 design](MEMORY_V2_DESIGN.md)
+- [Capture / validation CLI](tools/capture_bubble.py)
+- [Budget checker](tools/check_memory_budgets.py)
 - [Startup checklist](startup/CHAT_STARTUP_CHECKLIST.md)
 - [Repository catalog](REPOSITORY_CATALOG.json)
-- [Private vault](https://github.com/orionrayy/project-memory-and-database)
+- [Private vault policy](https://github.com/orionrayy/project-memory-and-database/blob/main/POLICIES/DATA_HANDLING.md)
 
-## Current conversation records
-
-| Date | Conversation | Public location | Private expansion |
-|---|---|---|---|
-| 2026-12-01 | Orchestration quality assessment | `chats/chatgpt-native/2026-12-01/orchestration-quality-assessment/bubble-001/` | Private vault same conversation path |
-| 2026-11-30 | Wokwi / Arena collaboration | `chats/chatgpt-native/2026-11-30/wokwi-arena-collaboration/bubble-015/` | Private vault same conversation path |
-| 2026-11-30 | Claude GitHub MCP connector | `chats/chatgpt-native/2026-11-30/claude-github-mcp-connector/` | Private vault same conversation path |
-| 2026-11-29 | Document quality standard refresh | `chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/` | Private vault same conversation path |
-
-Older bubble folders remain the historical record. Use file search/path lookup instead of copying their contents into this index.
-
-## Project ownership
-- `ai-determinism-engine`: orchestration and CI control plane.
-- `project-memory-and-database`: detailed private memory vault.
-- `project-SKRIPSI`: academic/document production engine.
-- `something-for-the-nameless`: mobile-first 3D game.
-- Other projects: resolve via `REPOSITORY_CATALOG.json` and their own README/AGENTS/canonical memory.
-
-## Evidence and status vocabulary
-- VERIFIED: read/write or CI evidence checked.
-- REPORTED: supplied but not independently checked.
-- HYPOTHESIS: not established.
-- DEPRECATED: superseded historical design.
-- PARTIAL / BLOCKED / UNKNOWN: incomplete states.
-
-The public index is navigation, not a transcript. Detailed content belongs in the private vault. No native-chat auto-capture guarantee is implied.
-
-## Current conversation — GitHub PR backlog and memory v2
-- Conversation: `github-pr-backlog-memory-v2-2026-12-01`
-- Date: 2026-12-01; 2 user bubbles captured.
-- Public summaries: `memory&context/chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/`.
-- Private expanded records: `orionrayy/project-memory-and-database/memory&context/chats/chatgpt-native/2026-12-01/github-pr-backlog-memory-v2-2026-12-01/`.
-- Status: VERIFIED after write/read-back.
-- Outcome: 22 stale PRs closed with branches preserved; #219 and #220 merged; seven PRs remain gated.
+Public memory contains sanitized summaries only. The private vault stores expanded records. Native ChatGPT message capture is turn-triggered, not an always-on event feed.
