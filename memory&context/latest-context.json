@@ -3,7 +3,7 @@
   "updated_at": "2026-12-02",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "fdd3fc5cfa73d7162d8f29aac2710f912d81a965",
+  "main_sha": "204367b5ba332df5ebb1e1d3dd81ded25143fdd7",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -69,61 +69,70 @@
   },
   "open_prs": [
     {
-      "number": 226,
-      "status": "memory_v2_1_exact_head_ci_green_pending_merge"
-    },
-    {
-      "number": 217,
-      "status": "draft_P0_owner_secret_and_hosted_canary_blocked"
+      "number": 229,
+      "status": "draft_ci_green_blocked_on_owner_secret_and_hosted_acceptance_canary",
+      "purpose": "encrypted workflow state"
     },
     {
       "number": 200,
-      "status": "draft_conflicting_rebase_and_security_review"
-    },
-    {
-      "number": 197,
-      "status": "draft_stale_research_rebase_and_live_data_checks"
-    },
-    {
-      "number": 169,
-      "status": "draft_stale_CI_unverified"
+      "status": "draft_stale_conflicting_high_risk_integration_review_pending",
+      "purpose": "Robin OSINT"
     }
   ],
   "merged_prs": [
     {
       "number": 219,
-      "sha": "4fbb0c2b28a721154d162efac55fbf8d261264e9",
-      "scope": "worker lease reference hardening"
+      "scope": "worker visibility lease reference hardening",
+      "merge_sha": "4fbb0c2b28a721154d162efac55fbf8d261264e9"
     },
     {
       "number": 220,
-      "sha": "a8debe537969e4f3424a116a233911b4aa237d3d",
-      "scope": "memory v2"
+      "scope": "memory v2",
+      "merge_sha": "a8debe537969e4f3424a116a233911b4aa237d3d"
     },
     {
       "number": 224,
-      "sha": "fdd3fc5cfa73d7162d8f29aac2710f912d81a965",
-      "tested_head": "fdc8070e618a9186738cd2bece17edb17ce1f1f3",
-      "run": 46818729881,
-      "scope": "historical SOL audit archive"
+      "scope": "SOL Sentinel historical economic audit archive",
+      "merge_sha": "fdd3fc5cfa73d7162d8f29aac2710f912d81a965",
+      "test_run": 46818729881
     },
     {
       "number": 225,
-      "sha": "1687ef42ffd925f49ff19d7a4430cd69e7754870",
-      "tested_head": "c580f9035b5b23bb0dd0bd98d8caed0edaa4bcae",
-      "run": 46818649685,
-      "scope": "date-agnostic SOL Sentinel test fixture"
+      "scope": "SOL Sentinel UTC-date-stable test fixture",
+      "merge_sha": "1687ef42ffd925f49ff19d7a4430cd69e7754870",
+      "test_run": 46818649685
+    },
+    {
+      "number": 226,
+      "scope": "memory bootstrap efficiency v2.1",
+      "merge_sha": "1107df907227dc101f9c5f78d4eb2f1a08a92176",
+      "memory_validation_run": 46820292836,
+      "orchestrator_tests_run": 46820292822
+    },
+    {
+      "number": 227,
+      "scope": "Hustler MAGICUSDT read-only research refresh",
+      "merge_sha": "fbb48b848f1f5529220b53b61ab9369fdc12b96b",
+      "tested_head": "e49d63b176e12e586c800ed86a449bcd998b1193",
+      "tests": 12
+    },
+    {
+      "number": 228,
+      "scope": "SOL Sentinel schedule canary context-based provenance",
+      "merge_sha": "204367b5",
+      "tested_head": "c3e39b729054cb739fa4d935509304ee9b6967af"
     }
   ],
   "closed_superseded": [
     195
   ],
   "runtime_gates": {
-    "encrypted_state": "not active; do not use plaintext state for private goals",
-    "production_workers": "reference only; scheduler/PG/remote broker unverified",
-    "cloudflare": "orchestration resource mapping absent",
-    "schedule_canary": "workflow metadata HTTP 404",
-    "main_branch_protection": false
+    "encrypted_state": "NOT_ACTIVATED; PR #229 CI green but owner-managed secret and hosted ciphertext-only canary outstanding; main plaintext state path must not receive sensitive goals",
+    "worker_queue": "PR #219 reference lease hardening merged; production scheduler integration, live PostgreSQL and remote broker failure-domain acceptance remain open under Issue #149",
+    "cloudflare": "No verified mapped Workers/D1/KV/Durable Objects/Queues runtime for this repo",
+    "schedule_canary": "HTTP 404 metadata lookup removed by PR #228; fresh post-merge natural scheduled run not yet verified",
+    "main_branch_protection": false,
+    "robin": "PR #200 old branch remains stale/conflicting; no current-main port/merge validated"
   },
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
@@ -138,6 +147,18 @@
     "https://github.com/orionrayy/ai-determinism-engine/issues/149"
   ],
   "current_focus": {
-    "memory_v2_1_pr": 226
+    "goal": "Finish remaining PR work without bypassing owner security gates; keep GitHub memory compact and source-aligned.",
+    "next": [
+      "PR #229: owner creates ORCHESTRATOR_STATE_ENCRYPTION_KEY in GitHub Actions and completes hosted ciphertext-only canary; do not merge/activate before this",
+      "PR #200: rebase/port Robin OSINT onto current main and repeat core/security CI; old branch remains stale/conflicting",
+      "Verify a fresh scheduled SOL Sentinel canary run after PR #228 merge",
+      "Integrate production queue/worker with scheduler under Issue #149"
+    ]
+  },
+  "memory_capture": {
+    "previous_capture_id": "bubble-002",
+    "latest_bubble_id": "bubble-003",
+    "status": "checkpoint_pending_bubble_record_readback",
+    "date": "2026-12-02"
   }
 }
