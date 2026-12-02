@@ -1,0 +1,47 @@
+name: Hustler MAGIC Research Tests
+on:
+  pull_request:
+    paths:
+      - 'projects/hustler-capital-engine/**'
+      - '.github/workflows/hustler-magic-tests.yml'
+      - '.github/workflows/hustler-magic-research.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/hustler-capital-engine/**'
+      - '.github/workflows/hustler-magic-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hustler-magic-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Compile
+        run: python -m py_compile projects/hustler-capital-engine/magic_engine.py projects/hustler-capital-engine/test_magic_engine.py
+      - name: Offline unit tests
+        working-directory: projects/hustler-capital-engine
+        run: python -m unittest -v
+      - name: No live-order route invariant
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path('projects/hustler-capital-engine/magic_engine.py').read_text()
+          forbidden = ('/fapi/v1/order', '/fapi/v1/batchOrders', '/fapi/v1/leverage', '/fapi/v1/marginType', '/fapi/v1/positionSide/dual', '/fapi/v1/withdraw')
+          found = [route for route in forbidden if route in source]
+          if found:
+              raise SystemExit('live/private write route found: ' + ','.join(found))
+          if 'live_trading_enabled' not in source or 'LIVE_TRADING_DISABLED' not in source:
+              raise SystemExit('live trading must remain disabled')
+          if 'urlopen(request' not in source or 'urllib.request.Request(url, headers=' not in source:
+              raise SystemExit('public HTTP client boundary changed; manual review required')
+          print('PASS: the engine uses only the explicit public GET client and has no known order/account write routes')
+          PY
