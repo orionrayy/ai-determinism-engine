@@ -1,5 +1,7 @@
 > Historical research snapshot — audited 2026-10-30. This report describes the repository/data/operations state at that date; it is not a current operational status report. Revalidate current workflows, state, fees, costs and data before relying on any operational statement.
 
+> Archive preservation metadata: copied into the current repository history on 2026-12-02 by PR #224. The original audit date, research run, artifact reference, and negative findings are retained unchanged.
+
 # SOL Sentinel — Economic Viability Audit
 
 **Audit date:** 2026-10-30 17:50 WIB (10:50 UTC)  
