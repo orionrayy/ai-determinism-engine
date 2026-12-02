@@ -20,7 +20,7 @@ Do not load the historical archive during routine startup. It is preserved byte-
 
 ## 2. Security and cost lineage
 
-Historical v41–v65 controls remain in the active code baseline. Their complete implementation notes are in the private history archive. Compact regression anchors: v41 private structured input boundary; v42 free Gemini model gate; v43 connector upstream cost gate; v44 reconciliation cost closure; v65 deterministic integrity/liveness hardening. These anchors do not replace source-code or CI verification.
+Historical v41–v65 controls remain in the active code baseline. Their complete implementation notes are in the private history archive. Compact regression anchors: v41 private structured input boundary; v42 free Gemini model gate; v43 connector upstream cost gate; v44 — reconciliation cost closure; v65 deterministic integrity/liveness hardening. These anchors do not replace source-code or CI verification.
 
 ## 3. Active system baseline
 
