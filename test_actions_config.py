@@ -369,7 +369,7 @@ class ActionsConfigTests(unittest.TestCase):
         self.assertNotIn('api.github.com/repos/', self.schedule_canary)
         self.assertNotIn('urllib.request', self.schedule_canary)
         self.assertNotIn('GH_TOKEN', self.schedule_canary)
-        self.assertIn('permissions:\\n  contents: read', self.schedule_canary)
+        self.assertIn("permissions:\n  contents: read", self.schedule_canary)
 
 
 if __name__ == '__main__':
