@@ -17,6 +17,7 @@ on:
       - "orchestrator/**"
       - "examples/wokwi-esp32-hello/**"
       - ".github/workflows/wokwi-firmware-validation.yml"
+      - ".github/workflows/sol-sentinel-schedule-canary.yml"
       - "control-plane/**"
       - "render.yaml"
       - "bridge_server.py"

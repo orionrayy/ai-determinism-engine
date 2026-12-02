@@ -24,6 +24,7 @@ class ActionsConfigTests(unittest.TestCase):
         cls.bridge_deploy = (ROOT / '.github' / 'workflows' / 'bridge-deploy.yml').read_text()
         cls.private_input_deploy = (ROOT / '.github' / 'workflows' / 'private-input-deploy.yml').read_text()
         cls.private_input_tests = (ROOT / '.github' / 'workflows' / 'private-input-tests.yml').read_text()
+        cls.schedule_canary = (ROOT / '.github' / 'workflows' / 'sol-sentinel-schedule-canary.yml').read_text()
         cls.state = json.loads((ROOT / '.orchestrator' / 'state.json').read_text())
 
     def test_free_only_workflow_does_not_expose_paid_adapter_secrets(self):
@@ -357,6 +358,18 @@ class ActionsConfigTests(unittest.TestCase):
         self.assertEqual(diagram["version"], 1)
         self.assertEqual(diagram["parts"][0]["type"], "board-esp32-devkit-c-v4")
         self.assertIn("WOKWI_SIMULATION_PASS", firmware)
+
+    def test_sol_sentinel_schedule_canary_uses_trusted_run_context(self):
+        self.assertIn('github.event_name == \'schedule\'', self.schedule_canary)
+        self.assertIn('WORKFLOW_NAME: ${{ github.workflow }}', self.schedule_canary)
+        self.assertIn('WORKFLOW_REF: ${{ github.workflow_ref }}', self.schedule_canary)
+        self.assertIn('WORKFLOW_SHA: ${{ github.workflow_sha }}', self.schedule_canary)
+        self.assertIn('github-actions-run-context', self.schedule_canary)
+        self.assertIn('workflow_path', self.schedule_canary)
+        self.assertNotIn('api.github.com/repos/', self.schedule_canary)
+        self.assertNotIn('urllib.request', self.schedule_canary)
+        self.assertNotIn('GH_TOKEN', self.schedule_canary)
+        self.assertIn("permissions:\n  contents: read", self.schedule_canary)
 
 
 if __name__ == '__main__':
