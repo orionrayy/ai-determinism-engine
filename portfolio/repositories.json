@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-06",
+  "generated_at": "2026-12-06T10:43:00Z",
   "root_repository": "ai-determinism-engine",
   "root_branch": "main",
-  "integration_branch": "feat/portfolio-repository-federation-20261206",
+  "integration_branch": "fix/portfolio-snapshot-refresh-20261206",
   "integration_model": "git-submodules-with-separate-source-of-truth",
   "repositories": [
     {
@@ -11,18 +11,20 @@
       "visibility": "public",
       "role": "control-plane-root",
       "default_branch": "main",
-      "main_sha": "b7570202aeae8cf30db18cc59d33ea76f7edd1a2",
-      "files": 547,
-      "directories": 94,
-      "bytes": 10204712,
-      "branches": 246,
+      "main_sha": "f4429e462ad745f268283326b2bf2e4315d36205",
+      "files": 555,
+      "directories": 101,
+      "bytes": 10231160,
+      "branches": 247,
       "pulls": {
-        "total": 226,
-        "open": 3,
-        "merged": 153,
+        "total": 227,
+        "open": 2,
+        "merged": 155,
         "closed_unmerged": 70
       },
-      "integration": "root"
+      "integration": "root",
+      "gitlinks": 7,
+      "workflow_count": 24
     },
     {
       "name": "projects",
@@ -106,15 +108,15 @@
       "visibility": "private",
       "role": "private-memory-vault",
       "default_branch": "main",
-      "main_sha": "6669cd2b111418eaf7484491c0f99b96df07ab12",
+      "main_sha": "f2c64953e6b2c8ced9bae99b0cd9489b49dc7647",
       "files": 216,
       "directories": 111,
       "bytes": 13803332,
       "branches": 15,
       "pulls": {
         "total": 12,
-        "open": 6,
-        "merged": 6,
+        "open": 5,
+        "merged": 7,
         "closed_unmerged": 0
       },
       "integration": "private-submodule",
@@ -167,13 +169,13 @@
     "private": 4,
     "populated": 8,
     "empty": 0,
-    "files": 1224,
-    "directories": 315,
-    "file_bytes": 30317487,
-    "branches": 313,
-    "pulls": 277,
-    "pulls_open": 33,
-    "pulls_merged": 169,
+    "files": 1232,
+    "directories": 322,
+    "file_bytes": 30343935,
+    "branches": 315,
+    "pulls": 278,
+    "pulls_open": 31,
+    "pulls_merged": 172,
     "pulls_closed_unmerged": 75
   }
 }
