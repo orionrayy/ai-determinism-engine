@@ -285,8 +285,13 @@ def command_validate(args: argparse.Namespace) -> int:
             markdown = markdown_path.read_bytes()
             if len(markdown) > MAX_MARKDOWN_BYTES:
                 raise ValueError("Markdown exceeds size limit: " + str(markdown_path))
-            if "summary_md_sha256" in record and record["summary_md_sha256"] != hashlib.sha256(markdown).hexdigest():
-                raise ValueError("Markdown digest mismatch: " + str(markdown_path))
+            markdown_digest = hashlib.sha256(markdown).hexdigest()
+            if "summary_md_sha256" in record and record["summary_md_sha256"] != markdown_digest:
+                raise ValueError(
+                    "Markdown digest mismatch: " + str(markdown_path)
+                    + " (stored=" + str(record["summary_md_sha256"])
+                    + ", calculated=" + markdown_digest + ")"
+                )
         elif "summary_md_sha256" in record:
             raise ValueError("Markdown companion is missing: " + str(markdown_path))
         count += 1
