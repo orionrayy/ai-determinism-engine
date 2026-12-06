@@ -1,0 +1,21 @@
+[submodule "portfolio/public/projects"]
+	path = portfolio/public/projects
+	url = https://github.com/orionrayy/projects.git
+[submodule "portfolio/public/project-SKRIPSI"]
+	path = portfolio/public/project-SKRIPSI
+	url = https://github.com/orionrayy/project-SKRIPSI.git
+[submodule "portfolio/public/something-for-the-nameless"]
+	path = portfolio/public/something-for-the-nameless
+	url = https://github.com/orionrayy/something-for-the-nameless.git
+[submodule "portfolio/private/ace-math-puzzle"]
+	path = portfolio/private/ace-math-puzzle
+	url = https://github.com/orionrayy/ace-math-puzzle.git
+[submodule "portfolio/private/project-memory-and-database"]
+	path = portfolio/private/project-memory-and-database
+	url = https://github.com/orionrayy/project-memory-and-database.git
+[submodule "portfolio/private/sugarnymous-platform"]
+	path = portfolio/private/sugarnymous-platform
+	url = https://github.com/orionrayy/sugarnymous-platform.git
+[submodule "portfolio/private/black-iso-android"]
+	path = portfolio/private/black-iso-android
+	url = https://github.com/orionrayy/black-iso-android.git
