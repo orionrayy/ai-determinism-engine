@@ -271,8 +271,13 @@ def command_validate(args: argparse.Namespace) -> int:
         validate_record(without_digest)
         # Legacy v1.0 records created before content hashing remain readable.
         # New writes always include the digest; if present it must verify.
-        if digest is not None and digest != record_digest(record):
-            raise ValueError("JSON digest mismatch: " + str(path))
+        calculated_digest = record_digest(record) if digest is not None else None
+        if digest is not None and digest != calculated_digest:
+            raise ValueError(
+                "JSON digest mismatch: " + str(path)
+                + " (stored=" + str(digest)
+                + ", calculated=" + str(calculated_digest) + ")"
+            )
         markdown_path = path.with_suffix(".md")
         if markdown_path.exists():
             if markdown_path.is_symlink() or not markdown_path.resolve().is_relative_to(root_resolved):
@@ -280,8 +285,13 @@ def command_validate(args: argparse.Namespace) -> int:
             markdown = markdown_path.read_bytes()
             if len(markdown) > MAX_MARKDOWN_BYTES:
                 raise ValueError("Markdown exceeds size limit: " + str(markdown_path))
-            if "summary_md_sha256" in record and record["summary_md_sha256"] != hashlib.sha256(markdown).hexdigest():
-                raise ValueError("Markdown digest mismatch: " + str(markdown_path))
+            markdown_digest = hashlib.sha256(markdown).hexdigest()
+            if "summary_md_sha256" in record and record["summary_md_sha256"] != markdown_digest:
+                raise ValueError(
+                    "Markdown digest mismatch: " + str(markdown_path)
+                    + " (stored=" + str(record["summary_md_sha256"])
+                    + ", calculated=" + markdown_digest + ")"
+                )
         elif "summary_md_sha256" in record:
             raise ValueError("Markdown companion is missing: " + str(markdown_path))
         count += 1
