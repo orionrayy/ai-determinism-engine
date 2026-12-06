@@ -271,8 +271,13 @@ def command_validate(args: argparse.Namespace) -> int:
         validate_record(without_digest)
         # Legacy v1.0 records created before content hashing remain readable.
         # New writes always include the digest; if present it must verify.
-        if digest is not None and digest != record_digest(record):
-            raise ValueError("JSON digest mismatch: " + str(path))
+        calculated_digest = record_digest(record) if digest is not None else None
+        if digest is not None and digest != calculated_digest:
+            raise ValueError(
+                "JSON digest mismatch: " + str(path)
+                + " (stored=" + str(digest)
+                + ", calculated=" + str(calculated_digest) + ")"
+            )
         markdown_path = path.with_suffix(".md")
         if markdown_path.exists():
             if markdown_path.is_symlink() or not markdown_path.resolve().is_relative_to(root_resolved):
