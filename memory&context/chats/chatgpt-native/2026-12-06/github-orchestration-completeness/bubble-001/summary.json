@@ -7,7 +7,7 @@
   "status": "verified",
   "intent_summary": "Produce a comprehensive, evidence-based inventory and completeness report of the repositories visible on the connected GitHub account and the current capabilities, configuration surface, workflows, operations, and gaps of the AI orchestration system.",
   "user_message_summary": "The user asks for a complete list and report of uploaded GitHub reports, statistics, data, and all currently available orchestration features and variables.",
-  "assistant_digest": "Audited all eight repositories visible through the connected GitHub integration, recursively indexed 1,223 files across seven populated repositories, read orchestration governance/memory and selected architecture/source files, enumerated all 23 GitHub Actions workflows, extracted selected Python and workflow configuration variable names without reading secret values, reconciled PR and issue activity, reviewed recent Actions runs and selected failures, and created a private-vault audit PR with a 24 KB report, 307 KB file inventory JSON, and 13 KB workflow/config catalog. The report separates main-branch source implementation from GitHub CI evidence and unverified remote production runtime.",
+  "assistant_digest": "Audited all eight visible repositories and their default-branch trees. After federation merge, aggregate inventory is 1,230 source files, 319 directories and 30,333,596 bytes. The root contains 553 blobs and seven pinned gitlinks; all seven external repositories are represented as submodules. PR #231 merged at 5c86ae3e4aa4ba0ac8de1f4a0dcb5b488eff3cfb. Main contains 24 workflows. GitHub reports 315 branches and 278 PRs across the eight-repository portfolio. The latest 100 Actions sample contains 79 successes, 18 failures and 3 cancellations out of 100; this is not a lifetime success rate.",
   "decisions": [
     "Use current GitHub main SHA as source of truth; recorded L0 and L1 checkpoint pointers are inconsistent with current main and need reconciliation.",
     "Keep the detailed file inventory and full technical report in the private project-memory-and-database repository.",
@@ -23,25 +23,24 @@
     "Preserve exact evidence and do not claim production-scale capacity without measurements."
   ],
   "tasks": [
-    "Review private audit PR #14 and merge when appropriate.",
-    "Reconcile ORCHESTRATION_MEMORY.md and latest-context.json to the actual main SHA and current PR/run state.",
-    "Resolve PR #229 encrypted-state key and hosted ciphertext-only canary.",
-    "Complete queue/worker production scheduler integration under Issue #149.",
-    "Investigate SOL Sentinel research workflow artifact-missing failure and classify Binance HTTP 451 in MAGICUSDT research.",
-    "Set explicit branch protection and triage 31 open PRs across the visible portfolio."
+    "Review private audit PR #14 and merge after exact integrity validation.",
+    "Synchronize ORCHESTRATION_MEMORY.md and latest-context.json with current main SHA after exact read-back.",
+    "Resolve PR #229 encrypted-state key and hosted ciphertext-only acceptance gate.",
+    "Complete production scheduler and queue-worker integration under Issue #149.",
+    "Fix SOL Sentinel Research contract-test drift and keep MAGICUSDT research marked unavailable after provider HTTP 451.",
+    "Establish branch protection and triage remaining open portfolio PRs."
   ],
   "evidence": [
-    "Visible GitHub portfolio: 8 repositories, 4 public and 4 private.",
-    "Recursive tree inventory: 1,223 files, 315 directories, 30,317,028 bytes across seven populated repositories; something-for-the-nameless is empty.",
-    "ai-determinism-engine main HEAD: b7570202aeae8cf30db18cc59d33ea76f7edd1a2.",
-    "Engine tree: 547 files, 94 directories, 10,204,712 bytes; 23 workflow YAML files.",
-    "Engine PRs: 225 total, 2 open, 153 merged, 70 closed-unmerged; open PRs #229 and #200.",
-    "Engine branches: 245, all reported protected=false; branch-protection detail endpoint returned 403.",
-    "Engine Actions total_count: 6,227. Recent sample: 79 success, 18 failure, 3 cancelled out of 100.",
-    "Run #47510737785 failed because Binance Futures exchangeInfo returned HTTP 451.",
-    "Run #47573579314 SOL Sentinel Research failed, and no research-output artifact was found.",
-    "Private audit PR #14 contains REPORT.md, repository-inventory.json, workflow-and-config-catalog.json. All three files were fetched from the audit branch after write and had expected nonzero sizes.",
-    "Private audit PR URL: https://github.com/orionrayy/project-memory-and-database/pull/14"
+    "8 repositories: 4 public, 4 private; all 8 now have populated main trees.",
+    "Aggregate inventory: 1,230 source files, 319 directories, 30,333,596 bytes.",
+    "Engine main: 5c86ae3e4aa4ba0ac8de1f4a0dcb5b488eff3cfb; 553 blobs, 98 directories, 7 gitlinks, 10,220,821 bytes.",
+    "Engine workflow catalog: 24 workflow definitions.",
+    "Portfolio: 315 branches and 278 PRs (33 open, 170 merged, 75 closed-unmerged).",
+    "Engine Actions total_count: 6,232; 100-run sample: 79 success, 18 failure, 3 cancelled.",
+    "Portfolio Integrity main run #47638975521 succeeded on the portfolio-federation merge commit.",
+    "Run #47638212298 failed because Binance Futures exchangeInfo returned HTTP 451.",
+    "Run #47573579314 SOL Sentinel Research failed on two stale workflow-contract assertions; later research/backtest steps were skipped.",
+    "Private audit PR #14 contains REPORT.md, repository-inventory.json and workflow-and-config-catalog.json with full inventory/catalog detail."
   ],
   "projects": [
     "ai-determinism-engine",
@@ -56,12 +55,15 @@
   "private_vault_ref": "vault-record:github-orchestration-completeness-2026-12-06-bubble-001",
   "source_refs": [
     "https://github.com/orionrayy/ai-determinism-engine",
-    "https://github.com/orionrayy/ai-determinism-engine/commit/b7570202aeae8cf30db18cc59d33ea76f7edd1a2",
+    "https://github.com/orionrayy/ai-determinism-engine/commit/5c86ae3e4aa4ba0ac8de1f4a0dcb5b488eff3cfb",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/231",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/230",
     "https://github.com/orionrayy/ai-determinism-engine/pull/229",
     "https://github.com/orionrayy/ai-determinism-engine/pull/200",
     "https://github.com/orionrayy/ai-determinism-engine/issues/149",
-    "https://github.com/orionrayy/project-memory-and-database/pull/14"
+    "https://github.com/orionrayy/project-memory-and-database/pull/14",
+    "https://github.com/orionrayy/ai-determinism-engine/actions/runs/47638975521"
   ],
-  "summary_md_sha256": "ca3324ebffda7acbb6acde2305855e98a0740d6af5d0e7b20f17441540799f1b",
-  "content_sha256": "f109f081d7f4a7d64929c905c9478384ea0745f7990873e2723df28e00741a9f"
+  "summary_md_sha256": "cfe2c32dde3d37588f67c0f8685900fb8bf9268697aad5fe8c13552347827250",
+  "content_sha256": "da51cf0f8f5855a0905cbbf5883e8433caf75857379fe3e3cf3b99b5442314fb"
 }
