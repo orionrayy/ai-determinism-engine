@@ -1,0 +1,38 @@
+name: Portfolio Integrity
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".gitmodules"
+      - "portfolio/**"
+      - "scripts/validate_portfolio.py"
+      - ".github/workflows/portfolio-integrity.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".gitmodules"
+      - "portfolio/**"
+      - "scripts/validate_portfolio.py"
+      - ".github/workflows/portfolio-integrity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-integrity-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout root repository without fetching private submodules
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          submodules: false
+          persist-credentials: false
+      - name: Validate portfolio catalog and gitlinks
+        run: python3 scripts/validate_portfolio.py
