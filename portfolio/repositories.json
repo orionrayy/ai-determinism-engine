@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "generated_at": "2026-12-06",
-  "root_repository": "orionrayy/ai-determinism-engine",
+  "root_repository": "ai-determinism-engine",
   "root_branch": "main",
   "integration_branch": "feat/portfolio-repository-federation-20261206",
   "integration_model": "git-submodules-with-separate-source-of-truth",
