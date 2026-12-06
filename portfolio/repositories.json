@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06",
+  "root_repository": "orionrayy/ai-determinism-engine",
+  "root_branch": "main",
+  "integration_branch": "feat/portfolio-repository-federation-20261206",
+  "integration_model": "git-submodules-with-separate-source-of-truth",
+  "repositories": [
+    {
+      "name": "ai-determinism-engine",
+      "visibility": "public",
+      "role": "control-plane-root",
+      "default_branch": "main",
+      "main_sha": "b7570202aeae8cf30db18cc59d33ea76f7edd1a2",
+      "files": 547,
+      "directories": 94,
+      "bytes": 10204712,
+      "branches": 246,
+      "pulls": {
+        "total": 226,
+        "open": 3,
+        "merged": 153,
+        "closed_unmerged": 70
+      },
+      "integration": "root"
+    },
+    {
+      "name": "projects",
+      "visibility": "public",
+      "role": "public-project-collection",
+      "default_branch": "main",
+      "main_sha": "d506ce37043f7966ba89eb4a6b39de436d88ba06",
+      "files": 236,
+      "directories": 50,
+      "bytes": 1584924,
+      "branches": 40,
+      "pulls": {
+        "total": 32,
+        "open": 18,
+        "merged": 9,
+        "closed_unmerged": 5
+      },
+      "integration": "submodule",
+      "path": "portfolio/public/projects"
+    },
+    {
+      "name": "project-SKRIPSI",
+      "visibility": "public",
+      "role": "academic-document-engineering",
+      "default_branch": "main",
+      "main_sha": "1e4c3ab0f1fe37e7a0c4e463450e6fd2b546c713",
+      "files": 135,
+      "directories": 49,
+      "bytes": 1097005,
+      "branches": 7,
+      "pulls": {
+        "total": 6,
+        "open": 5,
+        "merged": 1,
+        "closed_unmerged": 0
+      },
+      "integration": "submodule",
+      "path": "portfolio/public/project-SKRIPSI"
+    },
+    {
+      "name": "something-for-the-nameless",
+      "visibility": "public",
+      "role": "mobile-3d-game-project",
+      "default_branch": "main",
+      "main_sha": "0c1f114c8a5358abf9416c16a98b99b09d534fd4",
+      "files": 1,
+      "directories": 0,
+      "bytes": 459,
+      "branches": 1,
+      "pulls": {
+        "total": 0,
+        "open": 0,
+        "merged": 0,
+        "closed_unmerged": 0
+      },
+      "integration": "submodule",
+      "path": "portfolio/public/something-for-the-nameless",
+      "note": "Only an initialization README exists; application source and assets are not yet present."
+    },
+    {
+      "name": "ace-math-puzzle",
+      "visibility": "private",
+      "role": "math-puzzle-web-app",
+      "default_branch": "main",
+      "main_sha": "c9afe4c9e38f40df03ac623b7c8db6a7b46b2821",
+      "files": 81,
+      "directories": 8,
+      "bytes": 781467,
+      "branches": 2,
+      "pulls": {
+        "total": 0,
+        "open": 0,
+        "merged": 0,
+        "closed_unmerged": 0
+      },
+      "integration": "private-submodule",
+      "path": "portfolio/private/ace-math-puzzle"
+    },
+    {
+      "name": "project-memory-and-database",
+      "visibility": "private",
+      "role": "private-memory-vault",
+      "default_branch": "main",
+      "main_sha": "6669cd2b111418eaf7484491c0f99b96df07ab12",
+      "files": 216,
+      "directories": 111,
+      "bytes": 13803332,
+      "branches": 15,
+      "pulls": {
+        "total": 12,
+        "open": 6,
+        "merged": 6,
+        "closed_unmerged": 0
+      },
+      "integration": "private-submodule",
+      "path": "portfolio/private/project-memory-and-database",
+      "note": "Expanded conversation records and private archives remain in the private repository; never publish as copied files into the public root."
+    },
+    {
+      "name": "sugarnymous-platform",
+      "visibility": "private",
+      "role": "private-platform-source-placeholder",
+      "default_branch": "main",
+      "main_sha": "efbea5aede8562e0fce29c6ee69da22ff13585e4",
+      "files": 2,
+      "directories": 0,
+      "bytes": 2812,
+      "branches": 2,
+      "pulls": {
+        "total": 1,
+        "open": 1,
+        "merged": 0,
+        "closed_unmerged": 0
+      },
+      "integration": "private-submodule",
+      "path": "portfolio/private/sugarnymous-platform",
+      "note": "Main contains only two Markdown files; app source remains absent from main."
+    },
+    {
+      "name": "black-iso-android",
+      "visibility": "private",
+      "role": "android-related-binary-and-tooling-project",
+      "default_branch": "main",
+      "main_sha": "ae587524f404b0d49749eda6129da322aec8ffd5",
+      "files": 6,
+      "directories": 3,
+      "bytes": 2842776,
+      "branches": 1,
+      "pulls": {
+        "total": 0,
+        "open": 0,
+        "merged": 0,
+        "closed_unmerged": 0
+      },
+      "integration": "private-submodule",
+      "path": "portfolio/private/black-iso-android"
+    }
+  ],
+  "totals": {
+    "repositories": 8,
+    "public": 4,
+    "private": 4,
+    "populated": 8,
+    "empty": 0,
+    "files": 1224,
+    "directories": 315,
+    "file_bytes": 30317487,
+    "branches": 313,
+    "pulls": 277,
+    "pulls_open": 33,
+    "pulls_merged": 169,
+    "pulls_closed_unmerged": 75
+  }
+}
