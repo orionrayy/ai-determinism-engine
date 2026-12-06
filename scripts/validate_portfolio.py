@@ -75,7 +75,7 @@ def main() -> int:
 
     if not GITMODULES.is_file():
         fail(".gitmodules is missing")
-    config = run_git("config", "-f", ".gitmodules", "--get-regexp", r"^submodule\\..*\\.(path|url)$")
+    config = run_git("config", "-f", ".gitmodules", "--get-regexp", r"^submodule\..*\.(path|url)$")
     actual_paths: dict[str, str] = {}
     actual_urls: dict[str, str] = {}
     for line in config.splitlines():
