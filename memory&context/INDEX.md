@@ -49,7 +49,9 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 
 ## PKL Rheva-style visual alignment V9 — 2026-12-08
-- [bubble-005 — sanitized style-alignment summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-005/summary.md): V9 visual parity to the Rheva master, final render/metadata QA and delivery package.
+- [bubble-005 — sanitized style-alignment summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-005/summary.md): archived V9 style/render checkpoint; this is historical and is not the latest working baseline after the user's V17 correction.
 
 ## PKL Rheva-style follow-up and reopened QA — 2026-12-08
-- [bubble-001 — sanitized follow-up summary](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-001/summary.md): shared-link retrieval failed (HTTP 503); prior V9 checkpoint recovered; styling and duplicated endorsement-page reports remain open pending source-file re-audit.
+- [bubble-001 — initial follow-up summary](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-001/summary.md): reopened styling and duplicated endorsement-page defects; V9 was recovered as an earlier archive entry.
+
+- [bubble-002 — user correction: latest checkpoint V17](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-002/summary.md): V17 is the user-reported latest state; shared link remains HTTP 503 and V17 artifact-level verification is pending.
