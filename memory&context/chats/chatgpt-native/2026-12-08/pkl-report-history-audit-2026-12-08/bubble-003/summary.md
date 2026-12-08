@@ -40,7 +40,7 @@ Raise the quality, naturalness, and completeness of two PKL-report drafts to the
 ## Artifact
 
 - Package: Paket_Laporan_PKL_Standar_Rheva_V2_2026-12-08.zip
-- ZIP SHA-256: 2af7f9ad12dcc03ef1d649465a740cd1186710bc482ef2f7db4173941920d43b
+- ZIP SHA-256 final V2.1: `adffc86384c0e839dc8f2fb414ef077930e2124a6394923689d89dd049cc4197`
 
 ## Private expansion
 
