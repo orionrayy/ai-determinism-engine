@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
   "main_sha": "ae6e03cfea4bd3092df15ba44b868617359ccd1d",
@@ -157,27 +157,43 @@
   },
   "memory_capture": {
     "previous_capture_id": "bubble-004",
-    "latest_bubble_id": "bubble-005",
-    "status": "readback_verified",
-    "date": "2026-12-08",
-    "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08"
+    "latest_bubble_id": "bubble-001",
+    "status": "write_pending_readback",
+    "date": "2026-12-09",
+    "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
+    "disposition": "v19_delivered_ready_for_user_review"
   },
   "active_case": {
-    "project": "PKL Rheva-style report alignment",
-    "latest_checkpoint": "V18",
-    "checkpoint_evidence": "V17 DOCX sources reopened, V18 DOCX/PDF renders and ZIP hash verified",
-    "status": "V18_CORRECTED_REVIEW_DRAFT",
-    "baseline": "User-designated V17; V9/V10 are historical only",
+    "project": "PKL Rheva-school report rebuild",
+    "latest_checkpoint": "V19",
+    "checkpoint_evidence": "UPLOADED_V18_SOURCE_AND_FINAL_V19_BINARIES_VERIFIED",
+    "source_baseline": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
+    "v9_status": "not_used; V9 binaries were unavailable",
+    "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
+    "output": {
+      "archive": "Paket_Laporan_PKL_RhevaSchool_V19_2026-12-09.zip",
+      "sha256": "46e32f40b80529b14fead12d693575dfc68a270689d6108389d53e437d211683",
+      "case_a_pdf_pages": 23,
+      "case_b_pdf_pages": 28
+    },
+    "qa": {
+      "rendered_pages_inspected": 51,
+      "docx_integrity": "PASS",
+      "pdf_preflight": "PASS_A4_UNENCRYPTED",
+      "a11y": "0 high / 0 medium / 0 low each",
+      "editorial_placeholder_scan": "NO_MATCHES",
+      "zip_roundtrip_manifest": "PASS"
+    },
     "unresolved": [
-      "confirm each student's academic-year label against PKL period",
-      "obtain authentic journals, attendance, photos, assessment/certificate documents and current school/company signatories",
-      "PT Satya Utama Boga incorporation chronology conflicts; omit until official confirmation"
+      "confirm school-year and PKL date consistency for both reports",
+      "confirm authorized school/company signatories and signatures",
+      "obtain authentic journals, attendance, activity photos and required assessment/certificate records",
+      "company history/incorporation facts without consistent evidence remain omitted"
     ],
-    "latest_artifact": {
-      "package": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
-      "sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
-      "widaningsih_pages": 24,
-      "tyaz_pages": 29
-    }
+    "next": [
+      "collect user review feedback",
+      "apply source-supported corrections only",
+      "do not declare institutional acceptance before signatures and evidence are complete"
+    ]
   }
 }
