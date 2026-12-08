@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-08",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "204367b5ba332df5ebb1e1d3dd81ded25143fdd7",
+  "main_sha": "ef95cc29acf716d3e36c5d29f0bfd9979b9fa513",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -156,9 +156,9 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-002",
-    "latest_bubble_id": "bubble-003",
-    "status": "checkpoint_pending_bubble_record_readback",
-    "date": "2026-12-02"
+    "previous_capture_id": "bubble-003",
+    "latest_bubble_id": "bubble-001",
+    "status": "readback_verified_partial_scope",
+    "date": "2026-12-08"
   }
 }
