@@ -156,12 +156,12 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-001",
-    "latest_bubble_id": "bubble-002",
-    "status": "readback_pending",
+    "previous_capture_id": "bubble-002",
+    "latest_bubble_id": "bubble-003",
+    "status": "write_pending_readback",
     "date": "2026-12-08",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
-    "disposition": "checkpoint_v17_user_reported"
+    "disposition": "checkpoint_v17_user_reported_source_bytes_not_found"
   },
   "active_case": {
     "project": "PKL Rheva-style report alignment",
@@ -175,8 +175,11 @@
       "authentic journals, attendance, activity photos, assessments and institutional sign-off"
     ],
     "retrieval_blockers": [
-      "shared ChatGPT URL returned HTTP 503 on repeated attempts",
-      "V17 editable DOCX pair and its package were not surfaced in the available Library search"
+      "shared ChatGPT URL remains inaccessible; earlier retrieval retries returned HTTP 503 and current web open reports inaccessible",
+      "V17 DOCX/PDF/ZIP not found in Library after targeted searches and recent DOCX/PDF/ZIP metadata listing",
+      "project-SKRIPSI main repository tree contains no PKL/Rheva/V17 report artifacts",
+      "project-memory-and-database contains history records but no V17 report binaries",
+      "local /mnt/data contains no mounted source attachments"
     ],
     "do_not_conflate": [
       "An older Skripsi Nawawi V15-V17 chronology concerns a different document stream and is not the current PKL V17 evidence"
@@ -185,7 +188,17 @@
       "latest V17 editable DOCX for report A",
       "latest V17 editable DOCX for report B",
       "Rheva reference DOCX or PDF",
-      "V17 package ZIP or exact V17 conversation transcript"
-    ]
+      "V17 package ZIP or exact V17 conversation transcript/change list"
+    ],
+    "last_rebuild_attempt": {
+      "request": "rebuild and deliver V17",
+      "result": "NOT_EXECUTED",
+      "reason": "source DOCX bytes and V17 change set unavailable; creating a replacement from summaries would fabricate content",
+      "excluded": [
+        "V9 historical description",
+        "unrelated legacy PKL Library files",
+        "Skripsi Nawawi V15-V17 stream"
+      ]
+    }
   }
 }
