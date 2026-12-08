@@ -1,10 +1,10 @@
 # Memory & Context Index
 
-Updated: 2026-12-02
+Updated: 2026-12-08
 
 ## Current conversation and active work
 - Memory v2 is implemented on `main`; v2.1 bootstrap-efficiency refinement is under review.
-- Current main SHA: `fdd3fc5cfa73d7162d8f29aac2710f912d81a965`.
+- Main HEAD verified before this bubble-capture checkpoint: `ef95cc29acf716d3e36c5d29f0bfd9979b9fa513`.
 - Current open PRs: #217 encrypted state, #200 Robin OSINT, #197 MAGICUSDT research, #169 opportunity radar.
 - Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture.
 - Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
@@ -31,3 +31,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## GitHub portfolio and orchestration completeness audit — 2026-12-06
 - [Full GitHub inventory and orchestration audit](https://github.com/orionrayy/project-memory-and-database/pull/14): private-vault report PR #14 contains full file-level inventory, workflow catalog, selected runtime configuration names, PR/Actions statistics and maturity/gap assessment. Public summary record: [bubble-001](chats/chatgpt-native/2026-12-06/github-orchestration-completeness/bubble-001/).
+
+
+## PKL report-writing history — 2026-12-08
+- [bubble-001 — sanitized report-history summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-001/summary.md): Library artifact timeline, school handbook requirements, report defects, Document Craft routing and explicit limits on evidence of commercial joki work.
