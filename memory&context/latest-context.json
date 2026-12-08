@@ -158,7 +158,7 @@
   "memory_capture": {
     "previous_capture_id": "bubble-004",
     "latest_bubble_id": "bubble-005",
-    "status": "write_pending_readback",
+    "status": "readback_verified",
     "date": "2026-12-08",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08"
   },
