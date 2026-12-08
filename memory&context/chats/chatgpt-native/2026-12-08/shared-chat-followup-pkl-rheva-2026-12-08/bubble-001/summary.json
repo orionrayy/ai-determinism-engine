@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "source": "chatgpt-native",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
+  "bubble_id": "bubble-001",
+  "status": "partial_reaudit_required",
+  "intent": "Analyze and continue PKL report alignment against a supplied Rheva reference.",
+  "evidence": {
+    "orchestration_repo_main": "7d5ba1d944e632c6b4f6a901627c075cb8fd1fcd",
+    "prior_checkpoint": "bubble-005",
+    "prior_report_pdf_pages": [
+      32,
+      34
+    ],
+    "rendered_pages_reviewed": 66,
+    "prior_qa_claims": [
+      "A4 portrait",
+      "embedded fonts",
+      "DOCX package integrity",
+      "ZIP integrity",
+      "post-metadata render identity"
+    ],
+    "outstanding_authentic_evidence": [
+      "journals",
+      "attendance",
+      "activity photographs",
+      "school/company records",
+      "assessments",
+      "signatures",
+      "institutional sign-off"
+    ]
+  },
+  "reopened_user_reported_issues": [
+    "Visual styling remained different from the Rheva reference.",
+    "Multiple duplicated endorsement/approval sheets and other document defects were reported."
+  ],
+  "retrieval": {
+    "shared_link_status": "HTTP 503 on repeated retrieval attempts",
+    "current_conversation_attachments": 0,
+    "targeted_library_search": "V9 package not surfaced"
+  },
+  "disposition": {
+    "v9": "historical_candidate_reaudit_required",
+    "report_files_modified": false,
+    "reason": "Required source report/reference binaries were unavailable for inspection and editing.",
+    "required_inputs": [
+      "latest two editable PKL report DOCX files",
+      "Rheva reference DOCX or PDF",
+      "preferably the V9 ZIP package",
+      "official source evidence for per-student school/program identity"
+    ]
+  },
+  "privacy": {
+    "raw_transcript_saved": false,
+    "student_identifiers_saved": false,
+    "client_documents_saved": false,
+    "credentials_saved": false
+  }
+}
