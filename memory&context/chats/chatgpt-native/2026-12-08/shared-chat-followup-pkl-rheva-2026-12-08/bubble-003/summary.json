@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
+  "bubble_id": "bubble-003",
+  "date": "2026-12-08",
+  "status": "SOURCE_RETRIEVAL_BLOCKED",
+  "latest_checkpoint": {
+    "value": "V17",
+    "evidence": "USER_REPORTED_NOT_INDEPENDENTLY_READBACK_VERIFIED"
+  },
+  "request": "Rebuild and deliver V17 PKL report files.",
+  "checks": {
+    "library_search": "No V17 report binaries or matching current report pair surfaced.",
+    "library_recent_docx_pdf_zip_listing": "No matching PKL artifacts after 2026-12-07.",
+    "project_skripsi_tree": "184 entries; no PKL/Rheva/Widaningsih/Tyaz/V17 artifact paths.",
+    "private_memory_tree": "History notes present; no V17 report binaries.",
+    "local_mnt_data": "No mounted source attachments.",
+    "shared_chat_url": "Inaccessible; earlier retries returned HTTP 503."
+  },
+  "excluded_substitutions": [
+    "V9 historical memory-only state (binary unavailable)",
+    "Older unrelated PKL files with different case identity",
+    "Skripsi Nawawi V15-V17 document chronology"
+  ],
+  "build": {
+    "produced": false,
+    "modified_source": false,
+    "reason": "Source DOCX and V17 change set unavailable; reconstruction from summaries would fabricate content."
+  },
+  "required_inputs": [
+    "V17 DOCX report A",
+    "V17 DOCX report B",
+    "Rheva reference DOCX/PDF",
+    "V17 ZIP or accessible transcript/change log"
+  ],
+  "open_findings": [
+    "visual style mismatch",
+    "duplicate endorsement/approval pages",
+    "other layout/content defects"
+  ],
+  "next_action": "Once source binaries are available, rebuild from V17, reconcile endorsement pages semantically, align Rheva style, render all pages, audit TOC/page numbers and deliver verified DOCX/PDF/ZIP."
+}
