@@ -3,7 +3,7 @@
   "updated_at": "2026-12-08",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "bb747755a8f442ba6ec1948cb87db58e1c625595",
+  "main_sha": "ae6e03cfea4bd3092df15ba44b868617359ccd1d",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -156,9 +156,27 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-004",
-    "latest_bubble_id": "bubble-005",
+    "previous_capture_id": "bubble-005",
+    "latest_bubble_id": "bubble-001",
     "status": "readback_verified",
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
+    "disposition": "partial_reaudit_required"
+  },
+  "active_case": {
+    "project": "PKL Rheva-style report alignment",
+    "status": "BLOCKED_ON_SOURCE_ARTIFACTS",
+    "prior_candidate": "V9",
+    "unresolved": [
+      "user-reported visual style mismatch",
+      "user-reported duplicate endorsement/approval pages",
+      "authentic institutional evidence and sign-off"
+    ],
+    "next_required_inputs": [
+      "latest editable DOCX for report A",
+      "latest editable DOCX for report B",
+      "Rheva reference DOCX or PDF",
+      "preferably V9 ZIP package"
+    ]
   }
 }
