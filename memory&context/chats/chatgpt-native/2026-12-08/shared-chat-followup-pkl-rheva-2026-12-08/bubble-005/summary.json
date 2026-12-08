@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
+  "bubble_id": "bubble-005",
+  "status": "v18_corrected_review_draft_verified",
+  "baseline": "user-designated V17; V9/V10 historical only",
+  "artifacts": {
+    "package": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
+    "zip_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
+    "widaningsih_pdf_pages": 24,
+    "tyaz_pdf_pages": 29
+  },
+  "verified": [
+    "Screenshot audit table/placeholders belong to earlier draft; absent from current V17 text",
+    "Widaningsih duplicate company-profile column and redundant chapter-II activity table removed; TOC/page map refreshed",
+    "Tyaz PLN profile URL corrected and editorial bibliography note removed",
+    "Three distinct physical approval sheets per report; TOC entries are not duplicate sheets",
+    "School identity aligned to Rheva; TKJ competency only included where student supplied it",
+    "All pages rendered/contact sheets visually reviewed; A4, unencrypted, fonts embedded; ZIP integrity passed"
+  ],
+  "open_items": [
+    "Confirm academic-year labels against each PKL date range",
+    "Obtain authentic journals, attendance, photos, assessment/certificate documents and current signatories",
+    "Company incorporation chronology for PT Satya Utama Boga remains conflicting and omitted"
+  ],
+  "privacy": {
+    "student_ids_saved": false,
+    "phone_numbers_saved": false,
+    "raw_chat_saved": false
+  }
+}
