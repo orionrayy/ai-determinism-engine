@@ -3,7 +3,7 @@
   "updated_at": "2026-12-08",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "a0edf5758398ff44f9f4874ffb928de1eb98492c",
+  "main_sha": "957e0c8d4c0a17d920eab18bb4cdbe538f6eee1b",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -156,8 +156,8 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-002",
-    "latest_bubble_id": "bubble-003",
+    "previous_capture_id": "bubble-003",
+    "latest_bubble_id": "bubble-004",
     "status": "readback_verified",
     "date": "2026-12-08"
   }
