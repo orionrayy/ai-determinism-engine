@@ -161,39 +161,59 @@
     "status": "write_pending_readback",
     "date": "2026-12-09",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
-    "disposition": "v19_delivered_ready_for_user_review"
+    "disposition": "v19_built_from_uploaded_v18_delivered_ready_for_user_review"
   },
   "active_case": {
     "project": "PKL Rheva-school report rebuild",
     "latest_checkpoint": "V19",
-    "checkpoint_evidence": "UPLOADED_V18_SOURCE_AND_FINAL_V19_BINARIES_VERIFIED",
+    "checkpoint_evidence": "UPLOADED_V18_SOURCE_AND_FINAL_V19_BINARIES_HASH_VERIFIED",
     "source_baseline": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
-    "v9_status": "not_used; V9 binaries were unavailable",
+    "source_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
+    "v9_status": "NOT_USED; V9 source binaries unavailable; uploaded source was V18",
     "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
     "output": {
       "archive": "Paket_Laporan_PKL_RhevaSchool_V19_2026-12-09.zip",
-      "sha256": "46e32f40b80529b14fead12d693575dfc68a270689d6108389d53e437d211683",
-      "case_a_pdf_pages": 23,
-      "case_b_pdf_pages": 28
+      "archive_sha256": "f182b1b360a36dd786ccb2b9403964327c769b1d987c977cff9c18a2535c25d9",
+      "case_a_pdf_pages": 24,
+      "case_b_pdf_pages": 27,
+      "files": {
+        "case_a_docx_sha256": "2313227721d7ad95e4f3a019417f3978b1c4260e6b9c2936406bdeec5437e5e0",
+        "case_a_pdf_sha256": "ce244c06ffb3bb0ea10a37ee00c2943d2f6f5c0603389e81aa1d08efc99c81a6",
+        "case_b_docx_sha256": "c42333433d9e148d054437e982e61d00070555d8b8262c6eaf9949e4565a278d",
+        "case_b_pdf_sha256": "60362e5fda6d483c0db397791771e3f5d05adc7a6a9eddba7713a206f8c523a3"
+      }
     },
     "qa": {
-      "rendered_pages_inspected": 51,
+      "rendered_pages_visually_reviewed": 51,
+      "source_archive_integrity": "PASS; 5/5 original manifest hashes matched",
       "docx_integrity": "PASS",
-      "pdf_preflight": "PASS_A4_UNENCRYPTED",
-      "a11y": "0 high / 0 medium / 0 low each",
-      "editorial_placeholder_scan": "NO_MATCHES",
-      "zip_roundtrip_manifest": "PASS"
+      "tracked_changes_comments": "NONE_FOUND_IN_MAIN_DOCUMENT_XML",
+      "pdf_preflight": "PASS_A4_PORTRAIT_UNENCRYPTED_EXTRACTABLE",
+      "blank_pages": 0,
+      "embedded_fonts": true,
+      "targeted_editorial_placeholder_scan": "NO_MATCHES",
+      "normal_style": "Times New Roman 12 pt; 1.5 line spacing; 36 pt first-line indent; 5 pt after",
+      "margins_cm": {
+        "top": 3,
+        "bottom": 3,
+        "left": 4,
+        "right": 3
+      },
+      "metadata_author_last_modified_by": "BLANK",
+      "accessibility_audit": "NOT_RUN"
     },
+    "style_reference_caveat": "The actual Rheva master DOCX/PDF was not included in the uploaded V18 ZIP. V19 followed the documented Rheva/V9 style profile; no direct pixel/file comparison against the master was performed.",
     "unresolved": [
-      "confirm school-year and PKL date consistency for both reports",
-      "confirm authorized school/company signatories and signatures",
-      "obtain authentic journals, attendance, activity photos and required assessment/certificate records",
-      "company history/incorporation facts without consistent evidence remain omitted"
+      "Case A academic year 2026-2027 versus PKL period 12 May-12 August 2026 requires confirmation.",
+      "Case B academic year 2025-2026 versus PKL period 13 April-12 October 2026 requires confirmation.",
+      "Authorized school/company signatory names and signatures remain outstanding where absent.",
+      "Authentic journals, attendance, activity photos, assessments/certificates and institutional evidence remain required as applicable.",
+      "Conflicting company incorporation/history claims remain omitted rather than fabricated."
     ],
     "next": [
-      "collect user review feedback",
-      "apply source-supported corrections only",
-      "do not declare institutional acceptance before signatures and evidence are complete"
+      "Collect user review feedback.",
+      "Apply source-supported corrections only.",
+      "Do not declare institutional acceptance before signatures and evidence are complete."
     ]
   }
 }
