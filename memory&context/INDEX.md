@@ -35,3 +35,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL report-writing history — 2026-12-08
 - [bubble-001 — sanitized report-history summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-001/summary.md): Library artifact timeline, school handbook requirements, report defects, Document Craft routing and explicit limits on evidence of commercial joki work.
+
+
+## PKL report standard from Sent.zip — 2026-12-08
+- [bubble-002 — sample-derived five-chapter checklist](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-002/summary.md): front matter, five chapters, journals, photo evidence, supporting docs, observed format and QA findings.
