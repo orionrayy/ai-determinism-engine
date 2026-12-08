@@ -4,7 +4,7 @@ Updated: 2026-12-08
 
 ## Current conversation and active work
 - Memory v2 is implemented on `main`; v2.1 bootstrap-efficiency refinement is under review.
-- Main HEAD verified before this bubble-capture checkpoint: `cca38dd3aaa07fa54e22cf32e15ffa731a8c3fbf`.
+- Main HEAD verified before this bubble-capture checkpoint: `74158948d28ff4045bb5ab598721e8b680fb332e`.
 - Current open PRs in latest checkpoint: #229 encrypted state and #200 Robin OSINT.
 - Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture; #226 memory bootstrap efficiency; #227 MAGICUSDT read-only refresh; #228 schedule-canary provenance.
 - Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
@@ -46,3 +46,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL V2 final status verification — 2026-12-08
 - [bubble-004 — sanitized final status](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-004/summary.md): corrected cover, regenerated PDFs, visual comparison and verified ZIP.
+
+
+## PKL Rheva-style visual alignment V9 — 2026-12-08
+- [bubble-005 — sanitized style-alignment summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-005/summary.md): V9 visual parity to the Rheva master, final render/metadata QA and delivery package.
