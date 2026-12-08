@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "source": "chatgpt-native",
+  "conversation_id": "pkl-report-history-audit-2026-12-08",
+  "bubble_id": "bubble-004",
+  "status": "verified",
+  "intent": "Confirm completion of the PKL V2 rebuild and latest cover correction.",
+  "result": [
+    "Verified centered school-emblem covers in the current DOCX renders; removed obsolete combined letterhead image.",
+    "Regenerated PDFs from the current DOCX sources and independently rendered PDFs.",
+    "29-page and 32-page reports retain page counts; all non-cover pages are pixel-identical to the prior render.",
+    "All PDFs passed openability, encryption, A4 geometry and embedded-font checks.",
+    "Final ZIP was rebuilt, extracted, artifact hashes matched and archive integrity passed."
+  ],
+  "limitations": [
+    "Both new reports remain drafts pending authentic journals, attendance, activity photos, assessment forms, certificate, sign-offs and school template confirmation.",
+    "Widaningsih PKL year/company legal formation date remain unresolved; Tyaz school-year/period mismatch remains pending verification."
+  ],
+  "artifact": "Paket_Laporan_PKL_Standar_Rheva_V2_2026-12-08.zip",
+  "artifact_sha256": "0a140028cd7f8e6a60f774f05e84903f9ca3b5aabef75996b373cfed757fb800",
+  "private_record": "memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-004/record.md",
+  "privacy": {
+    "raw_transcripts_saved": false,
+    "student_identifiers_saved": false,
+    "phone_numbers_saved": false,
+    "private_client_files_saved": false
+  }
+}
