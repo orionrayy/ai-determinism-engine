@@ -22,9 +22,10 @@
     "pdf_geometry": "A4 portrait",
     "toc_page_map": "checked against final renders",
     "zip_integrity": "pass",
-    "zip_sha256": "adffc86384c0e839dc8f2fb414ef077930e2124a6394923689d89dd049cc4197",
-    "cover_revision": "matches Rheva centered school-emblem cover; obsolete letterhead image removed",
-    "post_cover_revision": "page 1 re-rendered; all later pages pixel-identical; TOC/page map unchanged"
+    "zip_sha256": "0a140028cd7f8e6a60f774f05e84903f9ca3b5aabef75996b373cfed757fb800",
+    "cover_revision": "both final DOCX/PDF covers use centered SMK Negeri 1 Cileungsi emblem and exclude obsolete Pemerintah Kabupaten Bogor letterhead",
+    "post_cover_revision": "page 1 re-rendered; all later pages pixel-identical; TOC/page map unchanged",
+    "latest_pdf_render": "final PDFs exported from the latest DOCX; first pages visually reviewed; all non-cover pages pixel-identical to prior render; final package re-extracted and every artifact hash matched"
   },
   "limitations": [
     "Authentic journals, attendance, activity photographs, assessment forms, certificates, and school/company sign-offs are still missing; appendices are templates/slots.",
@@ -38,5 +39,6 @@
     "private_client_documents_saved": false
   },
   "artifact": "Paket_Laporan_PKL_Standar_Rheva_V2_2026-12-08.zip",
-  "private_record": "memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/record.md"
+  "private_record": "memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/record.md",
+  "artifact_sha256": "0a140028cd7f8e6a60f774f05e84903f9ca3b5aabef75996b373cfed757fb800"
 }
