@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
+  "bubble_id": "bubble-004",
+  "date": "2026-12-08",
+  "status": "REBUILD_BLOCKED_BY_MISSING_V9_BYTES",
+  "user_instruction": "Use V9 as the rebuild baseline; V17 recovery is no longer required for this request.",
+  "screenshot_findings": [
+    "Table 2.1 row 'Tanggal pendirian' breaks across a page boundary; continuation text is detached and starts below a repeated table header.",
+    "Continuation page has weak pagination and substantial unused space.",
+    "Body contains editorial/meta wording such as 'Dalam pesan awal', 'pesan siswa', 'status dalam laporan', 'belum tersedia', 'perlu konfirmasi HRD'.",
+    "Body contains explicit drafting placeholders including '[Salin persis dari sumber resmi perusahaan]' and '[Nama dokumen/tanggal/HRD]'."
+  ],
+  "retrieval": {
+    "library": "Targeted searches did not locate the V9 DOCX/PDF/ZIP source bytes.",
+    "dropbox": "Targeted searches for V9 package, Widaningsih/PT Satya Utama Boga, Tyaz/PLN and Rheva returned no results.",
+    "runtime": "Only the screenshot is mounted in /mnt/data.",
+    "github": "Relevant repositories contain memory history, not the V9 report binaries."
+  },
+  "build": {
+    "produced": false,
+    "modified": false,
+    "reason": "V9 source DOCX/ZIP bytes unavailable; full-document reconstruction from screenshot/memory would invent content."
+  },
+  "required_inputs": [
+    "V9 ZIP or both V9 DOCX files",
+    "Rheva reference DOCX/PDF if not included in ZIP"
+  ],
+  "qa_plan": [
+    "Preserve and hash V9 baseline.",
+    "Remove/rewrite editorial text only where source evidence supports it; keep unresolved verification gaps outside report body.",
+    "Keep table rows and captions together; correct repeated header and pagination.",
+    "Match full Rheva style profile.",
+    "Audit endorsement pages semantically.",
+    "Render and inspect every page; reconcile TOC/lists/page numbers; export exact-source PDFs; verify archive."
+  ],
+  "current_state": "V9_BASELINE_AUTHORIZED_SOURCE_BYTES_NOT_FOUND_REBUILD_NOT_EXECUTED"
+}
