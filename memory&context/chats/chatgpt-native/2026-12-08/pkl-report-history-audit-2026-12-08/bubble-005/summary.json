@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "source": "chatgpt-native",
+  "conversation_id": "pkl-report-history-audit-2026-12-08",
+  "bubble_id": "bubble-005",
+  "status": "verified",
+  "intent": "Align two PKL reports' visible typography and formatting with the supplied reference report.",
+  "style_profile": {
+    "paper": "A4 portrait",
+    "margins_cm": {
+      "top": 3,
+      "bottom": 3,
+      "left": 4,
+      "right": 3
+    },
+    "body": {
+      "font": "Times New Roman",
+      "size_pt": 12,
+      "color": "000000",
+      "alignment": "justified",
+      "line_spacing": 1.5,
+      "first_line_indent_pt": 36,
+      "space_after_pt": 5
+    },
+    "chapter_heading": {
+      "font": "Times New Roman",
+      "size_pt": 14,
+      "bold": true,
+      "color": "000000",
+      "alignment": "center"
+    },
+    "subheading": {
+      "font": "Times New Roman",
+      "size_pt": 12,
+      "bold": true,
+      "color": "000000"
+    },
+    "toc_and_lists": {
+      "font": "Times New Roman",
+      "size_pt": 11,
+      "dotted_leaders": true,
+      "main_entries_bold": true,
+      "subentries_regular_indented": true
+    },
+    "table_caption": {
+      "font": "Times New Roman",
+      "size_pt": 12,
+      "centered": true,
+      "label_bold_only": true,
+      "space_before_pt": 6,
+      "space_after_pt": 8
+    },
+    "figure_caption": {
+      "font": "Times New Roman",
+      "size_pt": 11,
+      "italic": true,
+      "centered": true,
+      "space_before_pt": 0,
+      "space_after_pt": 2
+    },
+    "data_table": {
+      "font": "Times New Roman",
+      "size_pt": 11.5,
+      "header_bold_centered": true,
+      "body_regular_left": true
+    },
+    "footer": {
+      "font": "Times New Roman",
+      "size_pt": 10,
+      "centered": true
+    },
+    "page_numbering": "Roman preliminary pages; Arabic starts at BAB I"
+  },
+  "qa": {
+    "wida_pdf_pages": 32,
+    "tyaz_pdf_pages": 34,
+    "all_pages_rendered": true,
+    "all_page_contact_sheets_reviewed": true,
+    "high_risk_full_resolution_reviewed": true,
+    "post_metadata_render_pixel_identity": "66/66 pages",
+    "pdf_geometry": "A4 portrait",
+    "pdf_openable": true,
+    "pdf_encrypted": false,
+    "fonts_embedded": true,
+    "docx_internal_zip_integrity": "pass",
+    "archive_zip_integrity": "pass",
+    "zip_sha256": "78f7db21718cc4f0cf5b7d83ff974a310aefb702d6bdb43c78ed272d358c1ec3"
+  },
+  "limitations": [
+    "Both reports remain drafts pending authentic supporting evidence and institutional sign-off.",
+    "Embedded company/process diagrams retain their source-artwork colors; they are not Word text-style deviations.",
+    "Do not invent missing journals, attendance, photos, approvals, signatures or workplace evidence."
+  ],
+  "privacy": {
+    "student_identifiers_saved": false,
+    "phone_numbers_saved": false,
+    "raw_transcripts_saved": false,
+    "private_client_documents_saved": false
+  },
+  "artifact": "Paket_Laporan_PKL_RhevaStyle_V9_2026-12-08.zip",
+  "private_record": "memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-005/record.md"
+}
