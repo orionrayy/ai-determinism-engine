@@ -22,7 +22,9 @@
     "pdf_geometry": "A4 portrait",
     "toc_page_map": "checked against final renders",
     "zip_integrity": "pass",
-    "zip_sha256": "2af7f9ad12dcc03ef1d649465a740cd1186710bc482ef2f7db4173941920d43b"
+    "zip_sha256": "adffc86384c0e839dc8f2fb414ef077930e2124a6394923689d89dd049cc4197",
+    "cover_revision": "matches Rheva centered school-emblem cover; obsolete letterhead image removed",
+    "post_cover_revision": "page 1 re-rendered; all later pages pixel-identical; TOC/page map unchanged"
   },
   "limitations": [
     "Authentic journals, attendance, activity photographs, assessment forms, certificates, and school/company sign-offs are still missing; appendices are templates/slots.",
