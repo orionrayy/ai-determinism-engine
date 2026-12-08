@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "source": "chatgpt-native",
+  "conversation_id": "pkl-report-history-audit-2026-12-08",
+  "bubble_id": "bubble-003",
+  "status": "verified",
+  "intent": "Upgrade two PKL-report drafts to match the quality and completeness standard of an existing five-chapter reference report.",
+  "work_completed": [
+    "Rebuilt both drafts with expanded five-chapter content, clearer evidence provenance, detailed activity sections, tables, diagrams, references, and corrected navigation lists.",
+    "Kept unknown facts and unsupported company/school claims explicitly unverified.",
+    "Created a four-page finalization checklist and a validated package containing editable Word and rendered PDF deliverables."
+  ],
+  "qa": {
+    "wida_pdf_pages": 29,
+    "tyaz_pdf_pages": 32,
+    "rheva_reference_revision_pdf_pages": 55,
+    "checklist_pdf_pages": 4,
+    "all_pages_contact_sheet_reviewed": true,
+    "high_risk_pages_full_resolution_reviewed": true,
+    "pdf_preflight": "pass_no_warnings",
+    "pdf_geometry": "A4 portrait",
+    "toc_page_map": "checked against final renders",
+    "zip_integrity": "pass",
+    "zip_sha256": "2af7f9ad12dcc03ef1d649465a740cd1186710bc482ef2f7db4173941920d43b"
+  },
+  "limitations": [
+    "Authentic journals, attendance, activity photographs, assessment forms, certificates, and school/company sign-offs are still missing; appendices are templates/slots.",
+    "One report has an unknown year for the stated PKL period and conflicting company-formation dates; one has a school-year/period mismatch.",
+    "The operational-data table and organization chart are based on a June 2026 source deck; source number formatting was preserved."
+  ],
+  "privacy": {
+    "raw_transcripts_saved": false,
+    "student_identifiers_saved": false,
+    "phone_numbers_saved": false,
+    "private_client_documents_saved": false
+  },
+  "artifact": "Paket_Laporan_PKL_Standar_Rheva_V2_2026-12-08.zip",
+  "private_record": "memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/record.md"
+}
