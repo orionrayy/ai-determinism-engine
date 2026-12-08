@@ -43,3 +43,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL report quality rebuild V2 — 2026-12-08
 - [bubble-003 — sanitized quality-rebuild summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/summary.md): rebuild of two PKL drafts against the five-chapter reference, document/render QA, and remaining evidence gaps.
+
+## PKL V2 final status verification — 2026-12-08
+- [bubble-004 — sanitized final status](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-004/summary.md): corrected cover, regenerated PDFs, visual comparison and verified ZIP.
