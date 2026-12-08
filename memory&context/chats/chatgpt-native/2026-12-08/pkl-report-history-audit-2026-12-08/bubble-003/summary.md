@@ -45,3 +45,9 @@ Raise the quality, naturalness, and completeness of two PKL-report drafts to the
 ## Private expansion
 
 memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/record.md
+
+## Post-build correction
+
+- After the final comparison against the actual Rheva cover, both new covers were rebuilt to use the centered SMK emblem composition. The old wide letterhead image was removed because it displayed an outdated/different government heading; the official school document found during verification identifies Pemerintah Daerah Provinsi Jawa Barat. Source: https://smkn1cileungsi.sch.id/wp-content/uploads/2020/05/14.-fitri-indriyani.pdf
+- Both DOCX files were re-rendered. Only physical page 1 changed; pages 2–29 and 2–32 respectively were pixel-identical to the previous render. TOC/page map stayed valid.
+- Final ZIP and manifest were regenerated; ZIP integrity passed. Final package SHA-256: `adffc86384c0e839dc8f2fb414ef077930e2124a6394923689d89dd049cc4197`.
