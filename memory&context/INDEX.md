@@ -51,3 +51,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL Rheva V9 rebuild request — 2026-12-08
 - [bubble-004 — V9 baseline chosen, screenshot QA and source blocker](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-004/summary.md): screenshot reveals split table row and editorial placeholders; V9 binary sources are not currently accessible.
+
+## PKL Rheva-style V18 checkpoint — 2026-12-08
+- [bubble-005 — sanitized V18 QA summary](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-005/summary.md): V17 source audit, Widaningsih table cleanup, Tyaz reference correction, school identity rules and remaining evidence gaps.
