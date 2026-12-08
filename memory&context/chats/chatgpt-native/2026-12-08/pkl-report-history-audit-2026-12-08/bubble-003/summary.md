@@ -51,3 +51,12 @@ memory&context/chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-
 - After the final comparison against the actual Rheva cover, both new covers were rebuilt to use the centered SMK emblem composition. The old wide letterhead image was removed because it displayed an outdated/different government heading; the official school document found during verification identifies Pemerintah Daerah Provinsi Jawa Barat. Source: https://smkn1cileungsi.sch.id/wp-content/uploads/2020/05/14.-fitri-indriyani.pdf
 - Both DOCX files were re-rendered. Only physical page 1 changed; pages 2–29 and 2–32 respectively were pixel-identical to the previous render. TOC/page map stayed valid.
 - Final ZIP and manifest were regenerated; ZIP integrity passed. Final package SHA-256: `adffc86384c0e839dc8f2fb414ef077930e2124a6394923689d89dd049cc4197`.
+
+
+## Cover correction and final package checkpoint
+
+- Both latest DOCX covers were re-rendered. The obsolete combined school letterhead image carrying a former local-government label is absent; the centered SMK Negeri 1 Cileungsi badge remains.
+- Updated PDFs were exported from the final DOCX files and independently rendered from PDF. Each report retained its existing page count (29 and 32).
+- All non-cover pages were pixel-identical to the earlier render; cover pages were inspected at full resolution.
+- All four PDFs passed openability/encryption/A4/font-embedding preflight. Final ZIP extracted and every artifact matched the packaged source hash.
+- Final ZIP SHA-256: `0a140028cd7f8e6a60f774f05e84903f9ca3b5aabef75996b373cfed757fb800`.
