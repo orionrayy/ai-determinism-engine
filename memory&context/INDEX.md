@@ -4,9 +4,9 @@ Updated: 2026-12-08
 
 ## Current conversation and active work
 - Memory v2 is implemented on `main`; v2.1 bootstrap-efficiency refinement is under review.
-- Main HEAD verified before this bubble-capture checkpoint: `ef95cc29acf716d3e36c5d29f0bfd9979b9fa513`.
-- Current open PRs: #217 encrypted state, #200 Robin OSINT, #197 MAGICUSDT research, #169 opportunity radar.
-- Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture.
+- Main HEAD verified before this bubble-capture checkpoint: `cca38dd3aaa07fa54e22cf32e15ffa731a8c3fbf`.
+- Current open PRs in latest checkpoint: #229 encrypted state and #200 Robin OSINT.
+- Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture; #226 memory bootstrap efficiency; #227 MAGICUSDT read-only refresh; #228 schedule-canary provenance.
 - Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
 - Full pre-v2 memory archive: private vault at `archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`.
 
@@ -39,3 +39,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL report standard from Sent.zip — 2026-12-08
 - [bubble-002 — sample-derived five-chapter checklist](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-002/summary.md): front matter, five chapters, journals, photo evidence, supporting docs, observed format and QA findings.
+
+
+## PKL report quality rebuild V2 — 2026-12-08
+- [bubble-003 — sanitized quality-rebuild summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/summary.md): rebuild of two PKL drafts against the five-chapter reference, document/render QA, and remaining evidence gaps.
