@@ -1,8 +1,6 @@
 # Memory & Context Index
 
 Updated: 2026-12-08
-
-## Current conversation and active work
 - Memory v2 is implemented on `main`; v2.1 bootstrap-efficiency refinement is under review.
 - Main HEAD verified before this bubble-capture checkpoint: `74158948d28ff4045bb5ab598721e8b680fb332e`.
 - Current open PRs in latest checkpoint: #229 encrypted state and #200 Robin OSINT.
@@ -28,18 +26,14 @@ Updated: 2026-12-08
 
 Public memory contains sanitized summaries only. The private vault stores expanded records. Native ChatGPT message capture is turn-triggered, not an always-on event feed.
 
-
 ## GitHub portfolio and orchestration completeness audit — 2026-12-06
 - [Full GitHub inventory and orchestration audit](https://github.com/orionrayy/project-memory-and-database/pull/14): private-vault report PR #14 contains full file-level inventory, workflow catalog, selected runtime configuration names, PR/Actions statistics and maturity/gap assessment. Public summary record: [bubble-001](chats/chatgpt-native/2026-12-06/github-orchestration-completeness/bubble-001/).
-
 
 ## PKL report-writing history — 2026-12-08
 - [bubble-001 — sanitized report-history summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-001/summary.md): Library artifact timeline, school handbook requirements, report defects, Document Craft routing and explicit limits on evidence of commercial joki work.
 
-
 ## PKL report standard from Sent.zip — 2026-12-08
 - [bubble-002 — sample-derived five-chapter checklist](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-002/summary.md): front matter, five chapters, journals, photo evidence, supporting docs, observed format and QA findings.
-
 
 ## PKL report quality rebuild V2 — 2026-12-08
 - [bubble-003 — sanitized quality-rebuild summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-003/summary.md): rebuild of two PKL drafts against the five-chapter reference, document/render QA, and remaining evidence gaps.
@@ -47,11 +41,10 @@ Public memory contains sanitized summaries only. The private vault stores expand
 ## PKL V2 final status verification — 2026-12-08
 - [bubble-004 — sanitized final status](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-004/summary.md): corrected cover, regenerated PDFs, visual comparison and verified ZIP.
 
-
 ## PKL Rheva-style visual alignment V9 — 2026-12-08
 - [bubble-005 — sanitized style-alignment summary](chats/chatgpt-native/2026-12-08/pkl-report-history-audit-2026-12-08/bubble-005/summary.md): archived V9 style/render checkpoint; this is historical and is not the latest working baseline after the user's V17 correction.
 
 ## PKL Rheva-style follow-up and reopened QA — 2026-12-08
 - [bubble-001 — initial follow-up summary](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-001/summary.md): reopened styling and duplicated endorsement-page defects; V9 was recovered as an earlier archive entry.
-
 - [bubble-002 — user correction: latest checkpoint V17](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-002/summary.md): V17 is the user-reported latest state; shared link remains HTTP 503 and V17 artifact-level verification is pending.
+- [bubble-003 — V17 rebuild retrieval audit](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-003/summary.md): additional Library, repository and runtime checks found no V17 DOCX/PDF/ZIP source bytes; no substitute report was generated.
