@@ -156,55 +156,28 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-003",
-    "latest_bubble_id": "bubble-004",
+    "previous_capture_id": "bubble-004",
+    "latest_bubble_id": "bubble-005",
     "status": "write_pending_readback",
     "date": "2026-12-08",
-    "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
-    "disposition": "v9_baseline_authorized_source_bytes_not_found"
+    "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08"
   },
   "active_case": {
     "project": "PKL Rheva-style report alignment",
-    "latest_checkpoint": "V9",
-    "checkpoint_evidence": "HISTORICAL_STYLE_ALIGNMENT_MEMORY_RECORD",
-    "previous_archive": "V9 is the selected rebuild baseline by latest user instruction; V17 is not required for this rebuild",
-    "status": "REBUILD_BLOCKED_BY_MISSING_V9_BYTES",
+    "latest_checkpoint": "V18",
+    "checkpoint_evidence": "V17 DOCX sources reopened, V18 DOCX/PDF renders and ZIP hash verified",
+    "status": "V18_CORRECTED_REVIEW_DRAFT",
+    "baseline": "User-designated V17; V9/V10 are historical only",
     "unresolved": [
-      "screenshot shows a Table 2.1 row split over pages with detached continuation and repeated header",
-      "editorial/process commentary and unfinished placeholders remain inside report body",
-      "user reports broader visual styling and other layout defects",
-      "duplicate endorsement/approval pages previously reported",
-      "unverified workplace/school facts must not be fabricated"
+      "confirm each student's academic-year label against PKL period",
+      "obtain authentic journals, attendance, photos, assessment/certificate documents and current school/company signatories",
+      "PT Satya Utama Boga incorporation chronology conflicts; omit until official confirmation"
     ],
-    "retrieval_blockers": [
-      "V9 DOCX/PDF/ZIP binary sources were not found in Library searches",
-      "Dropbox search by exact package and report identifiers returned no results",
-      "no V9 files are mounted in current runtime; only the screenshot is present",
-      "relevant GitHub repositories hold memory records but not report binaries"
-    ],
-    "do_not_conflate": [
-      "An older Skripsi Nawawi V15-V17 chronology concerns a different document stream and is not the current PKL V17 evidence"
-    ],
-    "next_required_inputs": [
-      "V9 ZIP package or both V9 editable DOCX files",
-      "Rheva reference DOCX or PDF if not included in V9 package"
-    ],
-    "last_rebuild_attempt": {
-      "request": "rebuild from V9 and deliver final files",
-      "result": "NOT_EXECUTED",
-      "reason": "V9 source bytes are unavailable in the working runtime; full reconstruction from screenshot/history summaries would fabricate content",
-      "screenshot_findings": [
-        "Table 2.1 establishment-date row splits across page break and its continuation is detached",
-        "editorial wording and explicit placeholders are visible in body",
-        "large weakly used continuation page"
-      ],
-      "next_steps": [
-        "repair pagination/table row integrity",
-        "remove editorial/process text without inventing facts",
-        "align typography and styling to Rheva",
-        "audit endorsement page semantics",
-        "render/inspect all pages and reconcile page fields"
-      ]
+    "latest_artifact": {
+      "package": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
+      "sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
+      "widaningsih_pages": 24,
+      "tyaz_pages": 29
     }
   }
 }
