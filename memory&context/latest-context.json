@@ -156,9 +156,9 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-003",
-    "latest_bubble_id": "bubble-001",
-    "status": "readback_verified_partial_scope",
+    "previous_capture_id": "bubble-001",
+    "latest_bubble_id": "bubble-002",
+    "status": "readback_verified",
     "date": "2026-12-08"
   }
 }
