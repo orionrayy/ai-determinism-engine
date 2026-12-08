@@ -48,3 +48,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 - [bubble-001 — initial follow-up summary](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-001/summary.md): reopened styling and duplicated endorsement-page defects; V9 was recovered as an earlier archive entry.
 - [bubble-002 — user correction: latest checkpoint V17](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-002/summary.md): V17 is the user-reported latest state; shared link remains HTTP 503 and V17 artifact-level verification is pending.
 - [bubble-003 — V17 rebuild retrieval audit](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-003/summary.md): additional Library, repository and runtime checks found no V17 DOCX/PDF/ZIP source bytes; no substitute report was generated.
+
+## PKL Rheva V9 rebuild request — 2026-12-08
+- [bubble-004 — V9 baseline chosen, screenshot QA and source blocker](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-004/summary.md): screenshot reveals split table row and editorial placeholders; V9 binary sources are not currently accessible.
