@@ -156,27 +156,36 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-005",
-    "latest_bubble_id": "bubble-001",
-    "status": "readback_verified",
+    "previous_capture_id": "bubble-001",
+    "latest_bubble_id": "bubble-002",
+    "status": "readback_pending",
     "date": "2026-12-08",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
-    "disposition": "partial_reaudit_required"
+    "disposition": "checkpoint_v17_user_reported"
   },
   "active_case": {
     "project": "PKL Rheva-style report alignment",
-    "status": "BLOCKED_ON_SOURCE_ARTIFACTS",
-    "prior_candidate": "V9",
+    "latest_checkpoint": "V17",
+    "checkpoint_evidence": "USER_REPORTED_NOT_INDEPENDENTLY_READBACK_VERIFIED",
+    "previous_archive": "V9 is a historical checkpoint, not the latest baseline",
+    "status": "SOURCE_RETRIEVAL_BLOCKED",
     "unresolved": [
-      "user-reported visual style mismatch",
-      "user-reported duplicate endorsement/approval pages",
-      "authentic institutional evidence and sign-off"
+      "user-reported visual style mismatch against Rheva",
+      "user-reported duplicated endorsement/approval pages and other defects",
+      "authentic journals, attendance, activity photos, assessments and institutional sign-off"
+    ],
+    "retrieval_blockers": [
+      "shared ChatGPT URL returned HTTP 503 on repeated attempts",
+      "V17 editable DOCX pair and its package were not surfaced in the available Library search"
+    ],
+    "do_not_conflate": [
+      "An older Skripsi Nawawi V15-V17 chronology concerns a different document stream and is not the current PKL V17 evidence"
     ],
     "next_required_inputs": [
-      "latest editable DOCX for report A",
-      "latest editable DOCX for report B",
+      "latest V17 editable DOCX for report A",
+      "latest V17 editable DOCX for report B",
       "Rheva reference DOCX or PDF",
-      "preferably V9 ZIP package"
+      "V17 package ZIP or exact V17 conversation transcript"
     ]
   }
 }
