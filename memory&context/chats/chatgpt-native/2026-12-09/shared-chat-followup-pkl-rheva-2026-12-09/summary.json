@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
+  "bubble_id": "bubble-001",
+  "date": "2026-12-09",
+  "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
+  "source": {
+    "uploaded_zip": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
+    "used_as": "source DOCX baseline"
+  },
+  "version_decision": {
+    "built_version": "V19",
+    "built_from": "V18",
+    "v9_used": false,
+    "reason": "V9 binary files were not available; the actual uploaded V18 package contained editable sources."
+  },
+  "outputs": {
+    "archive": "Paket_Laporan_PKL_RhevaSchool_V19_2026-12-09.zip",
+    "archive_sha256": "46e32f40b80529b14fead12d693575dfc68a270689d6108389d53e437d211683",
+    "case_a_pdf_pages": 23,
+    "case_b_pdf_pages": 28,
+    "files": [
+      {
+        "name": "01_Laporan_PKL_Widaningsih_V19.docx",
+        "sha256": "5fd4a84f754a80d37bd70b2ea3823bafaacb47b75628413f71ca1b1fe183f2cc"
+      },
+      {
+        "name": "01_Laporan_PKL_Widaningsih_V19.pdf",
+        "sha256": "15a1f1fa7b3528e433d3bbe75d33ec97ed585b3ecce1d1af7cc592efb874e74e"
+      },
+      {
+        "name": "02_Laporan_PKL_Tyaz_Miranda_V19.docx",
+        "sha256": "83da3cf9663ccd9ee984142f05fff7178ceef7a8991d85a616c9bf21c06cfeb2"
+      },
+      {
+        "name": "02_Laporan_PKL_Tyaz_Miranda_V19.pdf",
+        "sha256": "8cb6817e81af99b08eb8081472fccce0c3844f59c9ce1ab4d1d09d624c2400ce"
+      }
+    ]
+  },
+  "qa": {
+    "source_zip_integrity": "PASS",
+    "docx_package_integrity": "PASS",
+    "pdf_pages_rendered_and_contact_sheet_inspected": 51,
+    "pdf_a4_portrait_unencrypted": true,
+    "a11y_findings_each": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "known_editorial_placeholder_scan": "NO_MATCHES",
+    "approval_pages_each": {
+      "school": 1,
+      "industry": 1,
+      "sidang": 1
+    },
+    "delivery_zip_reextract_and_sha256_manifest": "PASS"
+  },
+  "open_gates": [
+    "Confirm academic-year versus PKL date ranges for each case.",
+    "Confirm current official school/company signatories and provide signatures.",
+    "Provide authentic journals, attendance, activity photographs, assessments/certificates as required.",
+    "Do not invent disputed company establishment/history facts."
+  ],
+  "disposition": "V19_DELIVERED_READY_FOR_USER_REVIEW_INSTITUTIONAL_EVIDENCE_OPEN"
+}
