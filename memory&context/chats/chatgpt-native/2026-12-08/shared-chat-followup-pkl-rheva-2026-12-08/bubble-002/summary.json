@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "source": "chatgpt-native",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-08",
+  "bubble_id": "bubble-002",
+  "status": "partial_checkpoint_corrected",
+  "user_reported_latest_checkpoint": "V17",
+  "evidence_labels": {
+    "v17": "USER_REPORTED_NOT_INDEPENDENTLY_READBACK_VERIFIED",
+    "v9": "VERIFIED_HISTORICAL_CHECKPOINT",
+    "unrelated_v15_v17_archive": "DEPRECATED_FOR_THIS_CASE"
+  },
+  "retrieval": {
+    "shared_link": "HTTP 503 on repeated fetch attempts",
+    "available_library_search": "No matching V17 package/latest source pair surfaced",
+    "source_artifacts_readable": false
+  },
+  "re_opened_defects": [
+    "Visual styling still reportedly differed from Rheva.",
+    "Duplicate endorsement/approval pages and other errors reportedly remained."
+  ],
+  "disposition": {
+    "resume_from": "V17",
+    "do_not_restart_from": "V9",
+    "report_files_modified": false,
+    "reason": "V17 source artifacts and version change history were not accessible for independent review.",
+    "next_steps": [
+      "Recover V17 editable DOCX files and Rheva reference.",
+      "Inspect V17 delta from its immediate predecessor.",
+      "Audit endorsement pages by purpose and signatory role before removal.",
+      "Correct typography/run/paragraph/table/section differences.",
+      "Render and validate exact DOCX/PDF builds and page maps."
+    ]
+  },
+  "privacy": {
+    "raw_transcript_saved": false,
+    "student_identifiers_saved": false,
+    "signatures_saved": false,
+    "client_documents_saved": false,
+    "secrets_saved": false
+  }
+}
