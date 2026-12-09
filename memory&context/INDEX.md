@@ -56,3 +56,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 - [bubble-005 — sanitized V18 QA summary](chats/chatgpt-native/2026-12-08/shared-chat-followup-pkl-rheva-2026-12-08/bubble-005/summary.md): V17 source audit, Widaningsih table cleanup, Tyaz reference correction, school identity rules and remaining evidence gaps.
 ## PKL Rheva-school report rebuild V19 — 2026-12-09
 - [bubble-001 — release and QA summary](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-001/summary.md): V19 built from uploaded V18 DOCX sources; two editable reports and PDFs; 51 pages reviewed; institutional evidence/sign-off remains open.
+
+## PKL RhevaSchool V20 layout remediation — 2026-12-09
+- [bubble-002 — V20 multi-page layout remediation](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-002/summary.md): 46 rendered pages reviewed; pagination and table-layout corrections; final output hashes and remaining institutional evidence gates.
