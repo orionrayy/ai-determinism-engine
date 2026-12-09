@@ -156,70 +156,52 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-004",
-    "latest_bubble_id": "bubble-001",
-    "status": "readback_verified",
+    "previous_capture_id": "bubble-001",
+    "latest_bubble_id": "bubble-002",
+    "status": "write_pending_readback",
     "date": "2026-12-09",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
-    "disposition": "v19_built_from_uploaded_v18_delivered_ready_for_user_review",
-    "readback": {
-      "public_summary_sha": "cdbc6e0d89abe1f40bd5aff496017ca2943e026a",
-      "public_json_sha": "0f48a7bc82ba439269c36a82bda14f1bf20430fa",
-      "private_record_sha": "32c1183aad2617cfc3c6baaf01d25906af05ba04",
-      "latest_context_sha_before_status_update": "11212e19405c68e8e1b39ee5fdaddd8ab0502609"
-    }
+    "disposition": "v20_layout_remediation_delivered_ready_for_user_review"
   },
   "active_case": {
-    "project": "PKL Rheva-school report rebuild",
-    "latest_checkpoint": "V19",
-    "checkpoint_evidence": "UPLOADED_V18_SOURCE_AND_FINAL_V19_BINARIES_HASH_VERIFIED",
-    "source_baseline": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
-    "source_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
-    "v9_status": "NOT_USED; V9 source binaries unavailable; uploaded source was V18",
+    "project": "PKL RhevaSchool report layout remediation",
+    "latest_checkpoint": "V20",
+    "checkpoint_evidence": "V20_DOCX_PDF_PACKAGE_CREATED_RENDERED_VISUALLY_REVIEWED_AND_HASH_VERIFIED",
+    "source_lineage": "uploaded V18 to V19 to V20",
+    "source_v18_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
+    "v9_status": "NOT_USED; V9 binaries unavailable",
     "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
     "output": {
-      "archive": "Paket_Laporan_PKL_RhevaSchool_V19_2026-12-09.zip",
-      "archive_sha256": "f182b1b360a36dd786ccb2b9403964327c769b1d987c977cff9c18a2535c25d9",
-      "case_a_pdf_pages": 24,
-      "case_b_pdf_pages": 27,
-      "files": {
-        "case_a_docx_sha256": "2313227721d7ad95e4f3a019417f3978b1c4260e6b9c2936406bdeec5437e5e0",
-        "case_a_pdf_sha256": "ce244c06ffb3bb0ea10a37ee00c2943d2f6f5c0603389e81aa1d08efc99c81a6",
-        "case_b_docx_sha256": "c42333433d9e148d054437e982e61d00070555d8b8262c6eaf9949e4565a278d",
-        "case_b_pdf_sha256": "60362e5fda6d483c0db397791771e3f5d05adc7a6a9eddba7713a206f8c523a3"
-      }
+      "archive": "Paket_Laporan_PKL_RhevaSchool_V20_2026-12-09.zip",
+      "archive_sha256": "fa082e0e8d6828f8bc6cab4f24c24cda1d0fb9c7060982d6221521baca027c5e",
+      "case_a_pages": 22,
+      "case_b_pages": 24,
+      "case_a_docx_sha256": "d020d1c7ac38ad2f71b578ee0354e83683472ef1d714d0c42536cd5cb7b2835d",
+      "case_a_pdf_sha256": "198335506180a370a9cc44a9b82cc3ced517208d4ccd9940f8e9b4201a0ae287",
+      "case_b_docx_sha256": "59270b20c08574b3752238dcecf581b4fdd78e542b2a53a831264ebbc65e72cf",
+      "case_b_pdf_sha256": "c0a8807138b00f77098dbbd4b4fa078b860166a5638da0ef8ac7b8a81e856deb"
     },
     "qa": {
-      "rendered_pages_visually_reviewed": 51,
-      "source_archive_integrity": "PASS; 5/5 original manifest hashes matched",
+      "pages_visually_reviewed": 46,
       "docx_integrity": "PASS",
-      "tracked_changes_comments": "NONE_FOUND_IN_MAIN_DOCUMENT_XML",
-      "pdf_preflight": "PASS_A4_PORTRAIT_UNENCRYPTED_EXTRACTABLE",
-      "blank_pages": 0,
-      "embedded_fonts": true,
-      "targeted_editorial_placeholder_scan": "NO_MATCHES",
-      "normal_style": "Times New Roman 12 pt; 1.5 line spacing; 36 pt first-line indent; 5 pt after",
-      "margins_cm": {
-        "top": 3,
-        "bottom": 3,
-        "left": 4,
-        "right": 3
+      "tracked_changes_or_comments": "NONE_IN_MAIN_DOCUMENT_XML",
+      "pdf_status": "A4_PORTRAIT_EXTRACTABLE_UNENCRYPTED_NO_BLANK_PAGES",
+      "accessibility_each": {
+        "high": 0,
+        "medium": 0,
+        "low": 0
       },
-      "metadata_author_last_modified_by": "BLANK",
-      "accessibility_audit": "NOT_RUN"
+      "targeted_editorial_scan": "NO_MATCHES",
+      "manifest": "PASS",
+      "zip_roundtrip": "PASS",
+      "pdf_font_note": "DOCX specifies Times New Roman; LibreOffice embeds Liberation Serif substitution. Original Rheva master unavailable for direct comparison."
     },
-    "style_reference_caveat": "The actual Rheva master DOCX/PDF was not included in the uploaded V18 ZIP. V19 followed the documented Rheva/V9 style profile; no direct pixel/file comparison against the master was performed.",
     "unresolved": [
-      "Case A academic year 2026-2027 versus PKL period 12 May-12 August 2026 requires confirmation.",
-      "Case B academic year 2025-2026 versus PKL period 13 April-12 October 2026 requires confirmation.",
-      "Authorized school/company signatory names and signatures remain outstanding where absent.",
-      "Authentic journals, attendance, activity photos, assessments/certificates and institutional evidence remain required as applicable.",
-      "Conflicting company incorporation/history claims remain omitted rather than fabricated."
-    ],
-    "next": [
-      "Collect user review feedback.",
-      "Apply source-supported corrections only.",
-      "Do not declare institutional acceptance before signatures and evidence are complete."
+      "Case A academic year 2026-2027 versus PKL period 12 May-12 August 2026 needs confirmation.",
+      "Case B academic year 2025-2026 versus PKL period 13 April-12 October 2026 needs confirmation.",
+      "Authorized school/company signatories and signatures remain outstanding.",
+      "Authentic journals, attendance, activity photos, assessments/certificates and applicable institutional evidence remain open.",
+      "Unverified company history remains omitted."
     ]
   }
 }
