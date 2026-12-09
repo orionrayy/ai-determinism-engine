@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
+  "bubble_id": "bubble-002",
+  "date": "2026-12-09",
+  "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
+  "source_lineage": {
+    "uploaded_source": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
+    "source_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
+    "lineage": "V18 to V19 to V20",
+    "v9_used": false
+  },
+  "outputs": {
+    "archive": "Paket_Laporan_PKL_RhevaSchool_V20_2026-12-09.zip",
+    "archive_sha256": "fa082e0e8d6828f8bc6cab4f24c24cda1d0fb9c7060982d6221521baca027c5e",
+    "case_a_pages": 22,
+    "case_b_pages": 24,
+    "case_a_docx_sha256": "d020d1c7ac38ad2f71b578ee0354e83683472ef1d714d0c42536cd5cb7b2835d",
+    "case_a_pdf_sha256": "198335506180a370a9cc44a9b82cc3ced517208d4ccd9940f8e9b4201a0ae287",
+    "case_b_docx_sha256": "59270b20c08574b3752238dcecf581b4fdd78e542b2a53a831264ebbc65e72cf",
+    "case_b_pdf_sha256": "c0a8807138b00f77098dbbd4b4fa078b860166a5638da0ef8ac7b8a81e856deb"
+  },
+  "qa": {
+    "pages_reviewed": 46,
+    "docx_integrity": "PASS",
+    "tracked_changes_or_comment_refs": "NONE_IN_MAIN_DOCUMENT_XML",
+    "pdfs": "A4_PORTRAIT_EXTRACTABLE_UNENCRYPTED_NO_BLANK_PAGES",
+    "accessibility_each": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "targeted_editorial_scan": "NO_MATCHES",
+    "manifest": "PASS",
+    "zip_roundtrip": "PASS",
+    "pdf_font_note": "DOCX specifies Times New Roman; LibreOffice embeds Liberation Serif as the PDF font substitution; original Rheva master was not supplied for direct comparison."
+  },
+  "open_gates": [
+    "Confirm Case A academic year versus PKL dates.",
+    "Confirm Case B academic year versus PKL dates.",
+    "Authorized signatories and signatures remain to be completed.",
+    "Authentic journals, attendance, activity photos and applicable assessment/certificate records remain outstanding.",
+    "Unverified company history remains omitted."
+  ],
+  "disposition": "V20_DELIVERED_READY_FOR_USER_REVIEW_INSTITUTIONAL_EVIDENCE_OPEN"
+}
