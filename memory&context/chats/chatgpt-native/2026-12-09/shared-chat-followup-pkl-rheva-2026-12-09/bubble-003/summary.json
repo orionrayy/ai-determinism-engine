@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
+  "bubble_id": "bubble-003",
+  "date": "2026-12-09",
+  "status": "DIAGNOSIS_COMPLETE_REVISIONS_REQUIRED",
+  "scope": {
+    "docx_files": 2,
+    "pdf_files": 2,
+    "pages_manually_reviewed": 46,
+    "xml_parts_validated_per_docx": 23
+  },
+  "structural": {
+    "malformed_xml_parts": 0,
+    "broken_internal_relationships": 0,
+    "track_changes": "NOT_FOUND",
+    "comment_references": "NOT_FOUND",
+    "hidden_runs": 0,
+    "external_hyperlink_relationships": 0,
+    "table_rows_cant_split": "ALL",
+    "table_header_repeat": "ALL_TABLES"
+  },
+  "pdf": {
+    "page_counts": {
+      "case_a": 22,
+      "case_b": 24
+    },
+    "a4_portrait": true,
+    "encrypted": false,
+    "blank_pages": 0,
+    "preflight_warnings": 0,
+    "extractable_text": true
+  },
+  "confirmed_high_findings": [
+    {
+      "case": "A",
+      "printed_pages": "11-12",
+      "root_cause": "active w:pageBreakBefore on Table 4.1 caption"
+    },
+    {
+      "case": "B",
+      "printed_pages": "13-14",
+      "root_cause": "active w:pageBreakBefore on Table 4.1 caption"
+    },
+    {
+      "case": "B",
+      "printed_page": 6,
+      "issue": "Table 2.2 equal-width 4-column grid; Uraian column too narrow; 9 pt; awkward wrapping"
+    },
+    {
+      "case": "B",
+      "printed_page": 4,
+      "issue": "organization chart is a raster graphic with labels too small at normal print scale"
+    },
+    {
+      "case": "B",
+      "printed_page": 14,
+      "issue": "Table 4.1 unruled/8.5 pt while Table 4.2 uses visible grid; inconsistent"
+    }
+  ],
+  "other_findings": [
+    "Short paragraph continuations at top of pages in both reports",
+    "Sparse final recommendations page in each report",
+    "Case A EMIS bibliography entry has no identifiable [1] in-text citation",
+    "TOC/list page references match actual page positions",
+    "School-year versus PKL period and program/placement alignment require official confirmation"
+  ],
+  "diagnostic_files": {
+    "markdown": {
+      "name": "DIAGNOSTIC_CROSSCHECK_V20.md",
+      "sha256": "2ca4f455144cc1218566ad4519db771d6e5ee2f38fd045a9148ea649d2a76728"
+    },
+    "page_ledger": {
+      "name": "PAGE_BY_PAGE_DIAGNOSTIC_V20.csv",
+      "sha256": "7d1f4b392a2f2bfc79f6201ff06553bf94b691d38f82ad97712dc4a16d9c4531"
+    }
+  },
+  "disposition": "V20_STRUCTURAL_PASS_VISUAL_QA_FAIL_WITH_ACTIONABLE_FINDINGS_NOT_FINAL"
+}
