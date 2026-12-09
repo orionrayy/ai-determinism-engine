@@ -158,10 +158,17 @@
   "memory_capture": {
     "previous_capture_id": "bubble-001",
     "latest_bubble_id": "bubble-002",
-    "status": "write_pending_readback",
+    "status": "readback_verified",
     "date": "2026-12-09",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
-    "disposition": "v20_layout_remediation_delivered_ready_for_user_review"
+    "disposition": "v20_layout_remediation_delivered_ready_for_user_review",
+    "readback": {
+      "public_summary_sha": "6988d3316793320507363a1fb5c77624effaa6d9",
+      "public_json_sha": "fb992afcfb3982b8d121fd8fc44990b40375284e",
+      "private_record_sha": "3efbe109920c5445fee848d622a413a564934d21",
+      "public_index_sha": "d40cc29cc9e725c054d70c3cb6a98ec1e5290657",
+      "private_index_sha": "a24110d30f134ca43c834056c8949d7dce21070d"
+    }
   },
   "active_case": {
     "project": "PKL RhevaSchool report layout remediation",
