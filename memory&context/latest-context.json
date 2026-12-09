@@ -156,83 +156,71 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-002",
-    "latest_bubble_id": "bubble-003",
-    "status": "readback_verified",
+    "previous_capture_id": "bubble-003",
+    "latest_bubble_id": "bubble-004",
+    "status": "write_pending_readback",
     "date": "2026-12-09",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
-    "disposition": "v20_diagnosis_complete_revisions_required",
-    "readback": {
-      "public_summary_sha": "66c21dd18b68ecf71d24ad1e1188e7957c68b67e",
-      "public_json_sha": "fd6f74b42e37e12dab50bc5486c2ce1cd4dbc1f9",
-      "private_record_sha": "8fcdb5f3c941d1d2e11d71d14981710d01d37637",
-      "public_index_sha": "be9a998b7268fce00bdff66be118456ea4b97ffd",
-      "private_index_sha": "d20249841cf70af11254d7a6f68d616c741a3644"
-    }
+    "disposition": "v21_released_ready_for_user_review"
   },
   "active_case": {
     "project": "PKL RhevaSchool report layout remediation",
-    "latest_checkpoint": "V20",
-    "checkpoint_evidence": "V20_DOCX_PDF_PACKAGE_CREATED_RENDERED_VISUALLY_REVIEWED_AND_HASH_VERIFIED",
-    "source_lineage": "uploaded V18 to V19 to V20",
+    "latest_checkpoint": "V21",
+    "checkpoint_evidence": "V21_DOCX_PDF_ZIP_BUILT_VALIDATED_AND_PAGE_REVIEWED",
+    "source_lineage": "uploaded V18 to V19 to V20 to V21",
     "source_v18_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
-    "v9_status": "NOT_USED; V9 binaries unavailable",
-    "status": "DIAGNOSIS_COMPLETE_REVISIONS_REQUIRED",
+    "v9_status": "NOT_USED; V9 binary sources unavailable",
+    "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
     "output": {
-      "archive": "Paket_Laporan_PKL_RhevaSchool_V20_2026-12-09.zip",
-      "archive_sha256": "fa082e0e8d6828f8bc6cab4f24c24cda1d0fb9c7060982d6221521baca027c5e",
+      "archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
+      "archive_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
+      "archive_bytes": 1847784,
       "case_a_pages": 22,
       "case_b_pages": 24,
-      "case_a_docx_sha256": "d020d1c7ac38ad2f71b578ee0354e83683472ef1d714d0c42536cd5cb7b2835d",
-      "case_a_pdf_sha256": "198335506180a370a9cc44a9b82cc3ced517208d4ccd9940f8e9b4201a0ae287",
-      "case_b_docx_sha256": "59270b20c08574b3752238dcecf581b4fdd78e542b2a53a831264ebbc65e72cf",
-      "case_b_pdf_sha256": "c0a8807138b00f77098dbbd4b4fa078b860166a5638da0ef8ac7b8a81e856deb"
+      "case_a_docx_sha256": "73378ec65d10229fd804f466dd75dd5e79b48c5597c2f94f423d8a7de8a5b9f1",
+      "case_a_pdf_sha256": "9083671f637c7a5fa8432eee838e45c5c581f9804a0a9e4a49a0e98701d4ac83",
+      "case_b_docx_sha256": "0deff6a807f8c493bb72a7ffb91b404eb694b78d4a1283a3a0340a0dafcc4d55",
+      "case_b_pdf_sha256": "5e346fb73dcc707789ac1d274fcfdb170133214585d3dfe7a1bedc3c0888c970"
     },
     "qa": {
-      "pages_visually_reviewed": 46,
+      "pages_total": 46,
+      "changed_pages_manually_reinspected": 14,
+      "pixel_identical_pages_carried_from_v20_individual_review": 32,
       "docx_integrity": "PASS",
-      "tracked_changes_or_comments": "NONE_IN_MAIN_DOCUMENT_XML",
-      "pdf_status": "A4_PORTRAIT_EXTRACTABLE_UNENCRYPTED_NO_BLANK_PAGES",
-      "accessibility_each": {
-        "high": 0,
-        "medium": 0,
-        "low": 0
-      },
+      "xml_parts_each": 23,
+      "malformed_xml": 0,
+      "broken_internal_relationships": 0,
+      "tracked_revisions": 0,
+      "comment_references": 0,
+      "hidden_text_runs": 0,
+      "external_hyperlink_relationships": 0,
+      "table_4_1_caption_pagebreak_before": "REMOVED",
+      "intentional_page_break": "before Widaningsih subsection 4.3.6 to keep the subsection and complete Table 4.1 together",
+      "tyaz_table_2_2_data": "23 source rows identical to V20 except header label No. rather than No.",
       "targeted_editorial_scan": "NO_MATCHES",
-      "manifest": "PASS",
+      "pdfs": "A4_PORTRAIT_EXTRACTABLE_UNENCRYPTED_NO_BLANK_PAGES",
+      "pdf_preflight_warnings": 0,
+      "embedded_pdf_fonts": true,
+      "zip_integrity": "PASS",
+      "zip_manifest_entries": 8,
       "zip_roundtrip": "PASS",
-      "pdf_font_note": "DOCX specifies Times New Roman; LibreOffice embeds Liberation Serif substitution. Original Rheva master unavailable for direct comparison."
+      "zip_pdf_vs_loose_pdf": "BYTE_IDENTICAL",
+      "font_note": "DOCX specifies Times New Roman; LibreOffice embeds Liberation Serif substitution.",
+      "rheva_master_comparison": "NOT_AVAILABLE; original Rheva master not included in V18 upload."
     },
     "unresolved": [
-      "Case A academic year 2026-2027 versus PKL period 12 May-12 August 2026 needs confirmation.",
-      "Case B academic year 2025-2026 versus PKL period 13 April-12 October 2026 needs confirmation.",
+      "Confirm Widaningsih academic year 2026-2027 against PKL period 12 May-12 August 2026.",
+      "Confirm Tyaz academic year 2025-2026 against PKL period 13 April-12 October 2026.",
+      "Confirm Widaningsih TJKT competency versus Administration Bakery placement with school.",
       "Authorized school/company signatories and signatures remain outstanding.",
-      "Authentic journals, attendance, activity photos, assessments/certificates and applicable institutional evidence remain open.",
-      "Unverified company history remains omitted."
+      "Authentic journals, attendance, activity photographs, assessments/certificates and institutional evidence remain open.",
+      "Unverified company history remains omitted rather than fabricated."
     ],
-    "latest_diagnosis": {
-      "result": "V20_STRUCTURAL_PASS_VISUAL_QA_FAIL_WITH_ACTIONABLE_FINDINGS_NOT_FINAL",
-      "pages_manually_reviewed": 46,
-      "high_priority": [
-        "Case A printed pages 11-12: active pageBreakBefore on Table 4.1 caption",
-        "Case B printed pages 13-14: active pageBreakBefore on Table 4.1 caption",
-        "Case B printed page 6: equal-width 4-column Table 2.2 makes Uraian column too narrow",
-        "Case B printed page 4: organization chart raster labels too small",
-        "Case B printed page 14: inconsistent style between Tables 4.1 and 4.2"
-      ],
-      "crossrefs": "TOC, figure list and table list page references match rendered PDFs",
-      "ooxml": "23 XML/.rels parts per DOCX parsed; zero malformed XML; zero broken internal relationships",
-      "pdf": "A4 portrait, extractable, unencrypted, zero blank pages, zero preflight warnings"
-    },
-    "diagnostic_files": {
-      "markdown": {
-        "name": "DIAGNOSTIC_CROSSCHECK_V20.md",
-        "sha256": "2ca4f455144cc1218566ad4519db771d6e5ee2f38fd045a9148ea649d2a76728"
-      },
-      "csv": {
-        "name": "PAGE_BY_PAGE_DIAGNOSTIC_V20.csv",
-        "sha256": "7d1f4b392a2f2bfc79f6201ff06553bf94b691d38f82ad97712dc4a16d9c4531"
-      }
+    "artifacts": {
+      "readme": "PKL_RhevaSchool_V21_Final/README_QA_V21.md",
+      "page_ledger": "PKL_RhevaSchool_V21_Final/PAGE_BY_PAGE_DIAGNOSTIC_V21.csv",
+      "diagnostic": "PKL_RhevaSchool_V21_Final/DIAGNOSTIC_CROSSCHECK_V21.md",
+      "technical_validation": "PKL_RhevaSchool_V21_Final/TECHNICAL_VALIDATION_V21.json"
     }
   }
 }
