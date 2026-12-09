@@ -62,3 +62,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL RhevaSchool V20 OOXML and manual visual audit — 2026-12-09
 - [bubble-003 — V20 diagnosis](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-003/summary.md): 46 pages reviewed individually; two active page-break defects, Tyaz table/org-chart readability issues, TOC/list cross-check and PDF metadata discrepancy.
+
+## PKL RhevaSchool V21 remediation and release — 2026-12-09
+- [bubble-004 — V21 deliverable and 46-page review](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-004/summary.md): V21 built from V20 sources, 14 changed pages manually reopened, 32 pixel-identical pages carried forward, DOCX/PDF integrity and ZIP hashes verified.
