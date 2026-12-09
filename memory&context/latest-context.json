@@ -156,19 +156,12 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-001",
-    "latest_bubble_id": "bubble-002",
-    "status": "readback_verified",
+    "previous_capture_id": "bubble-002",
+    "latest_bubble_id": "bubble-003",
+    "status": "write_pending_readback",
     "date": "2026-12-09",
     "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
-    "disposition": "v20_layout_remediation_delivered_ready_for_user_review",
-    "readback": {
-      "public_summary_sha": "6988d3316793320507363a1fb5c77624effaa6d9",
-      "public_json_sha": "fb992afcfb3982b8d121fd8fc44990b40375284e",
-      "private_record_sha": "3efbe109920c5445fee848d622a413a564934d21",
-      "public_index_sha": "d40cc29cc9e725c054d70c3cb6a98ec1e5290657",
-      "private_index_sha": "a24110d30f134ca43c834056c8949d7dce21070d"
-    }
+    "disposition": "v20_diagnosis_complete_revisions_required"
   },
   "active_case": {
     "project": "PKL RhevaSchool report layout remediation",
@@ -177,7 +170,7 @@
     "source_lineage": "uploaded V18 to V19 to V20",
     "source_v18_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
     "v9_status": "NOT_USED; V9 binaries unavailable",
-    "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
+    "status": "DIAGNOSIS_COMPLETE_REVISIONS_REQUIRED",
     "output": {
       "archive": "Paket_Laporan_PKL_RhevaSchool_V20_2026-12-09.zip",
       "archive_sha256": "fa082e0e8d6828f8bc6cab4f24c24cda1d0fb9c7060982d6221521baca027c5e",
@@ -209,6 +202,30 @@
       "Authorized school/company signatories and signatures remain outstanding.",
       "Authentic journals, attendance, activity photos, assessments/certificates and applicable institutional evidence remain open.",
       "Unverified company history remains omitted."
-    ]
+    ],
+    "latest_diagnosis": {
+      "result": "V20_STRUCTURAL_PASS_VISUAL_QA_FAIL_WITH_ACTIONABLE_FINDINGS_NOT_FINAL",
+      "pages_manually_reviewed": 46,
+      "high_priority": [
+        "Case A printed pages 11-12: active pageBreakBefore on Table 4.1 caption",
+        "Case B printed pages 13-14: active pageBreakBefore on Table 4.1 caption",
+        "Case B printed page 6: equal-width 4-column Table 2.2 makes Uraian column too narrow",
+        "Case B printed page 4: organization chart raster labels too small",
+        "Case B printed page 14: inconsistent style between Tables 4.1 and 4.2"
+      ],
+      "crossrefs": "TOC, figure list and table list page references match rendered PDFs",
+      "ooxml": "23 XML/.rels parts per DOCX parsed; zero malformed XML; zero broken internal relationships",
+      "pdf": "A4 portrait, extractable, unencrypted, zero blank pages, zero preflight warnings"
+    },
+    "diagnostic_files": {
+      "markdown": {
+        "name": "DIAGNOSTIC_CROSSCHECK_V20.md",
+        "sha256": "2ca4f455144cc1218566ad4519db771d6e5ee2f38fd045a9148ea649d2a76728"
+      },
+      "csv": {
+        "name": "PAGE_BY_PAGE_DIAGNOSTIC_V20.csv",
+        "sha256": "7d1f4b392a2f2bfc79f6201ff06553bf94b691d38f82ad97712dc4a16d9c4531"
+      }
+    }
   }
 }
