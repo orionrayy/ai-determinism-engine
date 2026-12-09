@@ -59,3 +59,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL RhevaSchool V20 layout remediation — 2026-12-09
 - [bubble-002 — V20 multi-page layout remediation](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-002/summary.md): 46 rendered pages reviewed; pagination and table-layout corrections; final output hashes and remaining institutional evidence gates.
+
+## PKL RhevaSchool V20 OOXML and manual visual audit — 2026-12-09
+- [bubble-003 — V20 diagnosis](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-003/summary.md): 46 pages reviewed individually; two active page-break defects, Tyaz table/org-chart readability issues, TOC/list cross-check and PDF metadata discrepancy.
