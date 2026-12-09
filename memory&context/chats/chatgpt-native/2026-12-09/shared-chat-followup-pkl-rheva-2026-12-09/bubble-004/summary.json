@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
+  "bubble_id": "bubble-004",
+  "date": "2026-12-09",
+  "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
+  "source_lineage": {
+    "baseline": "Paket_Laporan_PKL_RhevaSchool_V18_2026-12-08.zip",
+    "progression": "V18 to V19 to V20 to V21",
+    "v9_used": false,
+    "reason": "V9 binary sources were unavailable; V21 continues the uploaded V18 DOCX lineage."
+  },
+  "outputs": {
+    "archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
+    "archive_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
+    "case_a_pdf_pages": 22,
+    "case_b_pdf_pages": 24,
+    "files": [
+      {
+        "name": "01_Laporan_PKL_Widaningsih_V21.docx",
+        "sha256": "73378ec65d10229fd804f466dd75dd5e79b48c5597c2f94f423d8a7de8a5b9f1"
+      },
+      {
+        "name": "01_Laporan_PKL_Widaningsih_V21.pdf",
+        "sha256": "9083671f637c7a5fa8432eee838e45c5c581f9804a0a9e4a49a0e98701d4ac83"
+      },
+      {
+        "name": "02_Laporan_PKL_Tyaz_Miranda_V21.docx",
+        "sha256": "0deff6a807f8c493bb72a7ffb91b404eb694b78d4a1283a3a0340a0dafcc4d55"
+      },
+      {
+        "name": "02_Laporan_PKL_Tyaz_Miranda_V21.pdf",
+        "sha256": "5e346fb73dcc707789ac1d274fcfdb170133214585d3dfe7a1bedc3c0888c970"
+      },
+      {
+        "name": "DIAGNOSTIC_CROSSCHECK_V21.md",
+        "sha256": "6ff9c8340bfc8060c40625e59111a57ff0232179c9e424f069b37aed8ea553e5"
+      },
+      {
+        "name": "PAGE_BY_PAGE_DIAGNOSTIC_V21.csv",
+        "sha256": "984ec81fdc5b67b83e9d1816eb6d4be4a255928e5cc9a6870290c3e7844a8fbe"
+      },
+      {
+        "name": "README_QA_V21.md",
+        "sha256": "426f939da084b3ba1c1efb93978cbe8f4c74e9dda1f4a7c45f0159715cc5edb1"
+      },
+      {
+        "name": "TECHNICAL_VALIDATION_V21.json",
+        "sha256": "160db2339d5eb0dca58c271bfa872ba10f1dc7c816044d6e5f33e71b7701ac67"
+      }
+    ]
+  },
+  "corrections": [
+    "Removed direct pageBreakBefore from both Table 4.1 captions.",
+    "Grouped Widaningsih 4.3.6 and all of Table 4.1 together; intentional page break is before heading 4.3.6.",
+    "Kept Widaningsih printer paragraphs together and corrected table-list page 12.",
+    "Rebuilt Tyaz Table 2.2 with wider description column; exact source values preserved.",
+    "Rebuilt Tyaz organization chart at high resolution with descriptive alt text.",
+    "Added grid and consistent styling to Tyaz Table 2.1 and BAB IV tables.",
+    "Kept Tyaz spreadsheet/printer paragraphs at sentence boundaries; table lists synchronized."
+  ],
+  "visual_review": {
+    "total_pdf_pages": 46,
+    "changed_pages_reinspected_manually": 14,
+    "pixel_identical_pages_carried_forward_from_v20_review": 32,
+    "changed_pages": {
+      "Widaningsih": [
+        10,
+        16,
+        17,
+        18,
+        19
+      ],
+      "Tyaz_Miranda": [
+        7,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        20,
+        21
+      ]
+    },
+    "ledger": "PAGE_BY_PAGE_DIAGNOSTIC_V21.csv"
+  },
+  "qa": {
+    "docx_zip_integrity": "PASS",
+    "xml_relationship_parts_per_docx": 23,
+    "malformed_xml": 0,
+    "broken_internal_relationships": 0,
+    "tracked_revisions": 0,
+    "comment_references": 0,
+    "hidden_text_runs": 0,
+    "external_hyperlink_relationships": 0,
+    "both_table_4_1_caption_pagebreak_before": false,
+    "table_rows_cant_split": "ALL",
+    "table_first_rows_repeat": "ALL",
+    "tyaz_table_2_2_values_match_v20_except_header_label": true,
+    "targeted_editorial_scan": "NO_MATCHES",
+    "pdf_a4_portrait_extractable_unencrypted": true,
+    "pdf_pages_blank": 0,
+    "pdf_preflight_warnings": 0,
+    "fonts_embedded": true,
+    "zip_roundtrip_manifest": "PASS",
+    "zip_and_loose_pdf_bytes": "IDENTICAL",
+    "pdf_font_note": "DOCX specifies Times New Roman; LibreOffice embeds Liberation Serif substitution.",
+    "direct_rheva_master_comparison": "NOT_AVAILABLE; master DOCX/PDF not included in source archive."
+  },
+  "open_gates": [
+    "Confirm Widaningsih academic year 2026-2027 against PKL dates 12 May-12 August 2026.",
+    "Confirm Tyaz academic year 2025-2026 against PKL dates 13 April-12 October 2026.",
+    "Confirm Widaningsih TJKT competency versus Administration Bakery placement with school.",
+    "Complete authorized school/company signatories and signatures.",
+    "Provide authentic daily journals, attendance, photographs, assessments/certificates and applicable school/company records.",
+    "Unverified company history remains omitted."
+  ],
+  "disposition": "V21_DELIVERED_READY_FOR_USER_REVIEW_INSTITUTIONAL_EVIDENCE_OPEN"
+}
