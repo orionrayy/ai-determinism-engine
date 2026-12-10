@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "ae6e03cfea4bd3092df15ba44b868617359ccd1d",
+  "main_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -58,13 +58,14 @@
     }
   },
   "focus": {
-    "goal": "resolve remaining PRs and reduce GitHub memory bootstrap overhead",
+    "goal": "Reconcile ChatGPT memory checkpoints and preserve source-first deliverables without bypassing security gates.",
     "next": [
-      "#217 current-main rebase and encrypted-state owner gate",
-      "#200 #197 #169 rebase/security/data checks or disposition",
-      "Repair schedule-canary HTTP 404",
-      "Production queue/worker integration under #149",
-      "Memory v2.1 exact-head CI"
+      "Merge memory/cv-opentrain-sync-20261210 only after exact-head memory validation.",
+      "Verify refreshed L0/L1/index files on main after merge.",
+      "PR #229 encrypted state remains blocked on owner-managed secret and hosted ciphertext-only canary.",
+      "PR #200 Robin OSINT remains stale/conflicting and needs current-main rebase/security review.",
+      "Verify a fresh natural SOL Sentinel scheduled run after PR #228 merge.",
+      "Production scheduler-to-queue/worker integration remains tracked under Issue #149."
     ]
   },
   "open_prs": [
@@ -156,78 +157,38 @@
     ]
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-003",
-    "latest_bubble_id": "bubble-004",
+    "previous_capture_id": "bubble-004",
+    "latest_bubble_id": "bubble-001",
     "status": "readback_verified",
-    "date": "2026-12-09",
-    "conversation_id": "shared-chat-followup-pkl-rheva-2026-12-09",
-    "disposition": "v21_released_ready_for_user_review",
+    "date": "2026-12-10",
+    "conversation_id": "cv-opentrain-audio-contributor-memory-sync-20261210",
+    "disposition": "source_cv_photo_and_all_original_sections_preserved_project_aether_added_memory_checkpoint_reconciliation",
     "readback": {
-      "public_summary_sha": "339f1bf076c08d03f5c31aa6ed99aa846a004446",
-      "public_json_sha": "e1f647698c6c1321eac4cf67b59f9d7839eebeb3",
-      "private_record_sha": "80997fb4e8e837ca0ac541eb25b20f0ff4f895de",
-      "public_index_sha": "af6fce379d6f67c284fa0a13225b29213ea1054c",
-      "private_index_sha": "2160f144fa4edcd20bdf8dea0982b46d09637e21"
+      "public_summary_blob_sha": "1dc7addd8f59627d94d8f51cd19766a677ec8952",
+      "public_json_blob_sha": "8f31228d9bae9016a9da170974867a2fda785584",
+      "private_record_blob_sha": "d9c645eb025295ab1e7d8a9cb09da1defaa26af4",
+      "public_index_blob_sha": "a26459934af3caa3154de74d8f006423f656e11c",
+      "private_index_blob_sha": "1ba5cc849c24bd6eefa7dad405b1f2ac6b43efc6"
     }
   },
   "active_case": {
     "project": "PKL RhevaSchool report layout remediation",
     "latest_checkpoint": "V21",
-    "checkpoint_evidence": "V21_DOCX_PDF_ZIP_BUILT_VALIDATED_AND_PAGE_REVIEWED",
-    "source_lineage": "uploaded V18 to V19 to V20 to V21",
-    "source_v18_sha256": "7bc965893891e1674361d9c3230397af583eef8062b8ded745f3a68eb8ef3c56",
-    "v9_status": "NOT_USED; V9 binary sources unavailable",
     "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
-    "output": {
-      "archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
-      "archive_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
-      "archive_bytes": 1847784,
-      "case_a_pages": 22,
-      "case_b_pages": 24,
-      "case_a_docx_sha256": "73378ec65d10229fd804f466dd75dd5e79b48c5597c2f94f423d8a7de8a5b9f1",
-      "case_a_pdf_sha256": "9083671f637c7a5fa8432eee838e45c5c581f9804a0a9e4a49a0e98701d4ac83",
-      "case_b_docx_sha256": "0deff6a807f8c493bb72a7ffb91b404eb694b78d4a1283a3a0340a0dafcc4d55",
-      "case_b_pdf_sha256": "5e346fb73dcc707789ac1d274fcfdb170133214585d3dfe7a1bedc3c0888c970"
-    },
-    "qa": {
-      "pages_total": 46,
-      "changed_pages_manually_reinspected": 14,
-      "pixel_identical_pages_carried_from_v20_individual_review": 32,
-      "docx_integrity": "PASS",
-      "xml_parts_each": 23,
-      "malformed_xml": 0,
-      "broken_internal_relationships": 0,
-      "tracked_revisions": 0,
-      "comment_references": 0,
-      "hidden_text_runs": 0,
-      "external_hyperlink_relationships": 0,
-      "table_4_1_caption_pagebreak_before": "REMOVED",
-      "intentional_page_break": "before Widaningsih subsection 4.3.6 to keep the subsection and complete Table 4.1 together",
-      "tyaz_table_2_2_data": "23 source rows identical to V20 except header label No. rather than No.",
-      "targeted_editorial_scan": "NO_MATCHES",
-      "pdfs": "A4_PORTRAIT_EXTRACTABLE_UNENCRYPTED_NO_BLANK_PAGES",
-      "pdf_preflight_warnings": 0,
-      "embedded_pdf_fonts": true,
-      "zip_integrity": "PASS",
-      "zip_manifest_entries": 8,
-      "zip_roundtrip": "PASS",
-      "zip_pdf_vs_loose_pdf": "BYTE_IDENTICAL",
-      "font_note": "DOCX specifies Times New Roman; LibreOffice embeds Liberation Serif substitution.",
-      "rheva_master_comparison": "NOT_AVAILABLE; original Rheva master not included in V18 upload."
-    },
-    "unresolved": [
-      "Confirm Widaningsih academic year 2026-2027 against PKL period 12 May-12 August 2026.",
-      "Confirm Tyaz academic year 2025-2026 against PKL period 13 April-12 October 2026.",
-      "Confirm Widaningsih TJKT competency versus Administration Bakery placement with school.",
-      "Authorized school/company signatories and signatures remain outstanding.",
-      "Authentic journals, attendance, activity photographs, assessments/certificates and institutional evidence remain open.",
-      "Unverified company history remains omitted rather than fabricated."
-    ],
-    "artifacts": {
-      "readme": "PKL_RhevaSchool_V21_Final/README_QA_V21.md",
-      "page_ledger": "PKL_RhevaSchool_V21_Final/PAGE_BY_PAGE_DIAGNOSTIC_V21.csv",
-      "diagnostic": "PKL_RhevaSchool_V21_Final/DIAGNOSTIC_CROSSCHECK_V21.md",
-      "technical_validation": "PKL_RhevaSchool_V21_Final/TECHNICAL_VALIDATION_V21.json"
-    }
+    "source_lineage": "uploaded V18 to V19 to V20 to V21",
+    "output_archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
+    "output_archive_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
+    "qa": "46 pages total; 14 changed pages manually reinspected; 32 pixel-identical pages carried forward from prior individual review; DOCX/PDF/ZIP integrity passed.",
+    "unresolved_count": 6,
+    "detailed_evidence": "memory&context/chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-004/summary.md"
+  },
+  "memory_sync_audit": {
+    "observed_main_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
+    "previous_l0_sha": "ae6e03cfea4bd3092df15ba44b868617359ccd1d",
+    "previous_l0_behind_by": 45,
+    "capture_code": "present_and_readback_verified",
+    "native_chat_hook": "not_available_or_verified",
+    "repair_branch": "memory/cv-opentrain-sync-20261210",
+    "status": "proposed_checkpoint_reconciliation_pending_exact_head_ci_and_merge"
   }
 }
