@@ -3,7 +3,7 @@
   "updated_at": "2026-12-10",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
+  "main_sha": "f92a1a00e477f427b0fe9adf90ac53d121d07244",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -110,11 +110,6 @@
     "policy": "POLICIES/DATA_HANDLING.md",
     "history": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md"
   },
-  "refs": [
-    "https://github.com/orionrayy/ai-determinism-engine/pull/229",
-    "https://github.com/orionrayy/ai-determinism-engine/pull/200",
-    "https://github.com/orionrayy/ai-determinism-engine/issues/149"
-  ],
   "memory_capture": {
     "previous_capture_id": "bubble-004",
     "latest_bubble_id": "bubble-001",
@@ -137,8 +132,20 @@
     "finding": "L0/L1/index checkpoint drift; bubble capture implementation existed.",
     "native_hook": "not available/verified",
     "repair_branch": "memory/cv-opentrain-sync-20261210",
-    "status": "pending_fresh_exact_head_ci_and_merge",
-    "legacy_structured_records_found": 13
+    "status": "merged_readback_verified",
+    "legacy_structured_records_found": 13,
+    "public_pr": 233,
+    "public_merge_sha": "f92a1a00e477f427b0fe9adf90ac53d121d07244",
+    "private_pr": 16,
+    "private_merge_sha": "1f8b9567c33cb94caa08120ee8f315e72b79df38",
+    "validation": {
+      "memory_context_validation_run": 48531078088,
+      "memory_context_validation": "success",
+      "orchestrator_tests_run": 48531078182,
+      "orchestrator_tests": "success",
+      "private_archive_integrity_run": 48531051564,
+      "private_archive_integrity": "success"
+    }
   },
   "active_case": {
     "project": "PKL RhevaSchool reports",
