@@ -40,3 +40,7 @@ No always-on native ChatGPT per-message event ingestion is implemented or claime
 ## 2026-12-10 synchronization finding
 
 The capture implementation exists and a new bubble was written/read back in both stores. The observed fault was stale L0/L1/index references: the prior L0 main SHA was 45 commits behind. The checkpoint/index alignment update is proposed on `memory/cv-opentrain-sync-20261210`, pending exact-head CI and merge. Native ChatGPT per-message webhook ingestion remains unavailable/unverified; capture is turn-triggered.
+
+## Legacy archive compatibility — 2026-12-10
+
+The archived `memory&context/chats` tree contains 37 JSON summaries at this audit point. Twelve use structured pre-v2 top-level layouts rather than the strict capture schema. The validator now selects the strict canonical schema for new records (identified by canonical summary fields) and a narrow read-only legacy allowlist for historical records. Both paths reject raw-transcript keys, enforce date/identity/size/path constraints, and preserve historical evidence without rewriting it. Unit tests cover this behavior. The merge is pending a fresh exact-head Memory Context Validation run.
