@@ -1,9 +1,9 @@
 # ORCHESTRATION MEMORY — Canonical Control-Plane Context
 
-Updated: 2026-12-02
+Updated: 2026-12-10
 Repository: `orionrayy/ai-determinism-engine`
 Branch: `main`
-Current main: `fdd3fc5cfa73d7162d8f29aac2710f912d81a965`.
+Current main at audit baseline: `49b1ae217cf61d5eafbdebd6928c3499c63db9a9`.
 
 ## 1. Authority and source-of-truth order
 
@@ -42,7 +42,7 @@ PR #219 merged at `4fbb0c2b28a721154d162efac55fbf8d261264e9`. It adds lease rene
 
 ### Other reliability gates
 
-- Repair the schedule-canary HTTP 404 workflow metadata lookup and verify a fresh schedule event.
+- Schedule-canary HTTP 404 metadata lookup was removed by PR #228; a fresh post-merge natural schedule event remains unverified.
 - Run the complete orchestrator suite against the exact current main SHA after code changes.
 - Main branch protection remains disabled. Verify intended status-check names and bypass policy before enabling it.
 - Close/rebase old PRs by explicit disposition; preserve branch history.
@@ -67,7 +67,7 @@ Compression is semantic, not deletion:
 
 No verified always-on native ChatGPT message event hook exists in this deployment. Capture is turn-triggered when write-capable tools are exposed. Claim VERIFIED only after write/read-back; otherwise PARTIAL/BLOCKED.
 
-Memory v2 is merged at `a8debe537969e4f3424a116a233911b4aa237d3d`. The prior 406,742-character canonical memory is preserved byte-for-byte in the private vault. The memory-bootstrap efficiency refinement is PR #226 on `feat/memory-bootstrap-efficiency-20261202-r1`; exact-head Memory Context Validation run #46820147176 and Orchestrator Tests run #46820146544 passed on head `1f6bb316d1f3c395f6b30e1a2288455e956675b8`. It reduces latest-context budget from 8 KiB to 6 KiB and uses bounded startup retrieval.
+Memory v2 is merged at `a8debe537969e4f3424a116a233911b4aa237d3d`. The prior 406,742-character canonical memory is preserved byte-for-byte in the private vault. The memory-bootstrap efficiency refinement merged as PR #226 at `1107df907227dc101f9c5f78d4eb2f1a08a92176`; exact-head Memory Context Validation run #46820292836 and Orchestrator Tests run #46820292822 passed. It reduces latest-context budget from 8 KiB to 6 KiB and uses bounded startup retrieval.
 
 ## 7. Portfolio and project ownership
 
@@ -95,7 +95,7 @@ The last authenticated inventory on 2026-12-01 showed no Workers, D1, KV, Durabl
 
 Every completion claim must name the tested SHA, CI run, artifact or read-back evidence when applicable.
 
-## 10. Current PR disposition — 2026-12-02
+## 10. PR disposition snapshot — 2026-12-02 (historical)
 
 The 2026-12-01 cleanup reduced a 30-PR backlog by closing superseded work without deleting its branches. PR #219 merged reference worker lease hardening; #220 merged memory v2; #224 merged the historical SOL Sentinel economic audit; #225 merged the date-agnostic SOL Sentinel daily-risk test fixture. PR #195 was closed as superseded by #224.
 
@@ -109,3 +109,14 @@ Five PRs remain open, including this memory refinement:
 PR #224 exact-head tests passed on head `fdc8070e618a9186738cd2bece17edb17ce1f1f3`, run #46818729881; merge commit `fdd3fc5cfa73d7162d8f29aac2710f912d81a965`.
 
 Issue #149 tracks production scheduler-to-queue/worker integration, live PostgreSQL, remote broker/worker failure-domain validation and scale proof.
+
+
+## 11. Memory synchronization audit — 2026-12-10
+
+- Verified main HEAD at the start of this remediation: `49b1ae217cf61d5eafbdebd6928c3499c63db9a9`.
+- The previous L0 latest-context pointed to `ae6e03cfea4bd3092df15ba44b868617359ccd1d`; GitHub compare reported it 45 commits behind main.
+- The public index still carried a 2026-12-08 date and stale main SHA, while this canonical file and the memory architecture retained 2026-12-02 metadata. These were checkpoint-alignment defects; they do not establish that all earlier bubble writes failed.
+- The capture CLI is present at `memory&context/tools/capture_bubble.py`; it provides sanitized deterministic JSON/Markdown pairs, hashing, atomic writes, identical-retry no-op and conflicting-retry refusal.
+- Current CV/memory-sync bubble is recorded in the public repository and private vault. Public JSON and Markdown, plus the private record, were fetched back from GitHub and their stored digests/status fields checked. Capture status: VERIFIED.
+- The deployment still has no verified always-on native ChatGPT per-message event hook. The supported capture mode remains turn-triggered when write-capable tools are available; this is a platform integration limitation, not a GitHub write failure.
+- This audit's content and index/checkpoint refresh are proposed on branch `memory/cv-opentrain-sync-20261210`. Exact-head memory CI and merge evidence must be recorded after validation; do not claim the repaired checkpoint is on main before then.
