@@ -164,7 +164,7 @@ class CaptureBubbleTests(unittest.TestCase):
                 "disposition": "ready_for_review",
             }
             (folder / "summary.json").write_text(
-                json.dumps(legacy, ensure_ascii=False, indent=2) + "\\n",
+                json.dumps(legacy, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
             capture_bubble.command_validate(type("Args", (), {"root": root})())
