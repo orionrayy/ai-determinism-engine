@@ -139,7 +139,7 @@ def validate_record(record: dict[str, Any]) -> None:
 # Read-only compatibility for pre-v2 structured summaries already in the archive.
 # New writes must continue to use the strict canonical schema above.
 LEGACY_ALLOWED_TOP_LEVEL = {
-    "schema_version", "date", "source", "conversation_id", "bubble_id", "status",
+    "schema_version", "date", "source", "conversation_id", "bubble_id", "status", "evidence",
     "intent", "work_completed", "qa", "limitations", "privacy", "artifact",
     "private_record", "artifact_sha256", "result", "style_profile",
     "reopened_user_reported_issues", "retrieval", "disposition",
