@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10
 - Memory v2 and v2.1 bootstrap-efficiency refinement are merged on `main`.
-- Main HEAD verified before this capture branch: `49b1ae217cf61d5eafbdebd6928c3499c63db9a9`.
+- Main HEAD after memory reconciliation PR #233: `f92a1a00e477f427b0fe9adf90ac53d121d07244` (merge verified).
 - Current open PRs in latest checkpoint: #229 encrypted state and #200 Robin OSINT.
 - Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture; #226 memory bootstrap efficiency; #227 MAGICUSDT read-only refresh; #228 schedule-canary provenance.
 - Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
