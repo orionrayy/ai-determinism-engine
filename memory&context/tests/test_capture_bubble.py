@@ -161,6 +161,7 @@ class CaptureBubbleTests(unittest.TestCase):
                 "outputs": {"archive": "release.zip"},
                 "qa": {"pages_reviewed": 10, "integrity": "PASS"},
                 "open_gates": ["institutional approval"],
+                "evidence": ["source pages and rendered QA"],
                 "disposition": "ready_for_review",
             }
             (folder / "summary.json").write_text(
