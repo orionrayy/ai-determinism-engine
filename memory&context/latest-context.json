@@ -14,35 +14,21 @@
     "conditional": [
       "memory&context/INDEX.md",
       "memory&context/REPOSITORY_CATALOG.json",
-      "MEMORY_CONTEXT_ARCHITECTURE.md",
-      "memory&context/README.md",
       "memory&context/startup/CHAT_STARTUP_CHECKLIST.md",
-      "private vault selected records"
+      "selected private-vault records"
     ]
   },
   "memory": {
     "public_root": "memory&context/",
     "private_repository": "orionrayy/project-memory-and-database",
-    "private_history_archive": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md",
-    "archive_integrity": "byte-for-byte read-back verified",
     "levels": {
-      "L0": [
-        "latest-context.json",
-        "INDEX.md"
-      ],
-      "L1": [
-        "ORCHESTRATION_MEMORY.md",
-        "CHATGPT_AGENT_PROFILE.md"
-      ],
-      "L2": [
-        "one bubble folder with summary.json and summary.md"
-      ],
-      "L3": [
-        "private vault and source-owned project files"
-      ]
+      "L0": "latest-context.json + INDEX.md",
+      "L1": "canonical memory + agent profile",
+      "L2": "one sanitized JSON/Markdown folder per bubble",
+      "L3": "private expanded records and source-owned project files"
     },
     "capture": {
-      "contract": "sanitized stable identity, JSON+Markdown, idempotent atomic writes and read-back",
+      "contract": "sanitized stable identity; deterministic JSON+Markdown; hashes; idempotent atomic writes; read-back",
       "native_event_hook": "not available/verified",
       "mode": "turn-triggered when write-capable tools are available"
     },
@@ -58,82 +44,66 @@
     }
   },
   "focus": {
-    "goal": "Reconcile ChatGPT memory checkpoints and preserve source-first deliverables without bypassing security gates.",
+    "goal": "Keep GitHub memory source-aligned, recoverable and privacy-safe; finish remaining PRs without bypassing security gates.",
     "next": [
-      "Merge memory/cv-opentrain-sync-20261210 only after exact-head memory validation.",
-      "Verify refreshed L0/L1/index files on main after merge.",
-      "PR #229 encrypted state remains blocked on owner-managed secret and hosted ciphertext-only canary.",
-      "PR #200 Robin OSINT remains stale/conflicting and needs current-main rebase/security review.",
-      "Verify a fresh natural SOL Sentinel scheduled run after PR #228 merge.",
-      "Production scheduler-to-queue/worker integration remains tracked under Issue #149."
+      "Validate and merge memory/cv-opentrain-sync-20261210, then verify main read-back.",
+      "PR #229: encrypted state remains blocked on owner-created secret and hosted ciphertext-only canary.",
+      "PR #200: Robin OSINT stale/conflicting; rebase and repeat security review.",
+      "Verify fresh natural SOL Sentinel schedule event after PR #228.",
+      "Production scheduler/queue integration remains under Issue #149."
     ]
   },
   "open_prs": [
     {
       "number": 229,
-      "status": "draft_ci_green_blocked_on_owner_secret_and_hosted_acceptance_canary",
+      "status": "draft; owner secret and hosted acceptance canary outstanding",
       "purpose": "encrypted workflow state"
     },
     {
       "number": 200,
-      "status": "draft_stale_conflicting_high_risk_integration_review_pending",
+      "status": "draft; stale/conflicting; current-main security review pending",
       "purpose": "Robin OSINT"
     }
   ],
   "merged_prs": [
     {
       "number": 219,
-      "scope": "worker visibility lease reference hardening",
-      "merge_sha": "4fbb0c2b28a721154d162efac55fbf8d261264e9"
+      "scope": "worker visibility lease hardening"
     },
     {
       "number": 220,
-      "scope": "memory v2",
-      "merge_sha": "a8debe537969e4f3424a116a233911b4aa237d3d"
+      "scope": "memory v2"
     },
     {
       "number": 224,
-      "scope": "SOL Sentinel historical economic audit archive",
-      "merge_sha": "fdd3fc5cfa73d7162d8f29aac2710f912d81a965",
-      "test_run": 46818729881
+      "scope": "SOL Sentinel economic audit archive"
     },
     {
       "number": 225,
-      "scope": "SOL Sentinel UTC-date-stable test fixture",
-      "merge_sha": "1687ef42ffd925f49ff19d7a4430cd69e7754870",
-      "test_run": 46818649685
+      "scope": "UTC-stable daily-risk fixture"
     },
     {
       "number": 226,
-      "scope": "memory bootstrap efficiency v2.1",
+      "scope": "memory v2.1 bootstrap efficiency",
       "merge_sha": "1107df907227dc101f9c5f78d4eb2f1a08a92176",
       "memory_validation_run": 46820292836,
       "orchestrator_tests_run": 46820292822
     },
     {
       "number": 227,
-      "scope": "Hustler MAGICUSDT read-only research refresh",
-      "merge_sha": "fbb48b848f1f5529220b53b61ab9369fdc12b96b",
-      "tested_head": "e49d63b176e12e586c800ed86a449bcd998b1193",
-      "tests": 12
+      "scope": "MAGICUSDT read-only research refresh"
     },
     {
       "number": 228,
-      "scope": "SOL Sentinel schedule canary context-based provenance",
-      "merge_sha": "204367b5",
-      "tested_head": "c3e39b729054cb739fa4d935509304ee9b6967af"
+      "scope": "schedule-canary provenance fix"
     }
   ],
-  "closed_superseded": [
-    195
-  ],
   "runtime_gates": {
-    "encrypted_state": "NOT_ACTIVATED; PR #229 CI green but owner-managed secret and hosted ciphertext-only canary outstanding; main plaintext state path must not receive sensitive goals",
-    "worker_queue": "PR #219 reference lease hardening merged; production scheduler integration, live PostgreSQL and remote broker failure-domain acceptance remain open under Issue #149",
-    "cloudflare": "No verified mapped Workers/D1/KV/Durable Objects/Queues runtime for this repo",
-    "schedule_canary": "HTTP 404 metadata lookup removed by PR #228; fresh post-merge natural scheduled run not yet verified",
-    "main_branch_protection": false,
-    "robin": "PR #200 old branch remains stale/conflicting; no current-main port/merge validated"
+    "encrypted_state": "NOT_ACTIVATED; owner secret and hosted ciphertext-only canary required.",
+    "worker_queue": "Reference leases merged; production scheduler, live PostgreSQL and remote broker validation remain open under Issue #149.",
+    "schedule_canary": "HTTP 404 metadata lookup removed by #228; fresh natural schedule run unverified.",
+    "cloudflare": "No verified mapped Workers/D1/KV/DO/Queues runtime for this repo.",
+    "main_branch_protection": false
   },
   "private_vault": {
     "repository": "orionrayy/project-memory-and-database",
@@ -141,28 +111,17 @@
     "history": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md"
   },
   "refs": [
-    "https://github.com/orionrayy/ai-determinism-engine/pull/217",
+    "https://github.com/orionrayy/ai-determinism-engine/pull/229",
     "https://github.com/orionrayy/ai-determinism-engine/pull/200",
-    "https://github.com/orionrayy/ai-determinism-engine/pull/197",
-    "https://github.com/orionrayy/ai-determinism-engine/pull/169",
     "https://github.com/orionrayy/ai-determinism-engine/issues/149"
   ],
-  "current_focus": {
-    "goal": "Finish remaining PR work without bypassing owner security gates; keep GitHub memory compact and source-aligned.",
-    "next": [
-      "PR #229: owner creates ORCHESTRATOR_STATE_ENCRYPTION_KEY in GitHub Actions and completes hosted ciphertext-only canary; do not merge/activate before this",
-      "PR #200: rebase/port Robin OSINT onto current main and repeat core/security CI; old branch remains stale/conflicting",
-      "Verify a fresh scheduled SOL Sentinel canary run after PR #228 merge",
-      "Integrate production queue/worker with scheduler under Issue #149"
-    ]
-  },
   "memory_capture": {
     "previous_capture_id": "bubble-004",
     "latest_bubble_id": "bubble-001",
     "status": "readback_verified",
     "date": "2026-12-10",
     "conversation_id": "cv-opentrain-audio-contributor-memory-sync-20261210",
-    "disposition": "source_cv_photo_and_all_original_sections_preserved_project_aether_added_memory_checkpoint_reconciliation",
+    "disposition": "source_cv_photo_and_all_original_sections_preserved_project_aether_added",
     "readback": {
       "public_summary_blob_sha": "1dc7addd8f59627d94d8f51cd19766a677ec8952",
       "public_json_blob_sha": "8f31228d9bae9016a9da170974867a2fda785584",
@@ -171,24 +130,22 @@
       "private_index_blob_sha": "1ba5cc849c24bd6eefa7dad405b1f2ac6b43efc6"
     }
   },
-  "active_case": {
-    "project": "PKL RhevaSchool report layout remediation",
-    "latest_checkpoint": "V21",
-    "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
-    "source_lineage": "uploaded V18 to V19 to V20 to V21",
-    "output_archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
-    "output_archive_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
-    "qa": "46 pages total; 14 changed pages manually reinspected; 32 pixel-identical pages carried forward from prior individual review; DOCX/PDF/ZIP integrity passed.",
-    "unresolved_count": 6,
-    "detailed_evidence": "memory&context/chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-004/summary.md"
-  },
   "memory_sync_audit": {
     "observed_main_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
     "previous_l0_sha": "ae6e03cfea4bd3092df15ba44b868617359ccd1d",
     "previous_l0_behind_by": 45,
-    "capture_code": "present_and_readback_verified",
-    "native_chat_hook": "not_available_or_verified",
+    "finding": "L0/L1/index checkpoint drift; bubble capture implementation existed.",
+    "native_hook": "not available/verified",
     "repair_branch": "memory/cv-opentrain-sync-20261210",
-    "status": "proposed_checkpoint_reconciliation_pending_exact_head_ci_and_merge"
+    "status": "pending_exact_head_ci_and_merge"
+  },
+  "active_case": {
+    "project": "PKL RhevaSchool reports",
+    "latest_checkpoint": "V21",
+    "status": "deliverable ready for user review; institutional evidence open",
+    "source_lineage": "uploaded V18 -> V19 -> V20 -> V21",
+    "output_archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
+    "output_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
+    "detailed_record": "memory&context/chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-004/summary.md"
   }
 }
