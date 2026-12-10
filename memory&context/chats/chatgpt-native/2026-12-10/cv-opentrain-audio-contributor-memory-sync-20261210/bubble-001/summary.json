@@ -6,7 +6,7 @@
     "Do not publish the CV photo, address, phone, email or payment evidence in the public orchestration repo.",
     "The deployed memory system has no verified always-on native ChatGPT event hook; capture is turn-triggered when write tools are available."
   ],
-  "content_sha256": "9119808ab1735e16a644973e38b7a782467f7e10d684e0a9858cb95fb7a193de",
+  "content_sha256": "ad168b0c0d772053714d4c6403625ca1294da481b5176634c890df35bc9afd81",
   "conversation_id": "cv-opentrain-audio-contributor-memory-sync-20261210",
   "date": "2026-12-10",
   "decisions": [
@@ -37,7 +37,7 @@
     "https://github.com/orionrayy/ai-determinism-engine/commit/49b1ae217cf61d5eafbdebd6928c3499c63db9a9"
   ],
   "status": "verified",
-  "summary_md_sha256": "3fccdac37bcbf7d307b773dd31f1da5504247f4a82a210478168d6bb5f37922a",
+  "summary_md_sha256": "8af10660ddc1a0c3d6c35a39d94f7c21d1442ff266c1c8d0831f4c56f8b3f9c3",
   "tasks": [
     "Commit and read back the public JSON/Markdown bubble and update the public index/checkpoint.",
     "Commit and read back the sanitized private expanded record and private index.",
