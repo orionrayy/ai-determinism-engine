@@ -63,4 +63,4 @@ Require a clean exact-head validation run for each memory-changing PR.
 
 ## 2026-12-10 checkpoint audit
 
-The prior `latest-context.json` SHA was 45 commits behind the observed main HEAD, and the public index/canonical metadata had older dates. A new sanitized bubble was written to both stores and read back successfully on branch `memory/cv-opentrain-sync-20261210`. No always-on ChatGPT message hook is available/verified; capture remains turn-triggered.
+The prior `latest-context.json` SHA was 45 commits behind the observed main HEAD, and the public index/canonical metadata had older dates. The sanitized bubble and expanded private record were written and read back successfully. Public PR #233 merged at `f92a1a00e477f427b0fe9adf90ac53d121d07244`; Memory Context Validation run #48531078088 and Orchestrator Tests run #48531078182 passed. Private-vault PR #16 merged at `1f8b9567c33cb94caa08120ee8f315e72b79df38`; Project archive integrity run #48531051564 passed. The repaired public/private records and indexes were read back from their `main` branches. No always-on ChatGPT message hook is available/verified; capture remains turn-triggered.
