@@ -39,7 +39,7 @@ No always-on native ChatGPT per-message event ingestion is implemented or claime
 
 ## 2026-12-10 synchronization finding
 
-The capture implementation exists and a new bubble was written/read back in both stores. The observed fault was stale L0/L1/index references: the prior L0 main SHA was 45 commits behind. The checkpoint/index alignment update is proposed on `memory/cv-opentrain-sync-20261210`, pending exact-head CI and merge. Native ChatGPT per-message webhook ingestion remains unavailable/unverified; capture is turn-triggered.
+The capture implementation exists and a new bubble was written/read back in both stores. The observed fault was stale L0/L1/index references: the prior L0 main SHA was 45 commits behind. Public checkpoint repair merged through PR #233 at `f92a1a00e477f427b0fe9adf90ac53d121d07244`; Memory Context Validation run #48531078088 and Orchestrator Tests run #48531078182 passed. The private expanded record and index merged through PR #16 at `1f8b9567c33cb94caa08120ee8f315e72b79df38`; archive integrity run #48531051564 passed. Both repos' changed files were fetched back from `main`. Native ChatGPT per-message webhook ingestion remains unavailable/unverified; capture is turn-triggered.
 
 ## Legacy archive compatibility — 2026-12-10
 
