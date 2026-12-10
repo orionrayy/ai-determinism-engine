@@ -124,8 +124,8 @@
     "disposition": "source_cv_photo_and_all_original_sections_preserved_project_aether_added",
     "readback": {
       "public_summary_blob_sha": "1dc7addd8f59627d94d8f51cd19766a677ec8952",
-      "public_json_blob_sha": "8f31228d9bae9016a9da170974867a2fda785584",
-      "private_record_blob_sha": "d9c645eb025295ab1e7d8a9cb09da1defaa26af4",
+      "public_json_blob_sha": "7fd77c6d9bafd80505a3dcfbcb295fe09cb322f4",
+      "private_record_blob_sha": "ed7c3a4f9689b2543d4fff14c3ae0ef7cef8d62d",
       "public_index_blob_sha": "a26459934af3caa3154de74d8f006423f656e11c",
       "private_index_blob_sha": "1ba5cc849c24bd6eefa7dad405b1f2ac6b43efc6"
     }
@@ -137,7 +137,7 @@
     "finding": "L0/L1/index checkpoint drift; bubble capture implementation existed.",
     "native_hook": "not available/verified",
     "repair_branch": "memory/cv-opentrain-sync-20261210",
-    "status": "pending_exact_head_ci_and_merge"
+    "status": "pending_fresh_exact_head_ci_and_merge"
   },
   "active_case": {
     "project": "PKL RhevaSchool reports",
