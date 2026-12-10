@@ -1,7 +1,7 @@
 # Memory & Context Architecture
 
-Status: IMPLEMENTED — Memory v2 on main; bootstrap-efficiency refinement in review.
-Updated: 2026-12-02
+Status: IMPLEMENTED — Memory v2 and v2.1 bootstrap-efficiency refinement merged on main.
+Updated: 2026-12-10
 Control plane: `orionrayy/ai-determinism-engine`
 Private vault: `orionrayy/project-memory-and-database`
 
@@ -60,3 +60,7 @@ Memory CI runs capture tests, validates JSON/Markdown records, checks archive si
 - Public bubble archive: 4 MiB total.
 
 Require a clean exact-head validation run for each memory-changing PR.
+
+## 2026-12-10 checkpoint audit
+
+The prior `latest-context.json` SHA was 45 commits behind the observed main HEAD, and the public index/canonical metadata had older dates. A new sanitized bubble was written to both stores and read back successfully on branch `memory/cv-opentrain-sync-20261210`. No always-on ChatGPT message hook is available/verified; capture remains turn-triggered.

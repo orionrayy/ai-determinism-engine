@@ -1,8 +1,8 @@
 # Memory & Context Index
 
-Updated: 2026-12-08
-- Memory v2 is implemented on `main`; v2.1 bootstrap-efficiency refinement is under review.
-- Main HEAD verified before this bubble-capture checkpoint: `74158948d28ff4045bb5ab598721e8b680fb332e`.
+Updated: 2026-12-10
+- Memory v2 and v2.1 bootstrap-efficiency refinement are merged on `main`.
+- Main HEAD verified before this capture branch: `49b1ae217cf61d5eafbdebd6928c3499c63db9a9`.
 - Current open PRs in latest checkpoint: #229 encrypted state and #200 Robin OSINT.
 - Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture; #226 memory bootstrap efficiency; #227 MAGICUSDT read-only refresh; #228 schedule-canary provenance.
 - Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
@@ -65,3 +65,6 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## PKL RhevaSchool V21 remediation and release — 2026-12-09
 - [bubble-004 — V21 deliverable and 46-page review](chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-004/summary.md): V21 built from V20 sources, 14 changed pages manually reopened, 32 pixel-identical pages carried forward, DOCX/PDF integrity and ZIP hashes verified.
+
+## OpenTrain AI CV and memory-sync — 2026-12-10
+- [bubble-001 — sanitized CV and synchronization summary](chats/chatgpt-native/2026-12-10/cv-opentrain-audio-contributor-memory-sync-20261210/bubble-001/summary.md): restored the original profile photo and all source CV sections, added the user-reported Project Aether experience, and documented checkpoint drift with verified public/private bubble read-back.

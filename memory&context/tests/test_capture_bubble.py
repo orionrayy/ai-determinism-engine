@@ -140,6 +140,51 @@ class CaptureBubbleTests(unittest.TestCase):
             path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             capture_bubble.command_validate(type("Args", (), {"root": Path(tmp) / "chats"})())
 
+
+    def test_legacy_structured_summary_remains_readable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "chats"
+            folder = root / "chatgpt-native" / "2026-12-09" / "pkl-report-checkpoint" / "bubble-001"
+            folder.mkdir(parents=True)
+            legacy = {
+                "schema_version": "1.0",
+                "date": "2026-12-09",
+                "source": {
+                    "uploaded_zip": "source.zip",
+                    "source_zip_sha256": "a" * 64,
+                    "used_as": "editable DOCX source baseline",
+                },
+                "conversation_id": "pkl-report-checkpoint",
+                "bubble_id": "bubble-001",
+                "status": "DELIVERABLE_READY_FOR_USER_REVIEW",
+                "source_lineage": {"baseline": "V18", "progression": "V18 to V19"},
+                "outputs": {"archive": "release.zip"},
+                "qa": {"pages_reviewed": 10, "integrity": "PASS"},
+                "open_gates": ["institutional approval"],
+                "evidence": ["source pages and rendered QA"],
+                "disposition": "ready_for_review",
+            }
+            (folder / "summary.json").write_text(
+                json.dumps(legacy, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            capture_bubble.command_validate(type("Args", (), {"root": root})())
+
+    def test_legacy_record_still_rejects_unknown_and_raw_fields(self):
+        legacy = {
+            "schema_version": "1.0",
+            "date": "2026-12-09",
+            "conversation_id": "legacy-chat",
+            "bubble_id": "bubble-001",
+            "status": "verified",
+            "intent": "A historic summary",
+            "privacy": {"raw_transcripts_saved": False},
+        }
+        with self.assertRaisesRegex(ValueError, "unsupported legacy fields"):
+            capture_bubble.validate_legacy_record({**legacy, "unexpected": "field"})
+        with self.assertRaisesRegex(ValueError, "raw transcript"):
+            capture_bubble.validate_legacy_record({**legacy, "privacy": {"raw_transcript": "forbidden"}})
+
     def test_validation_accepts_captured_record(self):
         with tempfile.TemporaryDirectory() as tmp:
             path, _ = capture_bubble.capture_record(sample(), Path(tmp))

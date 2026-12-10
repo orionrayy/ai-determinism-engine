@@ -135,6 +135,59 @@ def validate_record(record: dict[str, Any]) -> None:
     slug(record["bubble_id"])
 
 
+
+# Read-only compatibility for pre-v2 structured summaries already in the archive.
+# New writes must continue to use the strict canonical schema above.
+LEGACY_ALLOWED_TOP_LEVEL = {
+    "schema_version", "date", "source", "conversation_id", "bubble_id", "status", "evidence",
+    "intent", "work_completed", "qa", "limitations", "privacy", "artifact",
+    "private_record", "artifact_sha256", "result", "style_profile",
+    "reopened_user_reported_issues", "retrieval", "disposition",
+    "user_reported_latest_checkpoint", "evidence_labels", "re_opened_defects",
+    "latest_checkpoint", "request", "checks", "excluded_substitutions", "build",
+    "required_inputs", "open_findings", "next_action", "user_instruction",
+    "screenshot_findings", "qa_plan", "current_state", "baseline", "artifacts",
+    "verified", "open_items", "version_decision", "outputs", "changes",
+    "style_reference_caveat", "open_gates", "source_lineage", "corrections",
+    "visual_review", "scope", "structural", "pdf", "confirmed_high_findings",
+    "other_findings", "diagnostic_files",
+}
+LEGACY_REQUIRED = {"schema_version", "date", "conversation_id", "bubble_id", "status"}
+
+
+def validate_legacy_record(record: dict[str, Any]) -> None:
+    """Validate old structured bubble records without rewriting their schema."""
+    if not isinstance(record, dict):
+        raise ValueError("legacy record must be a JSON object")
+    _reject_raw_keys(record)
+    unknown = set(record) - LEGACY_ALLOWED_TOP_LEVEL
+    missing = LEGACY_REQUIRED - set(record)
+    if unknown:
+        raise ValueError("unsupported legacy fields: " + ", ".join(sorted(unknown)))
+    if missing:
+        raise ValueError("missing legacy fields: " + ", ".join(sorted(missing)))
+    if record["schema_version"] != SCHEMA_VERSION:
+        raise ValueError("unsupported legacy schema_version")
+    try:
+        date.fromisoformat(str(record["date"]))
+    except ValueError as exc:
+        raise ValueError("legacy date must be an ISO 8601 calendar date") from exc
+    for field in ("conversation_id", "bubble_id", "status"):
+        value = record[field]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("legacy " + field + " must be a non-empty string")
+        if len(value) > MAX_FIELD_CHARS:
+            raise ValueError("legacy " + field + " exceeds the field-size limit")
+    slug(record["conversation_id"])
+    slug(record["bubble_id"])
+    source = record.get("source")
+    if source is not None and not (
+        isinstance(source, str) and source.strip()
+        or isinstance(source, dict) and bool(source)
+    ):
+        raise ValueError("legacy source must be a non-empty string or object")
+
+
 def canonical_bytes(record: dict[str, Any]) -> bytes:
     return (json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
@@ -267,17 +320,22 @@ def command_validate(args: argparse.Namespace) -> int:
             raise ValueError("record exceeds size limit: " + str(path))
         record = json.loads(raw.decode("utf-8"))
         digest = record.get("content_sha256")
-        without_digest = {key: value for key, value in record.items() if key != "content_sha256"}
-        validate_record(without_digest)
-        # Legacy v1.0 records created before content hashing remain readable.
-        # New writes always include the digest; if present it must verify.
-        calculated_digest = record_digest(record) if digest is not None else None
-        if digest is not None and digest != calculated_digest:
-            raise ValueError(
-                "JSON digest mismatch: " + str(path)
-                + " (stored=" + str(digest)
-                + ", calculated=" + str(calculated_digest) + ")"
-            )
+        if "intent_summary" in record or "user_message_summary" in record:
+            without_digest = {key: value for key, value in record.items() if key != "content_sha256"}
+            validate_record(without_digest)
+            # Canonical records must retain verifiable JSON digests when present.
+            calculated_digest = record_digest(record) if digest is not None else None
+            if digest is not None and digest != calculated_digest:
+                raise ValueError(
+                    "JSON digest mismatch: " + str(path)
+                    + " (stored=" + str(digest)
+                    + ", calculated=" + str(calculated_digest) + ")"
+                )
+        else:
+            # Pre-v2 records used several structured summary layouts. Validate
+            # their common identity, date, privacy and path constraints without
+            # rewriting or flattening their historical evidence.
+            validate_legacy_record(record)
         markdown_path = path.with_suffix(".md")
         if markdown_path.exists():
             if markdown_path.is_symlink() or not markdown_path.resolve().is_relative_to(root_resolved):

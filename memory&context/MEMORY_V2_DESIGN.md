@@ -1,7 +1,7 @@
 # Memory v2 — Implemented Design and v2.1 Bootstrap Tuning
 
-Status: v2 implemented on `main`; v2.1 bootstrap-efficiency proposal.
-Last audited main SHA: `fdd3fc5cfa73d7162d8f29aac2710f912d81a965`.
+Status: v2 and v2.1 bootstrap-efficiency refinement implemented and merged on `main`.
+Last audited main SHA before this memory-sync branch: `49b1ae217cf61d5eafbdebd6928c3499c63db9a9`.
 
 ## Implemented v2
 
@@ -36,3 +36,11 @@ Conditional retrieval: index when locating records; repository catalog when scop
 Require exact-head capture unit tests, JSON/Markdown integrity, symlink/path traversal and no-overwrite tests, L0/L1 budgets, per-bubble budgets, and workflow triggers for all bootstrap/memory files.
 
 No always-on native ChatGPT per-message event ingestion is implemented or claimed. Capture remains turn-triggered when write tools exist.
+
+## 2026-12-10 synchronization finding
+
+The capture implementation exists and a new bubble was written/read back in both stores. The observed fault was stale L0/L1/index references: the prior L0 main SHA was 45 commits behind. The checkpoint/index alignment update is proposed on `memory/cv-opentrain-sync-20261210`, pending exact-head CI and merge. Native ChatGPT per-message webhook ingestion remains unavailable/unverified; capture is turn-triggered.
+
+## Legacy archive compatibility — 2026-12-10
+
+The archived `memory&context/chats` tree contains 37 JSON summaries at this audit point. Thirteen use structured pre-v2 top-level layouts rather than the strict capture schema. The validator now selects the strict canonical schema for new records (identified by canonical summary fields) and a narrow read-only legacy allowlist for historical records. Both paths reject raw-transcript keys, enforce date/identity/size/path constraints, and preserve historical evidence without rewriting it. Unit tests cover this behavior. The merge is pending a fresh exact-head Memory Context Validation run.
