@@ -10,6 +10,7 @@
     "No production repository, Cloudflare resource, deployment, DNS, secret, or paid service was changed."
   ],
   "content_sha256": "595d52e108950f3612b816d36b90d3ac3a1360f68d7f03659b7b2a6c7b6cd27b",
+  "conversation_id": "fragmenthing-metacognition-upgrade-2026-12-23",
   "date": "2026-12-23",
   "decisions": [
     "Use the uploaded v25.138 attachment as the exact implementation baseline; do not silently merge the distinct archived ACI/QUAILA v29.0 source snapshot.",
