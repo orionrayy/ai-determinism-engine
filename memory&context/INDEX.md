@@ -9,6 +9,7 @@ Updated: 2026-12-10
 - Full pre-v2 memory archive: private vault at `archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`.
 
 ## Prior conversation archives
+- [Fragmenthing v25.139 metacognitive-kernel pilot — 2026-12-23, bubble-001](chats/chatgpt-native/2026-12-23/fragmenthing-metacognition-upgrade-2026-12-23/bubble-001/summary.md): delayed-label epistemic ledger, selective answer/review/abstain policy, external-label calibration and OCR audit; explicitly a pilot, not full CMUC or a consciousness claim.
 - [Wokwi / Arena collaboration — 2026-11-29](chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/)
 - [Document quality standard refresh — 2026-11-29](chats/chatgpt-native/2026-11-29/document-quality-standard-refresh/)
 - [Claude GitHub MCP connector — 2026-11-30](chats/chatgpt-native/2026-11-30/claude-github-mcp-connector/)
