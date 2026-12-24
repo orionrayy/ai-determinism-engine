@@ -3,7 +3,7 @@
 Updated: 2026-12-25
 Repository: `orionrayy/ai-determinism-engine`
 Branch: `main`
-Observed main at v25.152 checkpoint: `254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786` (after memory PR #235; L0 sync PR staged).
+Observed main at v25.152 checkpoint: `f7f72f9728d294291899fec703afcfdd2f7d1f15` (memory bubble PR #235 and L0 checkpoint PR #236 merged).
 
 ## 1. Authority and source-of-truth order
 
