@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-25",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "09625f71135d432b208d42ce5bd7f90269c7217a",
+  "main_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -44,13 +44,12 @@
     }
   },
   "focus": {
-    "goal": "Keep GitHub memory source-aligned, recoverable and privacy-safe; finish remaining PRs without bypassing security gates.",
+    "goal": "Advance Fragmenthing W1/W2 with evidence-led cybernetic cognition; preserve owner hierarchy and avoid unverified consciousness claims.",
     "next": [
-      "Validate and merge memory/cv-opentrain-sync-20261210, then verify main read-back.",
-      "PR #229: encrypted state remains blocked on owner-created secret and hosted ciphertext-only canary.",
-      "PR #200: Robin OSINT stale/conflicting; rebase and repeat security review.",
-      "Verify fresh natural SOL Sentinel schedule event after PR #228.",
-      "Production scheduler/queue integration remains under Issue #149."
+      "Build source-held-out real multi-domain raw-data benchmark for C3-SPCK; compare with prior/BM25/small baseline at equal resource budget.",
+      "Keep C3 isolated pilot until real-data generalization, ablation, and independent evaluation pass.",
+      "Build E1 multi-turn AI-referenced dialogue evaluation with two independent annotators.",
+      "Continue real-photo OCR, S1/S2/S3 and C1/C2 only through preregistered gates."
     ]
   },
   "open_prs": [
@@ -67,14 +66,6 @@
   ],
   "merged_prs": [
     {
-      "number": 219,
-      "scope": "worker visibility lease hardening"
-    },
-    {
-      "number": 220,
-      "scope": "memory v2"
-    },
-    {
       "number": 224,
       "scope": "SOL Sentinel economic audit archive"
     },
@@ -84,10 +75,7 @@
     },
     {
       "number": 226,
-      "scope": "memory v2.1 bootstrap efficiency",
-      "merge_sha": "1107df907227dc101f9c5f78d4eb2f1a08a92176",
-      "memory_validation_run": 46820292836,
-      "orchestrator_tests_run": 46820292822
+      "scope": "memory bootstrap efficiency"
     },
     {
       "number": 227,
@@ -96,6 +84,14 @@
     {
       "number": 228,
       "scope": "schedule-canary provenance fix"
+    },
+    {
+      "number": 234,
+      "scope": "Fragmenthing v25.139 memory checkpoint"
+    },
+    {
+      "number": 235,
+      "scope": "Fragmenthing v25.152 sanitized C3-SPCK bubble"
     }
   ],
   "runtime_gates": {
@@ -114,44 +110,41 @@
     "previous_capture_id": "bubble-004",
     "latest_bubble_id": "bubble-001",
     "status": "readback_verified",
-    "date": "2026-12-10",
-    "conversation_id": "cv-opentrain-audio-contributor-memory-sync-20261210",
-    "disposition": "source_cv_photo_and_all_original_sections_preserved_project_aether_added",
+    "date": "2026-12-25",
+    "conversation_id": "fragmenthing-c3-spck-upgrade-2026-12-25",
+    "disposition": "v25.152 C3-SPCK pilot captured; public summary and private expanded record merged; release artifacts remain in conversation deliverables.",
     "readback": {
-      "public_summary_blob_sha": "1dc7addd8f59627d94d8f51cd19766a677ec8952",
-      "public_json_blob_sha": "7fd77c6d9bafd80505a3dcfbcb295fe09cb322f4",
-      "private_record_blob_sha": "ce6837c51de9354256c8593b2c4b1cb92f382231",
-      "public_index_blob_sha": "f98f726405e528cf6261450e9325a881391254dd",
-      "private_index_blob_sha": "1ba5cc849c24bd6eefa7dad405b1f2ac6b43efc6"
+      "public_summary_blob_sha": "4aa5b2cc9130f89f9cf2eb4f9cd2631d462f644f",
+      "public_json_blob_sha": "1bd9252dc5d60273f3c52b99fdf4ee9b5bec0574",
+      "private_record_blob_sha": "cf23e7302b36cef763a4d182eeeaf01555ea58ef",
+      "public_index_blob_sha": "db8484d04e4eb5735729c211250df24331fc999e",
+      "private_index_blob_sha": "97108cff07f0a2d1e8ce639917aaba56d22a275f"
     }
   },
   "memory_sync_audit": {
-    "observed_main_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
-    "previous_l0_sha": "ae6e03cfea4bd3092df15ba44b868617359ccd1d",
-    "previous_l0_behind_by": 45,
+    "observed_main_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
+    "previous_l0_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
+    "previous_l0_behind_by": null,
     "native_hook": "not available/verified",
-    "status": "merged_readback_verified",
-    "legacy_structured_records_found": 13,
-    "public_pr": 233,
-    "public_merge_sha": "f92a1a00e477f427b0fe9adf90ac53d121d07244",
-    "private_pr": 16,
-    "private_merge_sha": "1f8b9567c33cb94caa08120ee8f315e72b79df38",
+    "status": "bubble_merged_readback_verified; L0 checkpoint sync staged",
+    "public_pr": 235,
+    "public_merge_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
+    "private_pr": 18,
+    "private_merge_sha": "bd1dc4d600046383078ae50239cab4053ba9a713",
     "validation": {
-      "memory_context_validation_run": 48531078088,
-      "memory_context_validation": "success",
-      "orchestrator_tests_run": 48531078182,
-      "orchestrator_tests": "success",
-      "private_archive_integrity_run": 48531051564,
+      "public_digest_validation": "local canonical SHA-256 and Git blob read-back matched",
+      "public_workflow": "no exact-head workflow run reported",
+      "private_archive_integrity_run": 51652630220,
       "private_archive_integrity": "success"
     }
   },
   "active_case": {
-    "project": "PKL RhevaSchool reports",
-    "latest_checkpoint": "V21",
-    "status": "deliverable ready for user review; institutional evidence open",
-    "source_lineage": "uploaded V18 -> V19 -> V20 -> V21",
-    "output_archive": "Paket_Laporan_PKL_RhevaSchool_V21_2026-12-09.zip",
-    "output_sha256": "f47a4bfd81d1889bfde45a94b120fb7abc330c14d10bc306e70fd0bfbdf5d4d9",
-    "detailed_record": "memory&context/chats/chatgpt-native/2026-12-09/shared-chat-followup-pkl-rheva-2026-12-09/bubble-004/summary.md"
+    "project": "Fragmenthing",
+    "latest_checkpoint": "v25.152",
+    "status": "C3-SPCK pilot artifacts and mechanism gates verified; real-world generalization and W1 objectives remain open",
+    "source_lineage": "v25.128 preserved -> v25.151 baseline -> v25.152 C3-SPCK pilot",
+    "output_archive": "fragmenthing_v25152_serah_terima.zip",
+    "output_sha256": "75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094",
+    "detailed_record": "memory&context/chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md"
   }
 }
