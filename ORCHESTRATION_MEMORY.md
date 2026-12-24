@@ -3,7 +3,7 @@
 Updated: 2026-12-25
 Repository: `orionrayy/ai-determinism-engine`
 Branch: `main`
-Observed main at v25.152 checkpoint: `f7f72f9728d294291899fec703afcfdd2f7d1f15` (memory bubble PR #235 and L0 checkpoint PR #236 merged).
+Observed main at v25.152 checkpoint: `c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf` (memory bubble PR #235; L0 PRs #236 and #237 merged).
 
 ## 1. Authority and source-of-truth order
 
@@ -132,5 +132,5 @@ Issue #149 tracks production scheduler-to-queue/worker integration, live Postgre
 - C3 remains PILOT and is not wired into default obrol(). Synthetic mechanism results do not prove semantic understanding, general intelligence, phenomenal consciousness, qualia, general EQ, or superiority to LLMs. Source IDs are caller-declared, and gain-cost selection is heuristic.
 - Still open: E1 AI-referenced multi-turn conversational-state reading, real-photo OCR, S1/S2/S3, C1/C2 curiosity, and real-world generalization from unlabeled raw data.
 - Next: build rights-cleared real multi-domain source-held-out/temporal-held-out streams; compare C3 against unconditional prior, BM25/nearest-neighbor and a small baseline under equal resource budgets; run ablations and independent falsification before considering integration.
-- Artifacts: source SHA-256 dc48dba89be640e7842921455eac59e3f319e09d4052e5d68d2fa1cbcc5f48ec; ZIP SHA-256 75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094. Public bubble PR #235 merged at 254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786; private vault PR #18 merged at bd1dc4d600046383078ae50239cab4053ba9a713; private archive integrity run #51652630220 passed. Public summary JSON/Markdown and private record were fetched back; public digests and Git blob read-backs matched.
+- Artifacts: source SHA-256 dc48dba89be640e7842921455eac59e3f319e09d4052e5d68d2fa1cbcc5f48ec; ZIP SHA-256 75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094. Public bubble PR #235 merged at 254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786; private vault PR #18 merged at bd1dc4d600046383078ae50239cab4053ba9a713; private archive integrity run #51652630220 passed. Exact-head Memory Context Validation run #51653522002 and Orchestrator Tests run #51653521413 both passed. Public summary JSON/Markdown and private record were fetched back; public digests and Git blob read-backs matched.
 - Per-bubble memory: public summary memory&context/chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md; private expanded record in orionrayy/project-memory-and-database at the matching record.md path.
