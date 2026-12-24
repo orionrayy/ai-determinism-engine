@@ -18,11 +18,11 @@
     "Treat operational awareness as a functional self-monitoring/control construct, not phenomenal consciousness or qualia.",
     "Treat feature-pair outputs as untested associations, not semantic propositions; counterfactual sensitivity is not causal evidence.",
     "Treat source IDs as caller-declared, not authenticated provenance; no raw source text is stored in C3 state.",
-    "Do not claim head-to-head superiority to LLMs or general intelligence from synthetic mechanism fixtures."
+    "Do not claim head-to-head superiority over LLMs or general intelligence from synthetic mechanism fixtures."
   ],
   "evidence": [
     "Source: fragmenthing_v25152_satu.py, SHA-256 dc48dba89be640e7842921455eac59e3f319e09d4052e5d68d2fa1cbcc5f48ec (3,088,686 bytes).",
-    "Package: fragmenthing_v25152_serah_terima.zip, SHA-256 75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094 (4.2 MB; clean extraction and manifest checks passed).",
+    "Package: fragmenthing_v25152_serah_terima.zip, SHA-256 75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094 (4,2 MB; clean extraction and manifest checks passed).",
     "Verifier: 13/13 PASS; includes legacy 30/30 + 72/72, Sigma 5/5, Meta 6/6, RisetGuard 19/19, E2/E3, C3, CLI persistence/privacy, single-file policy, embedded integrity, and OCR fixture parity.",
     "C3: 19/19 mechanism checks PASS; controlled synthetic held-out cosine 0.994120 versus unconditional prior 0.293176 (delta +0.700944).",
     "Performance: 500-event synthetic stream, median 2.797438 seconds across three runs (5.5949 ms/event); 256 episodes, 490 transitions, 1,753,017-byte state; Linux/Python 3.13.5 host only.",
