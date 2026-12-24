@@ -270,6 +270,7 @@ def run() -> tuple[int, int, list[str]]:
             DEFAULT_TERMINAL_COMPACTION_DAYS,
             compact_terminal_workflows,
             load_state,
+            save_state,
             workflow_authority_mode,
         )
         from .control_plane import ControlPlaneClient, ControlPlaneError
@@ -279,6 +280,7 @@ def run() -> tuple[int, int, list[str]]:
             DEFAULT_TERMINAL_COMPACTION_DAYS,
             compact_terminal_workflows,
             load_state,
+            save_state,
             workflow_authority_mode,
         )
         from control_plane import ControlPlaneClient, ControlPlaneError
@@ -432,6 +434,8 @@ def run() -> tuple[int, int, list[str]]:
         now=now,
         retention_days=retention_days,
     )
+    if compacted:
+        save_state(state)
     return dispatched, len(compacted), failures
 
 
@@ -446,8 +450,8 @@ def main() -> int:
     print(f"dispatched={dispatched}")
     print(f"compacted={compacted}")
     print(f"recovery_failures={len(failures)}")
-    for failure in failures[:16]:
-        print(f"recovery_failure={failure}")
+    # Detailed failure payloads remain in the runner-local marker; do not echo
+    # potentially sensitive provider responses into public Actions logs.
     # The workflow shell owns the final failure decision after compaction.
     return 0
 

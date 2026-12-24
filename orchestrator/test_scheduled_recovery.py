@@ -385,5 +385,46 @@ class ScheduledRecoveryTests(unittest.TestCase):
         self.assertEqual(_normalize_stderr(" \r\n\t "), "")
 
 
+
+    def test_terminal_compaction_is_persisted_to_workflow_shards(self):
+        state = {"workflows": {}}
+        with patch("orchestrator.load_state", return_value=state), patch(
+            "orchestrator.compact_terminal_workflows",
+            return_value=["wf-terminal"],
+        ), patch("orchestrator.save_state") as save_state, patch.dict(
+            os.environ,
+            {
+                "REPOSITORY": "owner/repo",
+                "SCHEDULE_RUN_ID": "run-1",
+                "ORCHESTRATOR_CONTROL_PLANE_URL": "",
+                "ORCHESTRATOR_CONTROL_PLANE_SECRET": "",
+            },
+            clear=False,
+        ):
+            dispatched, compacted, failures = __import__("scheduled_recovery").run()
+        self.assertEqual((dispatched, compacted, failures), (0, 1, []))
+        save_state.assert_called_once_with(state)
+
+    def test_recovery_failure_details_are_not_written_to_public_stdout(self):
+        import io
+        from contextlib import redirect_stdout
+        private_detail = "sensitive-provider-response-body"
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / "recovery.json"
+            with patch(
+                "scheduled_recovery.run",
+                return_value=(0, 0, [private_detail]),
+            ), patch.dict(
+                os.environ,
+                {"ORCHESTRATOR_RECOVERY_FAILURE_MARKER": str(marker)},
+                clear=False,
+            ):
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    self.assertEqual(main(), 0)
+            self.assertNotIn(private_detail, output.getvalue())
+            self.assertIn("recovery_failures=1", output.getvalue())
+            self.assertEqual(json.loads(marker.read_text(encoding="utf-8")), [private_detail])
+
 if __name__ == "__main__":
     unittest.main()
