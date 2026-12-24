@@ -3,7 +3,7 @@
   "updated_at": "2026-12-25",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
+  "main_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -122,21 +122,23 @@
     }
   },
   "memory_sync_audit": {
-    "observed_main_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
-    "previous_l0_sha": "49b1ae217cf61d5eafbdebd6928c3499c63db9a9",
+    "observed_main_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15",
+    "previous_l0_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
     "previous_l0_behind_by": null,
     "native_hook": "not available/verified",
-    "status": "bubble_merged_readback_verified; L0 checkpoint sync staged",
+    "status": "merged_readback_verified",
     "public_pr": 235,
     "public_merge_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
     "private_pr": 18,
     "private_merge_sha": "bd1dc4d600046383078ae50239cab4053ba9a713",
     "validation": {
       "public_digest_validation": "local canonical SHA-256 and Git blob read-back matched",
-      "public_workflow": "no exact-head workflow run reported",
+      "public_workflow": "no exact-head workflow run reported; canonical hashes and Git blob read-back verified",
       "private_archive_integrity_run": 51652630220,
       "private_archive_integrity": "success"
-    }
+    },
+    "checkpoint_pr": 236,
+    "checkpoint_merge_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15"
   },
   "active_case": {
     "project": "Fragmenthing",
