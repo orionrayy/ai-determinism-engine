@@ -3,7 +3,7 @@
   "updated_at": "2026-12-25",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15",
+  "main_sha": "c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -46,7 +46,7 @@
   "focus": {
     "goal": "Advance Fragmenthing W1/W2 with evidence-led cybernetic cognition; preserve owner hierarchy and avoid unverified consciousness claims.",
     "next": [
-      "Build source-held-out real multi-domain raw-data benchmark for C3-SPCK; compare with prior/BM25/small baseline at equal resource budget.",
+      "Build source-held-out real multi-domain raw-data benchmark for C3-SPCK; compare prior/BM25/small baseline at equal resource budget.",
       "Keep C3 isolated pilot until real-data generalization, ablation, and independent evaluation pass.",
       "Build E1 multi-turn AI-referenced dialogue evaluation with two independent annotators.",
       "Continue real-photo OCR, S1/S2/S3 and C1/C2 only through preregistered gates."
@@ -66,18 +66,6 @@
   ],
   "merged_prs": [
     {
-      "number": 224,
-      "scope": "SOL Sentinel economic audit archive"
-    },
-    {
-      "number": 225,
-      "scope": "UTC-stable daily-risk fixture"
-    },
-    {
-      "number": 226,
-      "scope": "memory bootstrap efficiency"
-    },
-    {
       "number": 227,
       "scope": "MAGICUSDT read-only research refresh"
     },
@@ -92,6 +80,14 @@
     {
       "number": 235,
       "scope": "Fragmenthing v25.152 sanitized C3-SPCK bubble"
+    },
+    {
+      "number": 236,
+      "scope": "L0 context and canonical memory reconciliation"
+    },
+    {
+      "number": 237,
+      "scope": "L0 final checkpoint and index reconciliation"
     }
   ],
   "runtime_gates": {
@@ -122,8 +118,8 @@
     }
   },
   "memory_sync_audit": {
-    "observed_main_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15",
-    "previous_l0_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
+    "observed_main_sha": "c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf",
+    "previous_l0_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15",
     "previous_l0_behind_by": null,
     "native_hook": "not available/verified",
     "status": "merged_readback_verified",
@@ -131,14 +127,17 @@
     "public_merge_sha": "254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786",
     "private_pr": 18,
     "private_merge_sha": "bd1dc4d600046383078ae50239cab4053ba9a713",
+    "checkpoint_pr": 237,
+    "checkpoint_merge_sha": "c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf",
     "validation": {
-      "public_digest_validation": "local canonical SHA-256 and Git blob read-back matched",
-      "public_workflow": "no exact-head workflow run reported; canonical hashes and Git blob read-back verified",
+      "public_memory_context_validation_run": 51653522002,
+      "public_memory_context_validation": "success",
+      "public_orchestrator_tests_run": 51653521413,
+      "public_orchestrator_tests": "success",
       "private_archive_integrity_run": 51652630220,
-      "private_archive_integrity": "success"
-    },
-    "checkpoint_pr": 236,
-    "checkpoint_merge_sha": "f7f72f9728d294291899fec703afcfdd2f7d1f15"
+      "private_archive_integrity": "success",
+      "public_summary_digest": "canonical SHA-256 and Git blob read-back verified"
+    }
   },
   "active_case": {
     "project": "Fragmenthing",
