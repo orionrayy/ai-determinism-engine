@@ -1,9 +1,9 @@
 # ORCHESTRATION MEMORY — Canonical Control-Plane Context
 
-Updated: 2026-12-10
+Updated: 2026-12-25
 Repository: `orionrayy/ai-determinism-engine`
 Branch: `main`
-Current main at audit baseline: `49b1ae217cf61d5eafbdebd6928c3499c63db9a9`.
+Observed main at v25.152 checkpoint: `254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786` (after memory PR #235; L0 sync PR staged).
 
 ## 1. Authority and source-of-truth order
 
@@ -122,3 +122,15 @@ Issue #149 tracks production scheduler-to-queue/worker integration, live Postgre
 - CI first exposed a compatibility defect: 13 of 37 archived JSON summaries use pre-v2 structured field layouts. The strict current-schema validator rejected those historical records. A read-only legacy validator with an explicit field allowlist and raw-transcript rejection was added, while new captures still use the strict canonical schema.
 - The subsequent CI pass for unit tests and legacy validation reached the new bubble's Markdown digest check and reported the runner's exact checkout digest; the stored digest was corrected to that measured value. A fresh exact-head CI run is required after this correction.
 - Public reconciliation PR #233 was merged to `main` at `f92a1a00e477f427b0fe9adf90ac53d121d07244`; exact-head Memory Context Validation run #48531078088 and Orchestrator Tests run #48531078182 both passed. Private-vault PR #16 was merged at `1f8b9567c33cb94caa08120ee8f315e72b79df38`; Project archive integrity run #48531051564 passed. Changed files were fetched back from both `main` branches and checked against recorded blob SHAs. Capture and checkpoint repair are MERGED / READBACK VERIFIED.
+
+
+## 12. Fragmenthing v25.152 cybernetic-cognition checkpoint — 2026-12-25
+
+- Delivered v25.152 single-file source and self-contained handover ZIP. C3-SPCK is a bounded sparse predictive cognition pilot: episodic/temporal memory, next-event prediction, pre-update novelty, prediction error, active prediction-gap goals, cross-source association consolidation, divergent feature-pair candidates, global workspace, operational self-model, on-demand counterfactual sensitivity, and heuristic gain-cost action selection.
+- Evidence: C3 mechanism tests 19/19; package verifier 13/13; legacy --uji 30/30 + 72/72 normalized output identical to v25.151; Sigma 5/5; Meta 6/6; RisetGuard 19/19; E2 correction/initiative pairs 6/6 each; E3 20/20; single-file AST policy and embedded data integrity PASS; one OCR fixture p701.png remains hash-identical to v25.128.
+- Resource sample: 500 synthetic events, 3-run median 2.797438 s (5.5949 ms/event), 256 retained episodes, 490 transitions, 1,753,017-byte state; Linux/Python 3.13.5 only, not Android or an LLM comparison.
+- C3 remains PILOT and is not wired into default obrol(). Synthetic mechanism results do not prove semantic understanding, general intelligence, phenomenal consciousness, qualia, general EQ, or superiority to LLMs. Source IDs are caller-declared, and gain-cost selection is heuristic.
+- Still open: E1 AI-referenced multi-turn conversational-state reading, real-photo OCR, S1/S2/S3, C1/C2 curiosity, and real-world generalization from unlabeled raw data.
+- Next: build rights-cleared real multi-domain source-held-out/temporal-held-out streams; compare C3 against unconditional prior, BM25/nearest-neighbor and a small baseline under equal resource budgets; run ablations and independent falsification before considering integration.
+- Artifacts: source SHA-256 dc48dba89be640e7842921455eac59e3f319e09d4052e5d68d2fa1cbcc5f48ec; ZIP SHA-256 75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094. Public bubble PR #235 merged at 254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786; private vault PR #18 merged at bd1dc4d600046383078ae50239cab4053ba9a713; private archive integrity run #51652630220 passed. Public summary JSON/Markdown and private record were fetched back; public digests and Git blob read-backs matched.
+- Per-bubble memory: public summary memory&context/chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md; private expanded record in orionrayy/project-memory-and-database at the matching record.md path.

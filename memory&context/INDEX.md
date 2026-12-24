@@ -1,10 +1,10 @@
 # Memory & Context Index
 
-Updated: 2026-12-10
+Updated: 2026-12-25
 - Memory v2 and v2.1 bootstrap-efficiency refinement are merged on `main`.
-- Main HEAD after memory reconciliation PR #233: `f92a1a00e477f427b0fe9adf90ac53d121d07244` (merge verified).
+- Main HEAD after memory bubble PR #235: `254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786` (merge verified; L0 checkpoint sync staged).
 - Current open PRs in latest checkpoint: #229 encrypted state and #200 Robin OSINT.
-- Recent merges: #219 queue lease hardening; #220 memory v2; #224 SOL Sentinel historical economic audit; #225 UTC-date-stable daily-risk test fixture; #226 memory bootstrap efficiency; #227 MAGICUSDT read-only refresh; #228 schedule-canary provenance.
+- Recent merges: #224 SOL Sentinel economic audit; #225 UTC daily-risk fixture; #226 memory bootstrap efficiency; #227 MAGICUSDT read-only refresh; #228 schedule-canary provenance; #234 Fragmenthing v25.139 checkpoint; #235 Fragmenthing v25.152 C3-SPCK bubble.
 - Canonical technical memory: [ORCHESTRATION_MEMORY.md](../ORCHESTRATION_MEMORY.md).
 - Full pre-v2 memory archive: private vault at `archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`.
 
