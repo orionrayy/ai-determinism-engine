@@ -70,3 +70,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## OpenTrain AI CV and memory-sync — 2026-12-10
 - [bubble-001 — sanitized CV and synchronization summary](chats/chatgpt-native/2026-12-10/cv-opentrain-audio-contributor-memory-sync-20261210/bubble-001/summary.md): restored the original profile photo and all source CV sections, added the user-reported Project Aether experience, and documented checkpoint drift with verified public/private bubble read-back.
+
+
+## Fragmenthing v25.167 accuracy redesign — 2026-12-25
+- [bubble-001 — v25.166 accuracy diagnosis, v25.167 metric-integrity patch and seven-discipline FGAA research](chats/chatgpt-native/2026-12-25/fragmenthing-accuracy-redesign-2026-12-25/bubble-001/summary.md): 0.25 is a synthetic 2/8 MetaKernel fixture, not global accuracy; v25.167 corrects misleading calibration status, preserves legacy JSON parity, and leaves real-world accuracy/Android performance as unverified gates.
