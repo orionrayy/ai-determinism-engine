@@ -82,3 +82,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## Fragmenthing v25.170 Dropbox synchronization — 2026-12-26
 - [bubble-003 — verified sync confirmation](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-003/summary.md): old source/v25.161 ZIP moved to recoverable Deleted files; v25.170 source and ZIP uploaded and content hashes matched; single-file spare and historical archives preserved.
+
+
+## Fragmenthing v25.173 semantic bridge and causal hypothesis workbench — 2026-12-26
+- [bubble-004 — sanitized release and evidence summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-004/summary.md): bounded typed-descriptor semantic bridge, preregistered paired-intervention workbench, lazy verified extension loading, 47/47 unit tests, extracted-ZIP verification and explicit multimodal/causal/Android limitations. Source Dropbox upload succeeded; ZIP transfer remains blocked.
