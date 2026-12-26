@@ -31,7 +31,7 @@
     "v1_4_to_v1_5_migration": "PASS",
     "malformed_auxiliary_width_rejection": "PASS",
     "legacy_core_parity": "byte-for-byte identical to v25.169",
-    "source_sha256": "12514d10313a44448489910b14e8ae5aa186f1e3677a165ae20d45842ba99fc9",
+    "source_sha256": "12514d10313a444484bcab59722504dd533d58c34846afbbd68ea5de73cdabf7",
     "zip_sha256": "2d8042c5b383bd118869663fe2eb9a15ca239fd274df42cff1dad515a2cb0d65",
     "zip_bytes": 2236250,
     "zip_members": 12,
