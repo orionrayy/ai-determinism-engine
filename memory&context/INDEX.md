@@ -86,3 +86,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## Fragmenthing v25.173 semantic bridge and causal hypothesis workbench — 2026-12-26
 - [bubble-004 — sanitized release and evidence summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-004/summary.md): bounded typed-descriptor semantic bridge, preregistered paired-intervention workbench, lazy verified extension loading, 47/47 unit tests, extracted-ZIP verification and explicit multimodal/causal/Android limitations. Source Dropbox upload succeeded; ZIP transfer remains blocked.
+
+
+## Fragmenthing v25.174 source documentation reference refactor — 2026-12-26
+- [bubble-005 — sanitized refactor and validation summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-005/summary.md): 698 original comments/docstrings moved verbatim into a standard-library Python reference workbench; every source item replaced by a deterministic marker; 6/6 workbench tests, 698/698 marker-location verification, and byte-identical core test output.
