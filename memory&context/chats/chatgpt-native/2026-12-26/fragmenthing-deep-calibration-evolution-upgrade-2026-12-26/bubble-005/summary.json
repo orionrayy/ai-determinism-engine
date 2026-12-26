@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-26",
+  "conversation_id": "fragmenthing-deep-calibration-evolution-upgrade-2026-12-26",
+  "bubble_id": "bubble-005",
+  "project": "Fragmenthing",
+  "release": "v25.174",
+  "status": "verified",
+  "source": {
+    "file": "fragmenthing_v25174.py",
+    "bytes": 3202124,
+    "sha256": "7256866ae211f2a5b7b8f4434a13d71c0b87153aa709a880144c5808825d5bdc"
+  },
+  "reference": {
+    "file": "fragmenthing_reference_v25174.py",
+    "entries": 698,
+    "comments": 567,
+    "docstrings": 131,
+    "sha256": "c797141fc5b83c2446686878ddff52ba4ca4a2dfd4b4c4aea235cb7ba4da04a9"
+  },
+  "checks": {
+    "tests": "6/6 PASS",
+    "core_uji_byte_parity": "PASS",
+    "marker_integrity": "698/698",
+    "unarchived_comments": 0,
+    "remaining_docstrings": 0,
+    "embedded_assets": "11/11 PASS, zero deviations",
+    "zip_crc": "PASS",
+    "zip_manifest": "PASS"
+  },
+  "limits": [
+    "__doc__ reflection metadata removed from main runtime",
+    "static-analysis directives archived; no lint/type-check/coverage suite was run",
+    "no Dropbox upload in this task"
+  ]
+}

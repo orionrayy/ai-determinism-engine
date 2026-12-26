@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "fragmenthing-deep-calibration-evolution-upgrade-2026-12-26",
+  "bubble_id": "bubble-001",
+  "date": "2026-12-26",
+  "source": "chatgpt-native",
+  "status": "verified_with_limitations",
+  "intent_summary": "Deepen Fragmenthing v25.168 with prequential temporal calibration, bounded lifelong replay, and retention-aware task-memory eviction before release synchronization.",
+  "assistant_digest": "Built v25.169 with a family-local temporal calibration kernel, separate raw/adjusted confidence metrics, class-balanced bounded replay with cumulative support accounting, and protected transactional task admission/eviction. Source and ZIP were independently verified; core, MetaKernel, lifelong, ECCA controller, selective, research, and embedded-data checks passed. The large cross-domain ECCA benchmark timed out; Android and real-world generalization are unverified.",
+  "decisions": [
+    "Use only earlier revealed feedback for prequential calibration; persist event order and report raw and adjusted score metrics separately.",
+    "Never allow the calibration adjustment to increase source confidence.",
+    "Keep calibration family-local; do not pool evidence across unrelated task families.",
+    "Maintain bounded class-balanced replay, preserve the latest feedback example, and keep cumulative caller-supplied support separate from replay size.",
+    "Label migrated support totals as replay-derived lower bounds when earlier history was not stored.",
+    "Protect pinned and pending tasks; fit/admit new tasks transactionally before evicting resident memory.",
+    "Keep core dependencies standard-library-only; specialist ECCA/OCR imports optional.",
+    "Do not promote synthetic test results to broad real-world accuracy, AGI, or consciousness claims."
+  ],
+  "constraints": [
+    "No physical Android/Termux device test in this turn.",
+    "Larger cross-domain ECCA benchmark timed out and remains unverified.",
+    "Prequential calibration and effective-N/Wilson calculations are heuristic approximations, not formal guarantees.",
+    "Support counters count caller-supplied labels; provenance is not authenticated.",
+    "Separate meta_memory store remains FIFO."
+  ],
+  "tests": {
+    "core": "30/30 + 72/72; python -S same",
+    "meta_kernel": "19/19; python -S same",
+    "lifelong": "40/40",
+    "lifelong_stress": "12/12 seeded runs",
+    "ecca_general_controller": "34/34",
+    "selective_epistemic": "PASS",
+    "research_self_test": "19/19",
+    "embedded_resources": "11/11; 0 deviations",
+    "legacy_json_parity": "exact with v25.168",
+    "ecca_general_full_benchmark": "TIMEOUT_NOT_COMPLETED"
+  },
+  "evidence": {
+    "source_sha256": "bc7b7e2cb01cc24d58af19388bad431d746780a942b2101d2994b7a970a77b52",
+    "source_bytes": 3535736,
+    "zip_sha256": "aff8d5122ffdbad98613c39a49945104b602cd25e4f1ce148894474498d699db",
+    "zip_bytes": 2245457,
+    "zip_members": 10,
+    "zip_crc": "PASS",
+    "zip_internal_sha256_manifest": "PASS",
+    "drift_diagnostic": {
+      "stable_predictions": 120,
+      "stable_accuracy": 0.9,
+      "drift_predictions": 120,
+      "drift_accuracy": 0.0,
+      "pre_drift_adjusted_confidence": 0.9,
+      "post_drift_adjusted_confidence": 0.26599
+    },
+    "openworld_diagnostic": {
+      "seeds": 50,
+      "queries_per_seed": 12,
+      "correct": 600,
+      "total": 600,
+      "geometry": "single synthetic numeric geometry"
+    },
+    "memory_stress": {
+      "seeds": 12,
+      "replay_budget": 16,
+      "rare_class_retention": "12/12",
+      "cumulative_support_preserved": true,
+      "latest_feedback_retained": true
+    }
+  },
+  "dropbox_status": {
+    "status": "pending_confirmation",
+    "source_path": "/fragmenthing.py",
+    "old_zip_path": "/fragmenthing_v25161_serah_terima...upgraded_by_vorenyx.zip",
+    "new_zip_path": "/fragmenthing_v25169_serah_terima...upgraded_by_vorenyx.zip",
+    "historical_archives": "preserve"
+  },
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine",
+    "https://github.com/orionrayy/project-memory-and-database"
+  ],
+  "summary_md_sha256": "449ff5879cc19e27caaec2f7a6c70e52ccedc9d983c7f11ff06d7079066a2d63"
+}
