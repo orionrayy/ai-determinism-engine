@@ -70,3 +70,15 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## OpenTrain AI CV and memory-sync — 2026-12-10
 - [bubble-001 — sanitized CV and synchronization summary](chats/chatgpt-native/2026-12-10/cv-opentrain-audio-contributor-memory-sync-20261210/bubble-001/summary.md): restored the original profile photo and all source CV sections, added the user-reported Project Aether experience, and documented checkpoint drift with verified public/private bubble read-back.
+
+
+## Fragmenthing v25.169 calibration and lifelong-memory evolution — 2026-12-26
+- [bubble-001 — sanitized release and evidence summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-001/summary.md): prequential temporal calibration, bounded class-balanced replay, retention-aware task admission, 40/40 lifelong tests, 12-seed stress, and explicit Android/cross-domain benchmark caveats.
+
+
+## Fragmenthing v25.170 bounded reliability and modality-aware memory — 2026-12-26
+- [bubble-002 — sanitized release and validation summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-002/summary.md): bounded sequence-aware journal, atomic compaction, modality-first meta-memory retention, v1.4-to-v1.5 migration, 15/15 command checks, exact core parity and explicit device/cross-domain caveats.
+
+
+## Fragmenthing v25.170 Dropbox synchronization — 2026-12-26
+- [bubble-003 — verified sync confirmation](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-003/summary.md): old source/v25.161 ZIP moved to recoverable Deleted files; v25.170 source and ZIP uploaded and content hashes matched; single-file spare and historical archives preserved.

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "conversation_id": "fragmenthing-deep-calibration-evolution-upgrade-2026-12-26",
+  "bubble_id": "bubble-003",
+  "date": "2026-12-26",
+  "source": "chatgpt-native",
+  "status": "verified",
+  "intent_summary": "Complete approved Dropbox replacement of Fragmenthing v25.170 source and release ZIP, then verify stored content hashes and preserve historical files.",
+  "user_message_summary": "User explicitly approved the exact deletion-and-upload plan for the canonical Fragmenthing source and latest ZIP.",
+  "assistant_digest": "Dropbox moved the old /fragmenthing.py and v25.161 ZIP to recoverable Deleted files, uploaded v25.170 source and v25.170 ZIP, and verified final metadata plus Dropbox content-hash equality against local artifacts. /fragmenthing_satu.py and historical archives, including v25.151, remain present.",
+  "decisions": [
+    "Use exact Dropbox paths approved by user; do not modify additional files.",
+    "Treat Dropbox delete as recoverable Deleted files, not permanent erasure.",
+    "Verify server-side size and content hash for each uploaded artifact before declaring completion.",
+    "Keep single-file canonical path /fragmenthing.py and versioned ZIP filename for v25.170."
+  ],
+  "changes": [
+    {
+      "action": "delete_to_recoverable_deleted_files",
+      "path": "/fragmenthing.py",
+      "previous_size": 3153039,
+      "status": "success"
+    },
+    {
+      "action": "delete_to_recoverable_deleted_files",
+      "path": "/fragmenthing_v25161_serah_terima...upgraded_by_vorenyx.zip",
+      "previous_size": 4383247,
+      "status": "success"
+    },
+    {
+      "action": "upload",
+      "path": "/fragmenthing.py",
+      "size": 3576788,
+      "server_modified": "2026-12-26T05:22:38Z",
+      "revision": "0166382a1028542000000038df3d443",
+      "sha256": "12514d10313a444484bcab59722504dd533d58c34846afbbd68ea5de73cdabf7",
+      "dropbox_content_hash": "40bbeebdc2aa22bebdab27a093266e25a52f2f6c87d54064715aafc9511d7d56",
+      "content_hash_matches_local": true
+    },
+    {
+      "action": "upload",
+      "path": "/fragmenthing_v25170_serah_terima...upgraded_by_vorenyx.zip",
+      "size": 2236250,
+      "server_modified": "2026-12-26T05:22:50Z",
+      "revision": "0166382a1bb1cf4000000038df3d443",
+      "sha256": "2d8042c5b383bd118869663fe2eb9a15ca239fd274df42cff1dad515a2cb0d65",
+      "dropbox_content_hash": "80f7b240be98d0afe627f8c7145c5ca358bb5fa915be827ac47790f2669f6b69",
+      "content_hash_matches_local": true,
+      "zip_crc": "PASS",
+      "zip_members": 12
+    }
+  ],
+  "preserved": [
+    {
+      "path": "/fragmenthing_satu.py",
+      "size": 2948884,
+      "status": "verified_present_unchanged"
+    },
+    {
+      "path": "/fragmenthing_v25151_serah_terima...upgraded_by_vorenyx.zip",
+      "size": 8692744,
+      "status": "verified_present"
+    },
+    {
+      "path": "historical Fragmenthing archives",
+      "status": "verified_present_in_root_listing"
+    }
+  ],
+  "limitations": [
+    "Dropbox content verification is based on server metadata content_hash matching the locally computed Dropbox content-hash algorithm; raw bytes were not separately fetched into the workspace.",
+    "No public shared link was created."
+  ],
+  "source_refs": [
+    "https://github.com/orionrayy/ai-determinism-engine",
+    "https://github.com/orionrayy/project-memory-and-database"
+  ]
+}
