@@ -70,3 +70,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## OpenTrain AI CV and memory-sync — 2026-12-10
 - [bubble-001 — sanitized CV and synchronization summary](chats/chatgpt-native/2026-12-10/cv-opentrain-audio-contributor-memory-sync-20261210/bubble-001/summary.md): restored the original profile photo and all source CV sections, added the user-reported Project Aether experience, and documented checkpoint drift with verified public/private bubble read-back.
+
+
+## Fragmenthing v25.169 calibration and lifelong-memory evolution — 2026-12-26
+- [bubble-001 — sanitized release and evidence summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-001/summary.md): prequential temporal calibration, bounded class-balanced replay, retention-aware task admission, 40/40 lifelong tests, 12-seed stress, and explicit Android/cross-domain benchmark caveats.
