@@ -74,3 +74,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## Fragmenthing v25.169 calibration and lifelong-memory evolution — 2026-12-26
 - [bubble-001 — sanitized release and evidence summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-001/summary.md): prequential temporal calibration, bounded class-balanced replay, retention-aware task admission, 40/40 lifelong tests, 12-seed stress, and explicit Android/cross-domain benchmark caveats.
+
+
+## Fragmenthing v25.170 bounded reliability and modality-aware memory — 2026-12-26
+- [bubble-002 — sanitized release and validation summary](chats/chatgpt-native/2026-12-26/fragmenthing-deep-calibration-evolution-upgrade-2026-12-26/bubble-002/summary.md): bounded sequence-aware journal, atomic compaction, modality-first meta-memory retention, v1.4-to-v1.5 migration, 15/15 command checks, exact core parity and explicit device/cross-domain caveats.
