@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-26",
+  "conversation_id": "fragmenthing-deep-calibration-evolution-upgrade-2026-12-26",
+  "bubble_id": "bubble-004",
+  "project": "Fragmenthing",
+  "release": "v25.173",
+  "status": "partial_verified_components",
+  "features": [
+    "SEM-BRIDGE-1",
+    "HYP-CAUSAL-1",
+    "SHA-256 verified lazy extension loading"
+  ],
+  "tests": {
+    "unit": "47/47",
+    "core": "30/30 + 72/72",
+    "semantic_causal": "12/12",
+    "hypothesis": "8/8",
+    "specialist": {
+      "ecca": "31/31",
+      "general_cognition": "34/34",
+      "lifelong": "40/40",
+      "deep_reliability": "4/4",
+      "meta_ledger": "9/9",
+      "lifelong_meta_memory": "8/8",
+      "research": "19/19",
+      "selective": "PASS",
+      "affect": "PASS"
+    }
+  },
+  "rss": {
+    "observed_kib": 51716,
+    "limit_kib": 61440,
+    "scope": "cold Linux python -S --uji only"
+  },
+  "source": {
+    "bytes": 3248583,
+    "sha256": "4a289d492f5964d64d21d8bd7bd128cbb702bf58c3ccc25cd33a896a2f4c0eda"
+  },
+  "zip": {
+    "bytes": 2329066,
+    "sha256": "6d749c1536caea90ce8e4920119c276e57f9a6924d9bac5be31f50c9a5f8d679",
+    "members": 51,
+    "crc": "PASS",
+    "manifest": "PASS"
+  },
+  "limits": [
+    "typed descriptor bridge, not raw multimodal perception",
+    "behavioral correspondence is not semantic identity",
+    "randomization receipt is not independently verified",
+    "synthetic benchmark only",
+    "no physical Android/Termux run",
+    "no AGI/consciousness/superiority evidence"
+  ],
+  "dropbox": {
+    "source": "uploaded_and_metadata_verified",
+    "zip": "blocked_by_file_staging_storage_limit",
+    "previous_v25170_left_unchanged": true
+  }
+}
