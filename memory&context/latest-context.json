@@ -106,7 +106,7 @@
   "memory_capture": {
     "previous_capture_id": "bubble-001",
     "latest_bubble_id": "bubble-001",
-    "status": "draft_branch_written_pending_readback",
+    "status": "readback_verified_draft_pr_open",
     "date": "2026-12-27",
     "conversation_id": "fragmenthing-v25-187-evidence-weave-sync-2026-12-27",
     "disposition": "v25.187 package validated; public sanitized summary and private expanded record written on dedicated draft branches; Dropbox upload blocked by managed fileParam handoff.",
@@ -114,7 +114,20 @@
     "private_branch": "memory/fragmenthing-v25-187-evidence-weave-20261227-bubble001",
     "public_summary_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/summary.md",
     "public_json_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/summary.json",
-    "private_record_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/record.md"
+    "private_record_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/record.md",
+    "public_pull_request": 250,
+    "private_pull_request": 30,
+    "public_pr_status": "OPEN_DRAFT_NOT_MERGED",
+    "private_pr_status": "OPEN_DRAFT_NOT_MERGED",
+    "readback": {
+      "public_summary": "VERIFIED",
+      "public_json": "VERIFIED",
+      "public_index": "VERIFIED",
+      "canonical_memory": "VERIFIED",
+      "private_record": "VERIFIED",
+      "private_index": "VERIFIED",
+      "project_readme": "VERIFIED"
+    }
   },
   "memory_sync_audit": {
     "observed_main_sha": "c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf",
@@ -146,6 +159,8 @@
     "output_archive": "Fragmenthing_v25.187_Evidence_Weave_Compact_Release.zip",
     "output_sha256": "bcc8cdbfeb5992a05e4737dfcee1a6c521fb1249b66718efdff448d6efa74cb8",
     "detailed_record": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/record.md",
-    "dropbox_upload": "BLOCKED_NOT_UPLOADED"
+    "dropbox_upload": "BLOCKED_NOT_UPLOADED",
+    "public_memory_pr": 250,
+    "private_memory_pr": 30
   }
 }
