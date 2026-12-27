@@ -70,3 +70,7 @@ Public memory contains sanitized summaries only. The private vault stores expand
 
 ## OpenTrain AI CV and memory-sync — 2026-12-10
 - [bubble-001 — sanitized CV and synchronization summary](chats/chatgpt-native/2026-12-10/cv-opentrain-audio-contributor-memory-sync-20261210/bubble-001/summary.md): restored the original profile photo and all source CV sections, added the user-reported Project Aether experience, and documented checkpoint drift with verified public/private bubble read-back.
+
+
+## Fragmenthing v25.181 VECIL 1.7 / L-BENCH 1.7 — 2026-12-27
+- [bubble-001 — sanitized proof checkpoint](chats/chatgpt-native/2026-12-27/fragmenthing-v25181-longitudinal-proof-2026-12-27/bubble-001/summary.md): SROIE real-annotation-seeded controlled corruption pilot; three-release replay on one immutable cohort; four-generation synthetic LongBench history; metric reporting correction and clean-extraction proof. Raw OCR recognition, broad generalization, human time, energy and Android acceptance remain open.
