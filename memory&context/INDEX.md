@@ -9,6 +9,7 @@ Updated: 2026-12-25
 - Full pre-v2 memory archive: private vault at `archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`.
 
 ## Prior conversation archives
+- [Fragmenthing v25.186 package size audit — 2026-12-27, bubble-001](chats/chatgpt-native/2026-12-27/fragmenthing-v25-186-size-audit-calibration-2026-12-27/bubble-001/summary.md): traced 48.17 MB v25.185 size to nested archives (57.54%), split compact/history/blind packages, clean-extraction 160/160 and Cybernetic Fabric 0.3 integrity hardening; external OCR/generalization/device proof remains open.
 - [Fragmenthing v25.152 C3-SPCK cognition pilot — 2026-12-25, bubble-001](chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md): isolated sparse predictive cybernetic cognition pilot; 19/19 mechanism checks, 13/13 clean-package verifier, and explicit limits on consciousness/general-intelligence claims.
 - [Fragmenthing v25.139 metacognitive-kernel pilot — 2026-12-23, bubble-001](chats/chatgpt-native/2026-12-23/fragmenthing-metacognition-upgrade-2026-12-23/bubble-001/summary.md): delayed-label epistemic ledger, selective answer/review/abstain policy, external-label calibration and OCR audit; explicitly a pilot, not full CMUC or a consciousness claim.
 - [Wokwi / Arena collaboration — 2026-11-29](chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/)
