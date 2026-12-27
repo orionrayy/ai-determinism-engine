@@ -1,9 +1,9 @@
 # ORCHESTRATION MEMORY — Canonical Control-Plane Context
 
-Updated: 2026-12-25
+Updated: 2026-12-27
 Repository: `orionrayy/ai-determinism-engine`
 Branch: `main`
-Observed main at v25.152 checkpoint: `c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf` (memory bubble PR #235; L0 PRs #236 and #237 merged).
+Observed main before v25.187 memory checkpoint: `1ad0fa36b79ef8f5cbe389cdb70c9f4292ffcbf5`. The v25.187 checkpoint is recorded on a draft branch; source runtime is not merged into this repository.
 
 ## 1. Authority and source-of-truth order
 
