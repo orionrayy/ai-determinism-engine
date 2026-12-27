@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "source": "chatgpt-native",
+  "date": "2026-12-27",
+  "conversation_id": "fragmenthing-v25-187-evidence-weave-sync-2026-12-27",
+  "bubble_id": "bubble-001",
+  "status": "partial",
+  "intent_summary": "Continue Fragmenthing upgrades and calibration across P1–P7 and D1–D6; introduce a synchrony kernel; upload main release to Dropbox.",
+  "user_message_summary": "Upgrade, repair, calibrate and expand Fragmenthing in parallel across seven proof priorities and six architecture directions, preserving quality and integrity; upload the main package to Dropbox.",
+  "assistant_digest": "Built v25.187 from v25.186 with Evidence-Weave Synchrony Kernel v0.2 embedded in the single-file core and shipped as a compact package. The kernel validates task/input identity, typed packet digests, parent-output bindings, transitive lineage correlation, evidence freshness, calibration compatibility, contradictions and measured probe budgets. Default trust fails closed: EXTERNALLY_VERIFIED text is insufficient without a caller-supplied verifier anchored in an application trust store. Clean extraction passed 193/193 tests; kernel self-test 22/22; legacy --uji output remained byte-identical. Existing producers are not all wired end-to-end. Dropbox upload was blocked by the missing managed file attachment parameter.",
+  "decisions": [
+    "Keep the kernel standard-library-only and expose API/CLI from the one-file core.",
+    "Do not count same-family or shared-lineage engines as independent witnesses.",
+    "Never trust a plain attestation label; require a caller-controlled verifier and pinned trust material.",
+    "Do not convert raw confidence into probability without task-profile locked calibration.",
+    "Preserve contradictions and fail closed on stale, mismatched, tampered or unbound evidence.",
+    "Do not claim all legacy producers are automatically integrated.",
+    "Keep empirical promotion blocked until external evidence gates pass."
+  ],
+  "constraints": [
+    "P1: 24 cases from one source document, PDF text-layer gold, one OCR family; no human adjudication.",
+    "P2: raw SROIE not ingested; stock split grouping unknown.",
+    "P3: no sealed unseen-domain run.",
+    "P4: instrumentation only; no reviewer sessions.",
+    "P5: no calibrated Joule measurement.",
+    "P6: Linux only; no physical Android/Termux acceptance.",
+    "P7: eight-run ledger and synthetic benchmark; no real held-out longitudinal cohort.",
+    "D1-D6 remain partial or blocked where cross-modal, trust, world-state, intervention, device and lifelong evidence is absent.",
+    "Dropbox upload blocked by connector fileParam handoff; no upload claim."
+  ],
+  "evidence": [
+    "Main ZIP 13,174,256 bytes; SHA-256 bcc8cdbfeb5992a05e4737dfcee1a6c521fb1249b66718efdff448d6efa74cb8.",
+    "411 ZIP entries; 409 payload files; manifest, CRC and all SHA checks pass after clean extraction.",
+    "Full suite 193/193; kernel self-test 22/22; VECIL 21/21; synthetic LongBench 27/27; embedded assets 11/11.",
+    "Legacy --uji SHA-256 1ba79d58b642c4d353e062819cad5b7daaba8c46eae197f75f57131277381ee0 unchanged.",
+    "Ten synthetic benchmark runs of 10,000 packets: median 24,431 packets/s, range 20,059-31,842."
+  ],
+  "tasks": [
+    "Wire OCR, Vision, CIRCA, Cybernetic and learning producer adapters into Evidence-Weave at every producer-consumer boundary.",
+    "Implement host-pinned signature verification with rotation, revocation and tamper tests.",
+    "Run independent OCR with complete model/code/weights/training/preprocessing lineage.",
+    "Acquire rights-cleared multi-source merchant-heldout data and human-adjudicated labels.",
+    "Run sealed zero/few-shot transfer and real longitudinal retention/forgetting studies.",
+    "Measure device performance and energy on physical Android with supported calibrated sensors.",
+    "Run randomized matched-control interventions and independent replication."
+  ],
+  "source_refs": [
+    "https://aclanthology.org/2026.emnlp-main.959/",
+    "https://arxiv.org/abs/2606.07401",
+    "https://source.android.com/docs/core/power/power-stats-hal"
+  ],
+  "projects": [
+    "Fragmenthing",
+    "orionrayy/ai-determinism-engine",
+    "orionrayy/project-memory-and-database"
+  ],
+  "private_vault_ref": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/record.md",
+  "release_sha256": "bcc8cdbfeb5992a05e4737dfcee1a6c521fb1249b66718efdff448d6efa74cb8",
+  "promotion": "BLOCKED",
+  "dropbox_upload": "BLOCKED_NOT_UPLOADED",
+  "summary_md_sha256": "577d06ab96621f98e2c7ca4a65dc59d68e8d094c06dd3c256a2cb5166b328fa5"
+}
