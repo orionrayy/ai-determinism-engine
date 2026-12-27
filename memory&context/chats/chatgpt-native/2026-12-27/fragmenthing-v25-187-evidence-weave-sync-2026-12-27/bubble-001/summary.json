@@ -58,5 +58,13 @@
   "release_sha256": "bcc8cdbfeb5992a05e4737dfcee1a6c521fb1249b66718efdff448d6efa74cb8",
   "promotion": "BLOCKED",
   "dropbox_upload": "BLOCKED_NOT_UPLOADED",
-  "summary_md_sha256": "577d06ab96621f98e2c7ca4a65dc59d68e8d094c06dd3c256a2cb5166b328fa5"
+  "github_checkpoint": {
+    "public_pull_request": 250,
+    "public_status": "OPEN_DRAFT_NOT_MERGED",
+    "private_pull_request": 30,
+    "private_status": "OPEN_DRAFT_NOT_MERGED",
+    "public_url": "https://github.com/orionrayy/ai-determinism-engine/pull/250",
+    "private_url": "https://github.com/orionrayy/project-memory-and-database/pull/30",
+    "readback": "VERIFIED"
+  }
 }
