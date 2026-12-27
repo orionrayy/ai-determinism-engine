@@ -9,7 +9,7 @@
     "No human reviewer session completed; no calibrated Joule measurement; no physical Android/Termux test.",
     "Public memory excludes raw document images, OCR transcripts, gold labels, reviewer aliases and private expanded records."
   ],
-  "content_sha256": "9e6c7cce18cf5a71def049a88c5a081d25c542594be9915a1afeca71e9334057",
+  "content_sha256": "0e14ca3b1925414f85253b7210a0de271d843d81608e07d68dda6ab30d590272",
   "conversation_id": "fragmenthing-v25-186-size-audit-calibration-2026-12-27",
   "date": "2026-12-27",
   "decisions": [
@@ -46,7 +46,7 @@
     "Official SROIE dataset card: https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE/blob/main/README.md."
   ],
   "status": "partial",
-  "summary_md_sha256": "4910e849640bab5e7f7382657ff42677a72820e1d76f043452050c94e6fbc4db",
+  "summary_md_sha256": "f5be26f4304038569375a90b6285dd7878e8f75c156facd91811a41523d8aee6",
   "tasks": [
     "Run a distinct OCR engine with complete code/model/training/preprocessing lineage on the same frozen image set.",
     "Acquire multi-source, merchant-labelled, rights-cleared images and run source/merchant-heldout tests.",
