@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-27",
   "repository": "orionrayy/ai-determinism-engine",
   "branch": "main",
-  "main_sha": "c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf",
+  "main_sha": "1ad0fa36b79ef8f5cbe389cdb70c9f4292ffcbf5",
   "bootstrap": {
     "required": [
       "AGENTS.md",
@@ -44,12 +44,13 @@
     }
   },
   "focus": {
-    "goal": "Advance Fragmenthing W1/W2 with evidence-led cybernetic cognition; preserve owner hierarchy and avoid unverified consciousness claims.",
+    "goal": "Advance Fragmenthing v25.187 Evidence-Weave and evidence-led cybernetic cognition while keeping P1-P7/D1-D6 promotion gated by real independent measurements.",
     "next": [
-      "Build source-held-out real multi-domain raw-data benchmark for C3-SPCK; compare prior/BM25/small baseline at equal resource budget.",
-      "Keep C3 isolated pilot until real-data generalization, ablation, and independent evaluation pass.",
-      "Build E1 multi-turn AI-referenced dialogue evaluation with two independent annotators.",
-      "Continue real-photo OCR, S1/S2/S3 and C1/C2 only through preregistered gates."
+      "Wire OCR, Vision, CIRCA, Cybernetic and lifelong-learning producers into Evidence-Weave at every producer-consumer boundary.",
+      "Integrate host-side pinned attestation verification with key rotation and revocation; no trust root ships with v25.187.",
+      "Run independent OCR plus rights-cleared source/merchant-heldout cohorts and human-adjudicated gold.",
+      "Complete sealed transfer, human productivity, calibrated energy, physical Android and real longitudinal forgetting/retention studies.",
+      "Run randomized matched-control interventions with independent replication."
     ]
   },
   "open_prs": [
@@ -103,19 +104,17 @@
     "history": "archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md"
   },
   "memory_capture": {
-    "previous_capture_id": "bubble-004",
+    "previous_capture_id": "bubble-001",
     "latest_bubble_id": "bubble-001",
-    "status": "readback_verified",
-    "date": "2026-12-25",
-    "conversation_id": "fragmenthing-c3-spck-upgrade-2026-12-25",
-    "disposition": "v25.152 C3-SPCK pilot captured; public summary and private expanded record merged; release artifacts remain in conversation deliverables.",
-    "readback": {
-      "public_summary_blob_sha": "4aa5b2cc9130f89f9cf2eb4f9cd2631d462f644f",
-      "public_json_blob_sha": "1bd9252dc5d60273f3c52b99fdf4ee9b5bec0574",
-      "private_record_blob_sha": "cf23e7302b36cef763a4d182eeeaf01555ea58ef",
-      "public_index_blob_sha": "db8484d04e4eb5735729c211250df24331fc999e",
-      "private_index_blob_sha": "97108cff07f0a2d1e8ce639917aaba56d22a275f"
-    }
+    "status": "draft_branch_written_pending_readback",
+    "date": "2026-12-27",
+    "conversation_id": "fragmenthing-v25-187-evidence-weave-sync-2026-12-27",
+    "disposition": "v25.187 package validated; public sanitized summary and private expanded record written on dedicated draft branches; Dropbox upload blocked by managed fileParam handoff.",
+    "public_branch": "memory/fragmenthing-v25-187-evidence-weave-20261227-bubble001",
+    "private_branch": "memory/fragmenthing-v25-187-evidence-weave-20261227-bubble001",
+    "public_summary_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/summary.md",
+    "public_json_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/summary.json",
+    "private_record_path": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/record.md"
   },
   "memory_sync_audit": {
     "observed_main_sha": "c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf",
@@ -141,11 +140,12 @@
   },
   "active_case": {
     "project": "Fragmenthing",
-    "latest_checkpoint": "v25.152",
-    "status": "C3-SPCK pilot artifacts and mechanism gates verified; real-world generalization and W1 objectives remain open",
-    "source_lineage": "v25.128 preserved -> v25.151 baseline -> v25.152 C3-SPCK pilot",
-    "output_archive": "fragmenthing_v25152_serah_terima.zip",
-    "output_sha256": "75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094",
-    "detailed_record": "memory&context/chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md"
+    "latest_checkpoint": "v25.187 Evidence-Weave (separate experimental release artifact)",
+    "status": "Kernel mechanism and package verified; producer wiring and empirical real-world gates remain open; promotion blocked.",
+    "source_lineage": "v25.186 -> v25.187 Evidence-Weave Synchrony Kernel v0.2",
+    "output_archive": "Fragmenthing_v25.187_Evidence_Weave_Compact_Release.zip",
+    "output_sha256": "bcc8cdbfeb5992a05e4737dfcee1a6c521fb1249b66718efdff448d6efa74cb8",
+    "detailed_record": "memory&context/chats/chatgpt-native/2026-12-27/fragmenthing-v25-187-evidence-weave-sync-2026-12-27/bubble-001/record.md",
+    "dropbox_upload": "BLOCKED_NOT_UPLOADED"
   }
 }
