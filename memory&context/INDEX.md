@@ -9,6 +9,7 @@ Updated: 2026-12-25
 - Full pre-v2 memory archive: private vault at `archive/control-plane/ORCHESTRATION_MEMORY_FULL_2026-12-01.md`.
 
 ## Prior conversation archives
+- [Fragmenthing v25.185 synchrony calibration — 2026-12-27, bubble-001](chats/chatgpt-native/2026-12-27/fragmenthing-synchrony-calibration-expansion-2026-12-27/bubble-001/summary.md): 148/148 clean extraction, Myers-based SEAL evaluator, CIRCA v0.3 version-matched adapter, paired OCR metrics and explicit one-source/non-human-gold limits; multi-source, human, energy and Android gates remain open.
 - [Fragmenthing v25.152 C3-SPCK cognition pilot — 2026-12-25, bubble-001](chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md): isolated sparse predictive cybernetic cognition pilot; 19/19 mechanism checks, 13/13 clean-package verifier, and explicit limits on consciousness/general-intelligence claims.
 - [Fragmenthing v25.139 metacognitive-kernel pilot — 2026-12-23, bubble-001](chats/chatgpt-native/2026-12-23/fragmenthing-metacognition-upgrade-2026-12-23/bubble-001/summary.md): delayed-label epistemic ledger, selective answer/review/abstain policy, external-label calibration and OCR audit; explicitly a pilot, not full CMUC or a consciousness claim.
 - [Wokwi / Arena collaboration — 2026-11-29](chats/chatgpt-native/2026-11-29/wokwi-arena-collaboration/)
