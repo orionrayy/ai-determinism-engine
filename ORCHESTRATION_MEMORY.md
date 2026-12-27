@@ -1,9 +1,9 @@
 # ORCHESTRATION MEMORY — Canonical Control-Plane Context
 
-Updated: 2026-12-25
+Updated: 2026-12-27
 Repository: `orionrayy/ai-determinism-engine`
 Branch: `main`
-Observed main at v25.152 checkpoint: `c4d74b6f1c7d6abf7246dfb44c342ab1a1f9bbdf` (memory bubble PR #235; L0 PRs #236 and #237 merged).
+Observed main before v25.187 memory checkpoint: `1ad0fa36b79ef8f5cbe389cdb70c9f4292ffcbf5`. The v25.187 checkpoint is recorded on a draft branch; source runtime is not merged into this repository.
 
 ## 1. Authority and source-of-truth order
 
@@ -134,3 +134,5 @@ Issue #149 tracks production scheduler-to-queue/worker integration, live Postgre
 - Next: build rights-cleared real multi-domain source-held-out/temporal-held-out streams; compare C3 against unconditional prior, BM25/nearest-neighbor and a small baseline under equal resource budgets; run ablations and independent falsification before considering integration.
 - Artifacts: source SHA-256 dc48dba89be640e7842921455eac59e3f319e09d4052e5d68d2fa1cbcc5f48ec; ZIP SHA-256 75bf95715c9a49d5c7add339e992bd608eecf3769a764f399f34ffaa0245c094. Public bubble PR #235 merged at 254ae7b5f5b59cda68cb9c08ffc4a41bf5e3a786; private vault PR #18 merged at bd1dc4d600046383078ae50239cab4053ba9a713; private archive integrity run #51652630220 passed. Exact-head Memory Context Validation run #51653522002 and Orchestrator Tests run #51653521413 both passed. Public summary JSON/Markdown and private record were fetched back; public digests and Git blob read-backs matched.
 - Per-bubble memory: public summary memory&context/chats/chatgpt-native/2026-12-25/fragmenthing-c3-spck-upgrade-2026-12-25/bubble-001/summary.md; private expanded record in orionrayy/project-memory-and-database at the matching record.md path.
+
+- Memory checkpoint PRs: public #250 (OPEN/DRAFT; read-back verified) and private vault #30 (OPEN/DRAFT; read-back verified). Neither is merged; v25.187 runtime source is not in this control-plane repository.
